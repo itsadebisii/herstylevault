@@ -3,12 +3,18 @@
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&check=1        -> { ok: true, parts: N }
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&part=0..N-1    -> that slice of the PDF
 // Needs Netlify env vars: STRIPE_SECRET_KEY (already used by the report) and COLORING_KEY (decrypts assets/coloring-book.enc).
-// Optional: COLORING_PRICE_CENTS (default 1499, the $14.99 Digital PDF).
+// One page handles every Coloring Book Payment Link. The price on the order tells us which product it was:
+//   $14.99 digital PDF, $34.99 digital + paper (both include the download), $29.99 paper copy, $44.99 hard copy (shipped, no download).
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const PRICE_CENTS = parseInt(process.env.COLORING_PRICE_CENTS || '1499', 10);
+const PRODUCTS = {
+  1499: { key: 'digital', name: 'The HerStyleVault Coloring Book, Digital PDF', digital: true, ships: false },
+  3499: { key: 'bundle', name: 'The HerStyleVault Coloring Book, Digital PDF + Paper Copy', digital: true, ships: true },
+  2999: { key: 'paper', name: 'The HerStyleVault Coloring Book, Paper Copy', digital: false, ships: true },
+  4499: { key: 'hard', name: 'The HerStyleVault Coloring Book, Hard Copy', digital: false, ships: true }
+};
 const PART_BYTES = 3 * 1024 * 1024; // 3 MB of PDF = about 4 MB once encoded, safely under the 6 MB limit
 
 const json = (code, obj) => ({ statusCode: code, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(obj) });
@@ -17,7 +23,7 @@ async function verifyPurchase(sessionId) {
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) return { ok: false, code: 500, error: 'not_configured' };
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId || '')) return { ok: false, code: 400, error: 'bad_session' };
-  const r = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId) + '?expand[]=line_items', {
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId) + '?expand[]=line_items&expand[]=payment_intent.latest_charge', {
     headers: { Authorization: 'Bearer ' + secret }
   });
   if (!r.ok) return { ok: false, code: 404, error: 'not_found' };
@@ -26,10 +32,35 @@ async function verifyPurchase(sessionId) {
   const settled = s.payment_status === 'paid' || (s.payment_status === 'no_payment_required' && s.status === 'complete');
   if (!settled) return { ok: false, code: 402, error: 'not_paid' };
   const items = (s.line_items && s.line_items.data) || [];
-  // Other products also use Stripe, so make sure this purchase is really the coloring book.
-  const isBook = items.some((li) => li.price && li.price.unit_amount === PRICE_CENTS && li.price.currency === 'usd');
-  if (!isBook) return { ok: false, code: 403, error: 'wrong_product' };
-  return { ok: true };
+  // Other products also use Stripe, so make sure this purchase is really one of the coloring book links.
+  const li = items.find((x) => x.price && x.price.currency === 'usd' && PRODUCTS[x.price.unit_amount]);
+  if (!li) return { ok: false, code: 403, error: 'wrong_product' };
+  const product = PRODUCTS[li.price.unit_amount];
+  return { ok: true, product, summary: summarize(s, product, li) };
+}
+
+// What the confirmation page may show. The page link is the only key to it, so the email is masked and no full address or card number is sent.
+function maskEmail(e) {
+  const m = String(e || '').match(/^([^@]+)@([^.]+)\.(.+)$/);
+  return m ? m[1][0] + '***@' + m[2][0] + '***.' + m[3] : '';
+}
+function summarize(s, product, li) {
+  const cd = s.customer_details || {};
+  const charge = s.payment_intent && typeof s.payment_intent === 'object' && s.payment_intent.latest_charge;
+  const card = charge && charge.payment_method_details && charge.payment_method_details.card;
+  const sd = s.shipping_details || (s.collected_information && s.collected_information.shipping_details) || null;
+  const addr = sd && sd.address || null;
+  return {
+    product: product.name,
+    quantity: li.quantity || 1,
+    amount: s.amount_total,
+    currency: s.currency,
+    date: s.created ? new Date(s.created * 1000).toISOString() : '',
+    email: maskEmail(cd.email),
+    firstName: String(cd.name || '').split(/\s+/)[0] || '',
+    card: card ? { brand: card.brand, last4: card.last4 } : null,
+    shipTo: addr ? { city: addr.city || '', state: addr.state || '', zip: addr.postal_code || '' } : null
+  };
 }
 
 function readBook() {
@@ -62,9 +93,10 @@ exports.handler = async (event) => {
   try {
     const v = await verifyPurchase(qs.session_id);
     if (!v.ok) return json(v.code, { ok: false, error: v.error });
-    const pdf = readBook();
+    const pdf = v.product.digital ? readBook() : Buffer.alloc(0);
     const parts = Math.ceil(pdf.length / PART_BYTES);
-    if (qs.check) return json(200, { ok: true, parts, bytes: pdf.length });
+    if (qs.check) return json(200, { ok: true, kind: v.product.key, digital: v.product.digital, ships: v.product.ships, parts: v.product.digital ? parts : 0, summary: v.summary });
+    if (!v.product.digital) return json(403, { ok: false, error: 'no_download' });
     const n = parseInt(qs.part, 10);
     if (!(n >= 0 && n < parts)) return json(400, { ok: false, error: 'bad_part' });
     return {
