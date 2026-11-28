@@ -552,3 +552,5 @@
 .s11-intro.quick .s11-phonewrap{animation:s11quick .35s ease both;}
 .s11-replay{margin-left:.6rem;}
 @media (prefers-reduced-motion:reduce){.s11-intro.quick .s11-phonewrap{animation:none;}}
+
+.s11-introfine{text-align:center; margin:.1rem 0 .7rem;}

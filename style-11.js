@@ -1,5 +1,5 @@
 /* Style-11: the outfit shuffle.
-   Flow: lock-screen notification -> chat -> a short brief -> Roll, Spin or Pick (tailored to the brief) -> a shoppable flat lay.
+   Flow: lock-screen notification -> chat -> a short brief -> Roll, Spin or Pick (matched to the brief) -> a shoppable flat lay.
    Looks live in style-11-looks.js. Mount anywhere with Style11.mount(element); Style11.open() opens the pop-up.
    Optional settings (set before this file loads):
      window.STYLE11_PAY_URL       Stripe link for the day pass
@@ -196,6 +196,7 @@
       return '<div class="s9-hero s11-intro' + (seen ? ' done quick' : '') + '"><p class="s9-psst">Style-11, what’s your outfit emergency?</p>' +
         '<h' + hl + ' class="s9-title" data-title tabindex="-1"><span class="h1-kw">Style-11 outfit shuffle</span><span aria-hidden="true">Style-<em>11</em></span></h' + hl + '>' +
         '<p class="s9-sub">Nothing to wear? Roll for it.</p>' +
+        '<p class="s11-fine s11-introfine">' + (isClient() ? 'Suite Key: unlimited rolls.' : 'No sign-up. ' + FREE_ROLLS + ' free rolls a day.') + '</p>' +
         '<div class="s11-toprow">' +
         '<button type="button" class="s11-snd" data-act="snd" aria-pressed="' + soundOn() + '" aria-label="Sound ' + (soundOn() ? 'on' : 'off') + '">' + (soundOn() ? SNDI.on : SNDI.off) + '</button>' +
         '<button type="button" class="s11-skip" data-act="ff" aria-label="Skip to the end of the text messages"><span>Skip</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
