@@ -233,9 +233,10 @@ function hsvReportChooser(href){
     var T = window.HSV_TIERS, m = document.createElement('div'); m.id = 'hsvChooser'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'hsvChT');
     m.innerHTML = '<div class="ch-panel"><button type="button" class="ch-x" aria-label="Close">×</button>' +
       '<p class="ch-k">Style reports</p><h2 id="hsvChT" tabindex="-1">Which report would you like?</h2>' +
-      T.order.map(function(k){ var t = T.get(k);
-        if (quiz && !T.live(k)) return '<button type="button" class="ch-opt" disabled style="opacity:.55;cursor:default"><b>' + t.name + ' <i>Opens soon</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></button>';
-        return '<button type="button" class="ch-opt" data-k="' + k + '"><b>' + t.name + ' <i>' + T.money(k) + '</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></button>'; }).join('') + '</div>';
+      T.order.map(function(k){ var t = T.get(k), live = T.live(k);
+        return '<div class="ch-row"><div class="ch-info"><b>' + t.name + ' <i>' + T.money(k) + '</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></div>' +
+          '<div class="ch-acts">' + (live ? '<a class="ch-btn" href="color-style-analysis.html?tier=' + k + '">Start my report</a>' : '<span class="ch-btn off">Opens soon</span>') +
+          '<a class="ch-btn ghost" href="digital-signature-style-report.html?opt=' + k + '">What\u2019s inside</a></div></div>'; }).join('') + '</div>';
     function close(){ m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc); }
     function esc(e){ if (e.key === 'Escape') close(); }
     m.addEventListener('click', function(e){

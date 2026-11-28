@@ -39,7 +39,9 @@
     /* a report page can open with nothing chosen yet (p.pick); ?opt=starter picks one */
     if (optIdx === null) {
       optIdx = 0;
-      if (p.pick) { optIdx = -1; var want = new URLSearchParams(location.search).get('opt'); (p.options || []).forEach(function(x, k){ if (x.key === want) optIdx = k; }); }
+      var want = new URLSearchParams(location.search).get('opt');
+      if (p.pick) optIdx = -1;
+      (p.options || []).forEach(function(x, k){ if (want && x.key === want) optIdx = k; });
     }
     var opts = list(p.options), oi = opts ? (p.pick && optIdx < 0 ? -1 : Math.min(optIdx, opts.length - 1)) : 0, o = (opts && oi > -1) ? opts[oi] : {};
     var none = !!(p.pick && oi < 0);

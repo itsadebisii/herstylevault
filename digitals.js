@@ -526,13 +526,13 @@ function digitalCard(p){
       '<div class="vd-choose" hidden><p class="vd-choose-lab">' + (allSoon ? 'Coming soon' : 'Which one?') + '</p>' + opts.map(function(o, i){
         var v = digitalView(p, i), nm = digitalAttr(v.name || o.label);
         var tiny = (p.chooseOnPage && o.blurb) ? '<small>' + digitalAttr(o.blurb) + '</small>' : '';
-        return (digitalSoon(v) && !p.chooseOnPage)
-          ? '<span class="vd-opt is-soon"><b>' + nm + '</b><i>' + (v.price ? v.price + ' \u00b7 ' : '') + 'Coming soon</i></span>'
-          : (p.chooseOnPage
+        return (p.chooseOnPage
             ? '<div class="vd-opt vd-opt-row"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny +
               '<span class="vd-opt-acts">' + ((window.HSV_TIERS && HSV_TIERS.valid(o.key) && !HSV_TIERS.live(o.key)) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Opens soon</span>' : '<a class="btn btn-primary" href="color-style-analysis.html?tier=' + o.key + '">Start my report</a>') +
               '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>'
-            : '<a class="vd-opt" href="' + v.cta.href + '"><b>' + nm + '</b><i>' + (v.price || '') + ' \u2192</i>' + tiny + '</a>');
+            : '<div class="vd-opt vd-opt-row' + (digitalSoon(v) ? ' is-soon' : '') + '"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny +
+              '<span class="vd-opt-acts">' + (digitalSoon(v) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming soon</span>' : '<a class="btn btn-primary" href="' + v.cta.href + '">Buy now</a>') +
+              '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>');
       }).join('') + (allSoon ? '<div class="vd-notify">' + (p.soonCta ? '<a class="btn btn-primary" href="' + p.soonCta.href + '">' + p.soonCta.label + '</a>' : '') + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + '</div>' : '') + '</div>';
   } else {
     var soon = digitalSoon(p);

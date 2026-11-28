@@ -1292,3 +1292,14 @@ footer.site{padding-block:2.1rem 1.1rem;}
 .vd-opt-row{align-items:baseline;}
 .vd-opt-acts{display:flex; flex-basis:100%; gap:.5rem; margin-top:.55rem;}
 .vd-opt-acts .btn{flex:1; text-align:center; padding:.6rem .7rem; font-size:13px; white-space:normal;}
+
+/* Report pop-up: each report has Start and What's inside */
+#hsvChooser .ch-row{display:flex; flex-direction:column; gap:.6rem; padding:.9rem 1.1rem 1rem; background:#fff; border:1px solid var(--line); border-radius:8px;}
+#hsvChooser .ch-info b{display:block; font-weight:600; font-size:15px; color:var(--ink);}
+#hsvChooser .ch-info b i{font-style:normal; font-weight:500; margin-left:.35rem; color:var(--accent);}
+#hsvChooser .ch-info span{display:block; margin-top:.15rem; font-size:13.5px; line-height:1.4; color:var(--ink-soft);}
+#hsvChooser .ch-acts{display:flex; gap:.5rem;}
+#hsvChooser .ch-btn{flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:.65rem .6rem; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:var(--accent-ink); font:500 13.5px/1.2 var(--font-body); text-decoration:none; cursor:pointer;}
+#hsvChooser .ch-btn.ghost{background:#fff; color:var(--accent);}
+#hsvChooser .ch-btn.off{opacity:.55; cursor:default;}
+#hsvChooser .ch-btn:not(.off):hover,#hsvChooser .ch-btn:focus-visible{filter:brightness(.92);}
