@@ -122,7 +122,7 @@
 
   /* ---------- chat (intro) ---------- */
   function chatHtml(){
-    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, what are we feeling?? I got you girlala.">' +
+    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, I got you girlala. Then HerStyleVault is typing another message.">' +
       '<div class="s9-notch" aria-hidden="true"></div>' +
       '<div class="s9-status" aria-hidden="true"><span>9:41</span><span class="s9-sig"><i></i><i></i><i></i><i></i><em></em></span></div>' +
       '<div class="s9-bar" aria-hidden="true"><span class="s9-back">‹</span><span class="s9-av"><img src="' + ICON + '" alt="" width="58" height="33"></span><span class="s9-who">HerStyleVault</span></div>' +
@@ -130,7 +130,8 @@
       '<div style="--d:0.4s" class="s11-pop s9-row me"><p class="b me">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
       '<div style="--d:1.2s" class="s11-pop s9-row me"><p class="b me tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
       '<p class="s9-deliv s11-pop" style="--d:1.6s">Delivered</p>' +
-      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, what are we feeling?? I got you girlala 🫶🏾</p></div></div>' +
+      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, I got you girlala 🫶🏾</p></div>' +
+      '<div style="--d:3.4s" class="s11-pop s9-row them"><p class="b them typing tail"><i></i><i></i><i></i></p></div></div>' +
       '<div class="s9-input" aria-hidden="true"><span class="s9-plus">+</span><span class="s9-field">Message</span></div></div>';
   }
 
