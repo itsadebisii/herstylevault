@@ -332,10 +332,10 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book',
-    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A 48-page fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. Digital or paper, coming soon.',
+    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A 48-page fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
     name: 'The HerStyleVault Coloring Book',
     eyebrow: 'Wind Down · Edition 001',
-    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
     coverImage: 'images/digitals/coloring-book-cover.jpg',
@@ -363,7 +363,7 @@ var DIGITALS = [
       ['Pour a drink and color', 'Take it slow, one chapter at a time. Share your pages and tag @herstylevault.official.']
     ],
     faqs: [
-      ['When is it available?', 'Soon. Email me and I will let you know the moment it is ready.'],
+      ['When is it available?', 'The digital PDF is available now and downloads right after you pay. Paper and hardcover copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
       ['Will there be more editions?', 'This is Edition 001. Ask me to keep you posted on what comes next.']
@@ -372,11 +372,11 @@ var DIGITALS = [
     options: [
       {
         key: 'digital', label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF \u00b7 48 pages', price: '$14.99', priceNote: 'one-time',
-        /* To go live: make a $14.99 Payment Link in Stripe, set it to redirect after payment to
+        /* The $14.99 Payment Link redirects after payment to
            https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
-           then paste the link below, change status to 'live' and the label to 'Buy the Coloring Book'. */
-        status: 'coming-soon', soonNote: 'Coming soon',
-        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+           (the file is delivered by netlify/functions/get-coloring-book.js, which needs COLORING_KEY set in Netlify). */
+        status: 'live',
+        cta: { label: 'Buy the Coloring Book', href: 'https://buy.stripe.com/7sY7sM73L5Cyd2cc137kc03' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
