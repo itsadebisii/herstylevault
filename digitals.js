@@ -516,7 +516,9 @@ function digitalCard(p){
   var allSoon = !!opts && !p.chooseOnPage && opts.every(function(o, i){ return digitalSoon(digitalView(p, i)); });
   var cover = '<a class="vd-media" href="' + url + '" aria-label="Details: ' + digitalAttr(p.name) + '">' + digitalCover(p.pick ? p : (p.cardCover ? { coverImage: p.cardCover, name: p.name, category: p.category } : (opts ? v0 : p))) + '</a>';
   var prices = '', buy;
-  if (opts) {
+  if (allSoon) {
+    buy = '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span>' + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '');
+  } else if (opts) {
     buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose aria-expanded="false">' + (allSoon ? (p.soonLabel || 'Get notified') : (p.buyLabel || 'Buy Now')) + '</button>' +
       '<div class="vd-choose" hidden><p class="vd-choose-lab">' + (allSoon ? 'Coming soon' : 'Which one?') + '</p>' + opts.map(function(o, i){
         var v = digitalView(p, i), nm = digitalAttr(v.name || o.label);
