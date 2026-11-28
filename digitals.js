@@ -528,7 +528,11 @@ function digitalCard(p){
         var tiny = (p.chooseOnPage && o.blurb) ? '<small>' + digitalAttr(o.blurb) + '</small>' : '';
         return (digitalSoon(v) && !p.chooseOnPage)
           ? '<span class="vd-opt is-soon"><b>' + nm + '</b><i>' + (v.price ? v.price + ' \u00b7 ' : '') + 'Coming soon</i></span>'
-          : '<a class="vd-opt" href="' + (p.chooseOnPage ? url + '?opt=' + o.key : v.cta.href) + '"><b>' + nm + '</b><i>' + (v.price || '') + ' \u2192</i>' + tiny + '</a>';
+          : (p.chooseOnPage
+            ? '<div class="vd-opt vd-opt-row"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny +
+              '<span class="vd-opt-acts">' + ((window.HSV_TIERS && HSV_TIERS.valid(o.key) && !HSV_TIERS.live(o.key)) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Opens soon</span>' : '<a class="btn btn-primary" href="color-style-analysis.html?tier=' + o.key + '">Start my report</a>') +
+              '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>'
+            : '<a class="vd-opt" href="' + v.cta.href + '"><b>' + nm + '</b><i>' + (v.price || '') + ' \u2192</i>' + tiny + '</a>');
       }).join('') + (allSoon ? '<div class="vd-notify">' + (p.soonCta ? '<a class="btn btn-primary" href="' + p.soonCta.href + '">' + p.soonCta.label + '</a>' : '') + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + '</div>' : '') + '</div>';
   } else {
     var soon = digitalSoon(p);

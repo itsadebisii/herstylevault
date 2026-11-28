@@ -1287,3 +1287,8 @@ footer.site{padding-block:2.1rem 1.1rem;}
 .offer-help-l{margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem .7rem; font-size:15px; line-height:1.5;}
 .offer-help-l a{color:#181716; text-underline-offset:3px;}
 .offer-help-l a:hover{color:#7A1321;}
+
+/* Report picker on the shop card: start the report, or read about it */
+.vd-opt-row{align-items:baseline;}
+.vd-opt-acts{display:flex; flex-basis:100%; gap:.5rem; margin-top:.55rem;}
+.vd-opt-acts .btn{flex:1; text-align:center; padding:.6rem .7rem; font-size:13px; white-space:normal;}
