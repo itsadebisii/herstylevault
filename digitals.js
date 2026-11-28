@@ -52,7 +52,7 @@ var DIGITALS = [
     ],
     options: [
       {
-        key: 'starter', label: 'Starter', badge: '10 pages', blurb: HSV_TIERS_T('starter').blurb,
+        key: 'starter', peek: ["Your color season and palette", "Hair, makeup and nail shades", "Outfit formulas by occasion"], label: 'Starter', badge: '10 pages', blurb: HSV_TIERS_T('starter').blurb,
         name: 'Starter Style Report', seoName: 'Starter Style Report',
         status: HSV_TIERS_LIVE('starter') ? '' : 'coming-soon', soonNote: 'Opens very soon.',
         coverImage: 'images/digitals/report-cover-starter.jpg',
@@ -96,7 +96,7 @@ var DIGITALS = [
         meta: 'Instant results · One-time payment · No account needed'
       },
       {
-        key: 'blueprint', label: 'Blueprint', badge: '15 pages', blurb: HSV_TIERS_T('blueprint').blurb,
+        key: 'blueprint', peek: ["Your color season and palette", "Body shape and fit notes", "12-piece starter capsule"], label: 'Blueprint', badge: '15 pages', blurb: HSV_TIERS_T('blueprint').blurb,
         name: 'Blueprint Style Report', seoName: 'Blueprint Style Report',
         status: HSV_TIERS_LIVE('blueprint') ? '' : 'coming-soon', soonNote: 'Opens very soon.',
         coverImage: 'images/digitals/report-cover-blueprint.jpg',
@@ -147,7 +147,7 @@ var DIGITALS = [
         meta: 'Instant results · One-time payment · No account needed'
       },
       {
-        key: 'signature', label: 'Signature', badge: '21 pages', blurb: HSV_TIERS_T('signature').blurb,
+        key: 'signature', peek: ["Colors, body shape, persona", "6 outfit recipes + capsule", "Shopping links for your budget"], label: 'Signature', badge: '21 pages', blurb: HSV_TIERS_T('signature').blurb,
         name: 'Signature Style Report', seoName: 'Signature Style Report',
         status: HSV_TIERS_LIVE('signature') ? '' : 'coming-soon', soonNote: 'Opens very soon.',
         coverImage: 'images/digitals/report-cover.jpg',
@@ -238,7 +238,7 @@ var DIGITALS = [
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
     options: [
       {
-        key: 'guide', label: 'Guide', badge: '11 pages',
+        key: 'guide', peek: ["Zone-by-zone closet reset", "Keep, Sell, Donate system", "Printable Wardrobe Gap Builder"], label: 'Guide', badge: '11 pages',
         name: 'The Wardrobe Detox Guide',
         headline: 'Reset your closet, <em>one zone at a time</em>',
         lead: 'The Wardrobe Detox Guide is the calm, step-by-step method I use to clear a closet without the overwhelm. Work through your closet, drawers, shoes and purses one zone at a time, with checklists to tick off as you go.',
@@ -286,7 +286,7 @@ var DIGITALS = [
         meta: 'Instant PDF download · One-time payment · 11 pages'
       },
       {
-        key: 'checklist', label: 'Checklist', badge: '1 page',
+        key: 'checklist', peek: ["One printable page", "3 zones + Keep, Sell, Donate", "A scoreboard for your wins"], label: 'Checklist', badge: '1 page',
         name: 'The Wardrobe Detox Checklist',
         headline: 'Detox your closet, <em>in one sitting</em>',
         lead: 'The Wardrobe Detox Checklist is one page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a scoreboard for your wins. Use it on its own, or right alongside the Guide.',
@@ -371,7 +371,7 @@ var DIGITALS = [
     buyLabel: 'Choose Your Copy',
     options: [
       {
-        key: 'digital', label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF \u00b7 48 pages', price: '$14.99', priceNote: 'one-time',
+        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF \u00b7 48 pages', price: '$14.99', priceNote: 'one-time',
         /* The $14.99 Payment Link redirects after payment to
            https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
            (the file is delivered by netlify/functions/get-coloring-book.js, which needs COLORING_KEY set in Netlify). */
@@ -380,7 +380,7 @@ var DIGITALS = [
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
-        key: 'paper', label: 'Paper Copy', name: 'Coloring Book: Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
+        key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and hold it in your hands</em>',
@@ -407,7 +407,7 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'hard', label: 'Hard Copy', name: 'Coloring Book: Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
+        key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-hardback.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and keep it forever</em>',
@@ -434,7 +434,7 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'bundle', label: 'Digital + Paper', name: 'Coloring Book: Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
+        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-bundle.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
@@ -514,6 +514,11 @@ function digitalCover(p, first){
 function digitalLiveLinks(except){
   return visibleDigitals().filter(function(d){ return d !== except && (d.chooseOnPage || !(d.options ? digitalSoon(digitalView(d, 0)) && digitalSoon(digitalView(d, 1)) : digitalSoon(d))); }).map(function(d){ return '<a href="' + digitalUrl(d) + '">' + digitalAttr(d.name.replace(/^The /, '')) + '</a>'; }).join(' &middot; ');
 }
+/* a small "what you are getting" peek for a version: its cover, what kind of file it is, and the first three things inside */
+function digitalPeek(v){
+  var inc = (v.peek || v.includes || []).slice(0, 3).map(function(t){ return '<li>' + digitalAttr(t) + '</li>'; }).join('');
+  return '<span class="vd-peekbox"><span class="vd-thumb">' + digitalCover(v) + '</span><span class="vd-peektx">' + (v.badge ? '<em>' + digitalAttr(v.badge) + '</em>' : '') + (inc ? '<ul>' + inc + '</ul>' : '') + '</span></span>';
+}
 function digitalCard(p){
   var url = digitalUrl(p), opts = p.options, v0 = digitalView(p, 0);
   var allSoon = !!opts && !p.chooseOnPage && opts.every(function(o, i){ return digitalSoon(digitalView(p, i)); });
@@ -527,10 +532,10 @@ function digitalCard(p){
         var v = digitalView(p, i), nm = digitalAttr(v.name || o.label);
         var tiny = (p.chooseOnPage && o.blurb) ? '<small>' + digitalAttr(o.blurb) + '</small>' : '';
         return (p.chooseOnPage
-            ? '<div class="vd-opt vd-opt-row"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny +
+            ? '<div class="vd-opt vd-opt-row"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny + digitalPeek(v) +
               '<span class="vd-opt-acts">' + ((window.HSV_TIERS && HSV_TIERS.valid(o.key) && !HSV_TIERS.live(o.key)) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Opens soon</span>' : '<a class="btn btn-primary" href="color-style-analysis.html?tier=' + o.key + '">Start my report</a>') +
               '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>'
-            : '<div class="vd-opt vd-opt-row' + (digitalSoon(v) ? ' is-soon' : '') + '"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny +
+            : '<div class="vd-opt vd-opt-row' + (digitalSoon(v) ? ' is-soon' : '') + '"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny + digitalPeek(v) +
               '<span class="vd-opt-acts">' + (digitalSoon(v) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming soon</span>' : '<a class="btn btn-primary" href="' + v.cta.href + '">Buy now</a>') +
               '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>');
       }).join('') + (allSoon ? '<div class="vd-notify">' + (p.soonCta ? '<a class="btn btn-primary" href="' + p.soonCta.href + '">' + p.soonCta.label + '</a>' : '') + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + '</div>' : '') + '</div>';

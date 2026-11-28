@@ -1303,3 +1303,15 @@ footer.site{padding-block:2.1rem 1.1rem;}
 #hsvChooser .ch-btn.ghost{background:#fff; color:var(--accent);}
 #hsvChooser .ch-btn.off{opacity:.55; cursor:default;}
 #hsvChooser .ch-btn:not(.off):hover,#hsvChooser .ch-btn:focus-visible{filter:brightness(.92);}
+
+/* Peek inside each version: small cover, file type, first three things inside */
+.vd-peekbox{display:flex; flex-basis:100%; gap:.75rem; align-items:flex-start; margin-top:.45rem;}
+.vd-peekbox .vd-thumb{flex:0 0 58px; width:58px;}
+.vd-peektx{flex:1; min-width:0;}
+.vd-peektx em{display:block; font-style:normal; font:600 11px var(--font-body); letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
+.vd-peektx ul{margin:.25rem 0 0; padding:0; list-style:none;}
+.vd-peektx li{position:relative; padding-left:.9rem; font-size:12.5px; line-height:1.45; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:400;}
+.vd-peektx li::before{content:""; position:absolute; left:.1rem; top:.62em; width:4px; height:4px; border-radius:50%; background:var(--accent);}
+.vd-peekbox{min-width:0; max-width:100%;}
+.vd-peektx{overflow:hidden;}
+.vd-peektx ul,.vd-peektx li{min-width:0; max-width:100%;}
