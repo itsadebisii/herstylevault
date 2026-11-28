@@ -435,7 +435,7 @@ var DIGITALS = [
       },
       {
         key: 'bundle', label: 'Digital + Paper', name: 'Coloring Book: Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
+        coverImage: 'images/digitals/coloring-book-bundle.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
         lead: 'Get the digital PDF to start coloring right away, plus the softcover paper copy shipped to your door. You save $10 compared with buying both.',
