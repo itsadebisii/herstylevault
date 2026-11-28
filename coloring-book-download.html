@@ -65,7 +65,12 @@
       '<li>Markers can bleed through regular paper. Slip a sheet of scrap paper behind the page you are coloring.</li>' +
       '<li>Keep this page’s link. You can come back and download it again anytime.</li></ul>' + (m.shipTo ? '<div style="margin-top:2rem;">' + shipBlock('paper') + '</div>' : '') + tail();
   }
-  function tail(){ return '<p class="sub center" style="margin:2.2rem auto 0;font-size:14px;">Want hands-on help next? <a href="book.html">Book a free consultation</a> or <a href="shop.html">see everything I offer</a>.</p>'; }
+  function tail(){
+    var lk = 'style="color:#7A1321;text-underline-offset:2px;"';
+    return '<aside style="max-width:460px;margin:2.2rem auto 0;padding:1.1rem 1.3rem;background:#FAF9F6;border:1px solid #DCD8D0;border-radius:8px;text-align:center;" aria-label="More from HerStyleVault">' +
+      '<h2 style="font:500 22px/1.2 var(--font-display,serif);margin:0 0 .45rem;">Love playing with color?</h2>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#3a3633;">Bring that same low-stress energy into your closet\u2014start small with <a href="services.html" ' + lk + '>\u00c0 La Carte Services</a> or <a href="vault-digitals.html" ' + lk + '>Vault Digitals</a>, or explore <a href="packages.html" ' + lk + '>Private Styling Packages</a> and <a href="her-style-suite.html" ' + lk + '>Her Style Suite</a>.</p></aside>';
+  }
   if (!sid) { problem('This page needs the link you were sent right after checkout. If you paid and lost it, email me and I’ll send your order details.'); return; }
   fetch(base + '&check=1').then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(res){
     if (!(res.j && res.j.ok)) {
