@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=996995df">
+<link rel="stylesheet" href="theme.css?v=19bcfc9d">
 </head>
 <body class="lbk-page">
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -96,8 +96,8 @@
     var savedCount = LOOKBOOK.filter(function(i){ return isSaved(i.slug); }).length;
     var list = LOOKBOOK.filter(function(i){ return filter === 'Saved' ? isSaved(i.slug) : (filter === 'All' || i.tag === filter); });
     grid.className = 'lbk-looks is-grid';
-    grid.innerHTML = '<div class="lbk-bar"><h2 class="lbk-cat">Concierge <em>Catalog</em></h2><p class="lbk-cat-sub">The Winter Edit. Tap a look to see the pieces. Next theme coming soon, stay tuned.</p>' +
-      '<div class="lbk-chips" role="group" aria-label="Filter by occasion">' + tags().map(function(t){ return '<button type="button" class="lbk-chip' + (t === filter ? ' on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (t === filter) + '">' + (t === 'Saved' ? '\u2661 Saved (' + savedCount + ')' : esc(t)) + '</button>'; }).join('') + '</div>' + (filter === 'Saved' ? '<p class="lbk-savednote">Saved on this device. They show up in Style-11 too, under Saved looks.</p>' : '') + '</div>' +
+    grid.innerHTML = '<div class="lbk-bar"><h2 class="lbk-cat">Concierge <em>Catalog</em></h2><p class="lbk-cat-sub">The Winter Edit. Tap any look for its piece links, or let <a href="style11.html" data-style11>Style-11</a> pick one in a second. Next theme coming soon.</p>' +
+      '<div class="lbk-chips" role="group" aria-label="Filter by occasion">' + tags().map(function(t){ return '<button type="button" class="lbk-chip' + (t === filter ? ' on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (t === filter) + '">' + (t === 'Saved' ? '\u2661 Saved (' + savedCount + ')' : esc(t)) + '</button>'; }).join('') + '</div>' + '<p class="lbk-count" role="status" aria-live="polite">' + (filter === 'All' ? '<b>' + list.length + '</b> looks' : (filter === 'Saved' ? '<b>' + list.length + '</b> saved ' + (list.length === 1 ? 'look' : 'looks') : 'Showing <b>' + list.length + '</b> of ' + LOOKBOOK.length + ' looks &middot; ' + esc(filter))) + (filter !== 'All' ? ' <button type="button" class="lbk-clearf">Show all</button>' : '') + '</p>' + (filter === 'Saved' ? '<p class="lbk-savednote">Saved on this device. They show up in Style-11 too, under Saved looks.</p>' : '') + '</div>' +
       '<div class="lbk-grid">' + list.map(function(i){
         return '<a class="lbk-card" href="#' + i.slug + '" aria-label="' + esc(i.title) + ', ' + esc(tagOf(i)) + '">' + art(i, false) +
           '<span class="lbk-card-tag">' + esc(tagOf(i)) + '</span><span class="lbk-card-name">' + esc(i.title) + '</span>' + dots(i.colors) + '</a>';
@@ -159,6 +159,8 @@
   }
   window.addEventListener('hashchange', route);
   grid.addEventListener('click', function(e){
+    var clr = e.target.closest('.lbk-clearf');
+    if (clr) { filter = 'All'; renderGrid(); return; }
     var sv = e.target.closest('.lbk-savebtn');
     if (sv) { var a = savedIds(), id = sv.getAttribute('data-save'), k = a.indexOf(id); if (k < 0) a.push(id); else a.splice(k, 1); try { localStorage.setItem(SAVEKEY, JSON.stringify(a)); } catch (x) {} sv.setAttribute('aria-pressed', k < 0); sv.querySelector('span').textContent = k < 0 ? 'Saved' : 'Save'; say(k < 0 ? 'Saved. Find it in Style-11 under Saved looks.' : 'Removed from saved looks.'); return; }
     var cp = e.target.closest('.lbk-copybtn');

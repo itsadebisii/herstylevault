@@ -1251,3 +1251,13 @@ footer.site{padding-block:2.1rem 1.1rem;}
 }
 
 .lbk-savednote{margin:.7rem auto 0; max-width:36ch; font-size:12.5px; line-height:1.4; color:#7A5A56; font-style:italic; text-align:center;}
+
+/* grid view: look count, link in the intro, roomier two-column grid on phones */
+.lbk-count{letter-spacing:.14em;}
+.lbk-count b{color:#8B1226; font-weight:600;}
+.lbk-clearf{margin-left:.4rem; padding:0; border:0; background:none; color:#8B1226; font:500 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+.lbk-cat-sub a{color:#8B1226; text-decoration:underline; text-underline-offset:2px;}
+@media (max-width:559px){
+  .lbk-bar{margin-bottom:1.9rem;}
+  .lbk-grid{gap:2.2rem 1.4rem; padding-bottom:1.8rem;}
+}
