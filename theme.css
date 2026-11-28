@@ -1333,3 +1333,6 @@ footer.site{padding-block:2.1rem 1.1rem;}
 .rn-fine{margin:1.2rem auto 0; text-align:center; font-size:13px; color:var(--ink-soft);}
 .rn-slide .heading{font-family:var(--font-display); font-weight:400; text-align:left;}
 .rn-slide .heading em{font-style:italic;}
+
+/* Fanned covers: on tablets and large phones keep the stack a fixed size so the pages never run off the top */
+@media (max-width:820px){ .rep-visual{width:100%; max-width:440px; margin-left:auto; margin-right:auto;} }
