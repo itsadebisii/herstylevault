@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Coloring Book | HerStyleVault</title>
+<meta name="author" content="HerStyleVault">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=9f9fb40d">
+</head>
+<body>
+<header class="site"><nav><div class="nav-mount"></div></nav></header>
+
+<section class="band wrap" style="max-width:720px;">
+<p class="eyebrow center" id="gdEyebrow">One moment</p>
+<h1 class="page-title center" id="gdTitle">Checking your purchase…</h1>
+<div id="gdBody" class="center" style="margin-top:1.4rem;"><p class="sub center" style="margin:0 auto;">This only takes a second.</p></div>
+</section>
+
+<footer class="site"><div class="footer-mount"></div></footer>
+<script src="site.js?v=309abe77"></script>
+<script>
+(function(){
+  var sid = new URLSearchParams(location.search).get('session_id') || '';
+  var eb = document.getElementById('gdEyebrow'), tt = document.getElementById('gdTitle'), bd = document.getElementById('gdBody');
+  var base = '/.netlify/functions/get-coloring-book?session_id=' + encodeURIComponent(sid);
+  var FILE = 'The-HerStyleVault-Coloring-Book.pdf';
+  var MAIL = 'contact.html?topic=Digital%20products&note=My%20Coloring%20Book%20download%20is%20not%20working.';
+  function problem(msg){
+    eb.textContent = 'Something went wrong';
+    tt.innerHTML = 'We couldn\u2019t load your <em>coloring book</em>';
+    bd.innerHTML = '<p class="sub center" style="margin:0 auto 1.2rem;">' + msg + '</p><div class="cta-row"><a class="btn btn-primary" href="' + MAIL + '">Contact Us and I\u2019ll send it</a></div>';
+  }
+  function ready(url){
+    eb.textContent = 'Thank you';
+    tt.innerHTML = 'Your coloring book is <em>ready</em>';
+    bd.innerHTML =
+      '<p class="sub center" style="margin:0 auto 1.6rem;">Your payment went through. Tap the button to download The HerStyleVault Coloring Book as a PDF.</p>' +
+      '<div class="cta-row"><a class="btn btn-primary" id="cbDl" href="' + url + '" download="' + FILE + '">Download Your Coloring Book (PDF)</a></div>' +
+      '<p class="sub center" style="margin:1rem auto 0;font-size:13px;">Having trouble saving it? <a href="' + url + '" target="_blank" rel="noopener">Open it in your browser</a> and save from there. On iPhone, tap the share icon, then Save to Files. On a computer, check your Downloads folder.</p>' +
+      '<ul class="dg-list" style="text-align:left;max-width:460px;margin:2rem auto 0;">' +
+      '<li>Print as many copies as you like for yourself. It is for personal use only, not for sharing or resale.</li>' +
+      '<li>Markers can bleed through regular paper. Slip a sheet of scrap paper behind the page you are coloring.</li>' +
+      '<li>Keep this page\u2019s link. You can come back and download it again anytime.</li>' +
+      '<li>Your receipt is on its way from Stripe. Questions? <a href="contact.html">Contact us</a>.</li></ul>' +
+      '<p class="sub center" style="margin:2.2rem auto 0;font-size:14px;">Want hands-on help next? <a href="book.html">Book a free consultation</a> or <a href="shop.html">see everything I offer</a>.</p>';
+  }
+  if (!sid) { problem('This page needs the link you were sent right after checkout. If you paid and lost it, email me and I\u2019ll send your coloring book.'); return; }
+  fetch(base + '&check=1').then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(res){
+    if (res.j && res.j.ok) {
+      eb.textContent = 'Thank you';
+      tt.innerHTML = 'Getting your coloring book <em>ready</em>';
+      var n = res.j.parts, got = [], i = 0;
+      bd.innerHTML = '<p class="sub center" id="cbProg" style="margin:0 auto;">Preparing your book, part 1 of ' + n + '\u2026</p>';
+      (function next(){
+        if (i >= n) { ready(URL.createObjectURL(new Blob(got, { type: 'application/pdf' }))); return; }
+        fetch(base + '&part=' + i).then(function(r){ if (!r.ok) throw new Error('part'); return r.arrayBuffer(); }).then(function(buf){
+          got.push(new Uint8Array(buf)); i++;
+          var p = document.getElementById('cbProg'); if (p && i < n) p.textContent = 'Preparing your book, part ' + (i + 1) + ' of ' + n + '\u2026';
+          next();
+        }).catch(function(){ problem('Your book didn\u2019t finish loading. Please refresh this page to try again.'); });
+      })();
+    } else if (res.s === 402) {
+      problem('Your payment hasn\u2019t finished processing yet. Wait a moment, then refresh this page.');
+    } else {
+      problem('If you just paid, wait a moment and refresh. If it still doesn\u2019t work, email me and I\u2019ll send your coloring book right away.');
+    }
+  }).catch(function(){ problem('We couldn\u2019t reach the download service. Please refresh, or email me and I\u2019ll send your coloring book.'); });
+})();
+</script>
+<script src="arrows.js?v=ad91749e"></script>
+</body>
+</html>

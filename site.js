@@ -346,7 +346,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
 
 /* ===== "Not sure where to start?" helper: a short pick-one guide that recommends a package, service or digital ===== */
 (function(){
-  var skip = /(analysis-results|color-style-analysis|guide-download)/.test(location.pathname);
+  var skip = /(analysis-results|color-style-analysis|guide-download|coloring-book-download)/.test(location.pathname);
   if (skip || window.__hsvHelper) return; window.__hsvHelper = true;
   var R = {
     unlock:   {n:'The Unlock', p:'$225', u:'package-unlock.html', t:'3 sessions and 5 complete outfits. A great place to start: you learn your colors and shape and leave with a plan.'},

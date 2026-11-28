@@ -372,6 +372,9 @@ var DIGITALS = [
     options: [
       {
         key: 'digital', label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF \u00b7 48 pages', price: '$14.99', priceNote: 'one-time',
+        /* To go live: make a $14.99 Payment Link in Stripe, set it to redirect after payment to
+           https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
+           then paste the link below, change status to 'live' and the label to 'Buy the Coloring Book'. */
         status: 'coming-soon', soonNote: 'Coming soon',
         cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
         meta: 'Instant delivery \u00b7 One-time payment'
