@@ -85,7 +85,7 @@ exports.handler = async (event) => {
   const qs = event.queryStringParameters || {};
   // Setup check you can open in a browser: /.netlify/functions/get-coloring-book?health=1  (shows only ok / what is missing, never the file)
   if (qs.health) {
-    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, coloringKey: !!process.env.COLORING_KEY, book: 'unknown' };
+    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, coloringKey: !!process.env.COLORING_KEY, context: process.env.CONTEXT || 'unknown', book: 'unknown' };
     try { const pdf = readBook(); out.book = pdf.subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.book = String(e.message || 'error').slice(0, 40); }
     out.ok = out.stripeKey && out.coloringKey && out.book === 'ok';
     return json(out.ok ? 200 : 500, out);
