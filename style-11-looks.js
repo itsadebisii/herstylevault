@@ -40,7 +40,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "dayout",
     "brunch",
-    "birthday"
+    "birthday",
+    "work"
    ],
    "time": [
     "morning",
@@ -336,11 +337,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dinner",
-    "date"
+    "date",
+    "holiday"
    ],
    "time": [
     "evening",
-    "night"
+    "night",
+    "afternoon"
    ],
    "vibe": [
     "polished",
@@ -472,7 +475,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "wedding",
-    "dinner"
+    "dinner",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -621,7 +625,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "nightout",
-    "birthday"
+    "birthday",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -1077,7 +1082,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "birthday",
-    "nightout"
+    "nightout",
+    "holiday"
    ],
    "time": [
     "afternoon",
@@ -1208,7 +1214,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "wedding",
-    "dinner"
+    "dinner",
+    "holiday"
    ],
    "time": [
     "afternoon",
@@ -1332,7 +1339,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "dinner",
-    "wedding"
+    "wedding",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -1472,11 +1480,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "nightout",
-    "dinner"
+    "dinner",
+    "holiday"
    ],
    "time": [
     "night",
-    "evening"
+    "evening",
+    "afternoon"
    ],
    "vibe": [
     "polished",
@@ -1758,7 +1768,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dayout",
-    "birthday"
+    "birthday",
+    "work"
    ],
    "time": [
     "morning",
@@ -2349,7 +2360,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "dinner",
     "birthday",
-    "nightout"
+    "nightout",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -2629,11 +2641,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dayout",
-    "brunch"
+    "brunch",
+    "work"
    ],
    "time": [
     "morning",
-    "afternoon"
+    "afternoon",
+    "evening"
    ],
    "vibe": [
     "easy",
@@ -2774,7 +2788,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "dayout",
     "brunch",
-    "birthday"
+    "birthday",
+    "work"
    ],
    "time": [
     "morning",
@@ -3499,7 +3514,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "dinner",
-    "birthday"
+    "birthday",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -3639,7 +3655,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "wedding",
-    "dinner"
+    "dinner",
+    "holiday"
    ],
    "time": [
     "afternoon",
@@ -3786,11 +3803,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dinner",
-    "nightout"
+    "nightout",
+    "holiday"
    ],
    "time": [
     "evening",
-    "night"
+    "night",
+    "afternoon"
    ],
    "vibe": [
     "polished"
@@ -3916,7 +3935,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "nightout",
-    "birthday"
+    "birthday",
+    "holiday"
    ],
    "time": [
     "night",
@@ -4051,7 +4071,8 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dinner",
-    "dayout"
+    "dayout",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -4676,11 +4697,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dinner",
-    "date"
+    "date",
+    "holiday"
    ],
    "time": [
     "evening",
-    "night"
+    "night",
+    "afternoon"
    ],
    "vibe": [
     "polished"
@@ -4818,11 +4841,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "nightout",
-    "dinner"
+    "dinner",
+    "holiday"
    ],
    "time": [
     "night",
-    "evening"
+    "evening",
+    "afternoon"
    ],
    "vibe": [
     "polished"
@@ -4968,7 +4993,9 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dayout",
-    "dinner"
+    "dinner",
+    "work",
+    "holiday"
    ],
    "time": [
     "morning",
@@ -5267,11 +5294,13 @@ window.STYLE11_LOOKS = [
   "tags": {
    "occ": [
     "dayout",
-    "brunch"
+    "brunch",
+    "work"
    ],
    "time": [
     "morning",
-    "afternoon"
+    "afternoon",
+    "evening"
    ],
    "vibe": [
     "polished"
@@ -5390,7 +5419,8 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "dinner",
-    "birthday"
+    "birthday",
+    "holiday"
    ],
    "time": [
     "evening",
@@ -5536,11 +5566,13 @@ window.STYLE11_LOOKS = [
    "occ": [
     "date",
     "dinner",
-    "nightout"
+    "nightout",
+    "holiday"
    ],
    "time": [
     "evening",
-    "night"
+    "night",
+    "afternoon"
    ],
    "vibe": [
     "bold",
@@ -5657,11 +5689,13 @@ window.STYLE11_LOOKS = [
    "occ": [
     "dayout",
     "brunch",
-    "shower"
+    "shower",
+    "work"
    ],
    "time": [
     "morning",
-    "afternoon"
+    "afternoon",
+    "evening"
    ],
    "vibe": [
     "polished",
@@ -5810,7 +5844,9 @@ window.STYLE11_LOOKS = [
    "occ": [
     "dayout",
     "brunch",
-    "birthday"
+    "birthday",
+    "work",
+    "holiday"
    ],
    "time": [
     "morning",

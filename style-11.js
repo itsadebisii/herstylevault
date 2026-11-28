@@ -15,9 +15,9 @@
   var noHover = window.matchMedia && matchMedia('(hover: none)').matches;
 
   /* ---------- the brief ---------- */
-  var OCC = [{k:'dinner',t:'Dinner'},{k:'date',t:'Date night'},{k:'brunch',t:'Brunch'},{k:'shower',t:'Baby shower'},{k:'wedding',t:'Wedding guest'},{k:'birthday',t:'Birthday'},{k:'nightout',t:'Night out'},{k:'dayout',t:'Day out'}];
-  var T_EVE = [['Early evening','evening'],['Night','night']], T_DAY = [['Morning','morning'],['Afternoon','afternoon']];
-  var TIMES = {dinner:T_EVE, date:T_EVE, brunch:T_DAY, shower:T_DAY, wedding:[['Afternoon','afternoon'],['Evening','evening']], birthday:[['Afternoon','afternoon'],['Evening','evening'],['Night','night']], nightout:[['Night','night']], dayout:T_DAY};
+  var OCC = [{k:'dinner',t:'Dinner'},{k:'date',t:'Date night'},{k:'brunch',t:'Brunch'},{k:'work',t:'Work'},{k:'dayout',t:'Day out'},{k:'nightout',t:'Night out'},{k:'holiday',t:'Holiday party'},{k:'birthday',t:'Birthday'},{k:'wedding',t:'Wedding guest'},{k:'shower',t:'Baby shower'}];
+  var T_MOR = ['Morning','morning'], T_AFT = ['Afternoon','afternoon'], T_EVE = ['Evening','evening'], T_NIT = ['Night','night'];
+  var TIMES = {dinner:[T_AFT,['Early evening','evening'],T_NIT], date:[T_AFT,['Early evening','evening'],T_NIT], brunch:[T_MOR,T_AFT], work:[T_MOR,T_AFT,['After work','evening']], dayout:[T_MOR,T_AFT,T_EVE], nightout:[T_EVE,T_NIT], holiday:[T_AFT,T_EVE,T_NIT], birthday:[T_AFT,T_EVE,T_NIT], wedding:[T_AFT,T_EVE,T_NIT], shower:[T_MOR,T_AFT]};
   var LOOKING = [{k:'whole',t:'The whole outfit'},{k:'dress',t:'A dress'},{k:'shoes',t:'Shoes'},{k:'accessories',t:'Bag and jewelry'},{k:'separates',t:'Top and bottom'}];
   var TYPES = {dress:['dress'], shoes:['shoes'], accessories:['bag','jewelry'], separates:['top','bottom']};
   var VIBES = [{k:'polished',t:'Polished'},{k:'romantic',t:'Romantic'},{k:'bold',t:'Bold'},{k:'easy',t:'Easy'}];
@@ -75,7 +75,11 @@
     if (t.wx.indexOf(b.wx) > -1) s += 1;
     return s;
   }
-  function ranked(b){ return LOOKS.map(function(l){ return {look:l, s:score(l, b)}; }).sort(function(x, y){ return y.s - x.s; }); }
+  function ranked(b){
+    var pool = LOOKS, want = b.looking && b.looking !== 'whole' ? TYPES[b.looking] : null;
+    if (want) { var has = LOOKS.filter(function(l){ return hasType(l, want); }); if (has.length) pool = has; }
+    return pool.map(function(l){ return {look:l, s:score(l, b)}; }).sort(function(x, y){ return y.s - x.s; });
+  }
 
   /* ---------- Pinterest search from the brief ---------- */
   function pinUrl(b){
@@ -118,7 +122,7 @@
 
   /* ---------- chat (intro) ---------- */
   function chatHtml(){
-    return '<div class="s9-phone" role="img" aria-label="A text conversation. A client writes: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. The stylist replies: I got you girlala. What are we doing this weekend? What are your vibes?">' +
+    return '<div class="s9-phone" role="img" aria-label="A text conversation. A client writes: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. The stylist replies: I got you girlala. Dinner sounds good, what are your vibes?">' +
       '<div class="s9-notch" aria-hidden="true"></div>' +
       '<div class="s9-status" aria-hidden="true"><span>9:41</span><span class="s9-sig"><i></i><i></i><i></i><i></i><em></em></span></div>' +
       '<div class="s9-bar" aria-hidden="true"><span class="s9-back">‹</span><span class="s9-av"><img src="' + ICON + '" alt="" width="58" height="33"></span><span class="s9-who">HerStyleVault</span></div>' +
@@ -126,7 +130,7 @@
       '<div style="--d:0.4s" class="s11-pop s9-row them"><p class="b them">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
       '<div style="--d:1.2s" class="s11-pop s9-row them"><p class="b them tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
       '<div style="--d:2.1s" class="s11-pop s9-row me"><p class="b me">I got you girlala 🫶🏾</p></div>' +
-      '<div style="--d:2.9s" class="s11-pop s9-row me"><p class="b me tail">What are we doing this weekend? What are your vibes??</p></div>' +
+      '<div style="--d:2.9s" class="s11-pop s9-row me"><p class="b me tail">Dinner sounds good, what are your vibes??</p></div>' +
       '<p class="s9-deliv s11-pop" style="--d:3.3s">Delivered</p>' +
       '<div style="--d:3.7s" class="s11-pop s9-row them"><p class="b them typing tail"><i></i><i></i><i></i></p></div></div>' +
       '<div class="s9-input" aria-hidden="true"><span class="s9-plus">+</span><span class="s9-field">Message</span></div></div>';
@@ -230,14 +234,14 @@
     }
     function methodsHtml(){
       var M = [['roll','Roll'],['spin','Spin'],['pick','Pick']];
-      return '<div class="s9-methods" role="group" aria-label="How do you want to play?">' + M.map(function(m){
+      return '<p class="s11-modelab">Free modes <em>' + (isClient() ? 'unlimited with your key' : 'each play uses a roll') + '</em></p><div class="s9-methods" role="group" aria-label="Free modes: how do you want to play?">' + M.map(function(m){
         return '<button type="button" class="s9-m' + (st.method === m[0] ? ' on' : '') + '" data-method="' + m[0] + '" aria-pressed="' + (st.method === m[0]) + '">' + IC[m[0]] + ' ' + m[1] + '</button>';
       }).join('') + '</div>' + bonusHtml();
     }
     /* Suite Key bonus modes: open for key holders, shown locked for everyone else */
     function bonusHtml(){
       var B = [['scratch','Scratch'],['gift','Gift box'],['door','Doors']], has = isClient();
-      return '<div class="s9-methods s11-bonus" role="group" aria-label="Suite Key bonus modes">' + B.map(function(m){
+      return '<p class="s11-modelab key">' + (has ? 'Suite Key modes <em>unlocked, unlimited</em>' : IC.lock + ' Suite Key modes <em>locked</em>') + '</p><div class="s9-methods s11-bonus' + (has ? ' open' : ' shut') + '" role="group" aria-label="Suite Key bonus modes">' + B.map(function(m){
         if (has) return '<button type="button" class="s9-m' + (st.method === m[0] ? ' on' : '') + '" data-method="' + m[0] + '" aria-pressed="' + (st.method === m[0]) + '">' + IC[m[0]] + ' ' + m[1] + '</button>';
         return '<button type="button" class="s9-m locked" data-act="key" aria-label="' + m[1] + ', a bonus mode. Enter a Suite Key to unlock.">' + IC.lock + ' ' + m[1] + '</button>';
       }).join('') + '</div>';
@@ -312,9 +316,9 @@
       return '<section class="s9-quiz s11-keyscr"><p class="s11-kicker">Suite Key</p><h2 class="s9-h2" data-title tabindex="-1">Have a Suite Key?</h2>' +
         '<p class="s9-rsub">Your key came with your style guide. It unlocks unlimited rolls and three bonus modes: Scratch to reveal, Gift box and Doors.</p>' +
         '<form class="s11-wl s11-keyform" id="cc" novalidate><label class="s11-vh" for="ccCode">Suite Key</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn">Unlock</button></form>' +
-        '<p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p>' +
-        '<p class="s11-fine">No key yet? One comes with every package. <a href="packages.html" target="_blank" rel="noopener">See the packages</a></p>' +
-        '<button type="button" class="s9-back-btn" data-act="keyback">\u2039 Back</button></section>';
+        '<p class="s11-keymsg" id="ccMsg" role="status" aria-live="polite"></p>' +
+        '<p class="s11-fine">No key yet? One comes with every Private Styling Package.</p>' +
+        '<div class="s11-keyout"><button type="button" class="lbk-btn ghost" data-act="keyback">\u2039 Back to the modes</button><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener">See Private Styling Packages</a></div></section>';
     }
     function renderLocked(){
       var total = FREE_ROLLS + EARN, back = '<button type="button" class="s9-back-btn" data-act="toplay">‹ Back</button></section>';
@@ -653,9 +657,14 @@
     root.addEventListener('submit', function(e){
       if (e.target.id === 'cc') {
         e.preventDefault();
-        var cm = view.querySelector('#ccMsg');
-        if (tryKey(view.querySelector('#ccCode').value)) { cm.textContent = 'Suite Key accepted. Unlimited rolls and bonus modes unlocked!'; setTimeout(function(){ st.picks = null; st.method = 'roll'; go('play'); }, 900); }
-        else cm.textContent = 'That key did not work. Check it and try again, or reach out and I will help.';
+        var cm = view.querySelector('#ccMsg'), ci = view.querySelector('#ccCode'), cf = view.querySelector('#cc');
+        function keyMsg(kind, txt){ cm.className = 's11-keymsg ' + kind; cm.textContent = txt; ci.setAttribute('aria-invalid', kind === 'bad'); cf.classList.toggle('bad', kind === 'bad'); cf.classList.toggle('good', kind === 'good'); }
+        if (!ci.value.trim()) { keyMsg('bad', 'Type your Suite Key first. It looks like SUITE-XXXX.'); ci.focus(); }
+        else if (tryKey(ci.value)) {
+          keyMsg('good', '\u2713 Suite Key accepted. Unlimited rolls and the bonus modes are unlocked. Taking you there\u2026'); ci.readOnly = true; cf.querySelector('button').disabled = true;
+          setTimeout(function(){ st.picks = null; st.method = 'roll'; go('play'); }, 1400);
+        }
+        else { keyMsg('bad', 'That key did not match. Check the spelling (it starts with SUITE-) and try again. Still stuck? Email me and I will sort it out.'); ci.focus(); ci.select(); }
         return;
       }
       if (e.target.id !== 'wl') return; e.preventDefault();
