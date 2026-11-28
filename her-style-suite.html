@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=068f25c3">
+<link rel="stylesheet" href="theme.css?v=996995df">
 </head>
 <body class="lbk-page">
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -87,14 +87,17 @@
   function tags(){
     var seen = ['All'];
     LOOKBOOK.forEach(function(i){ if (seen.indexOf(i.tag) < 0) seen.push(i.tag); });
+    if (savedIds().some(function(id){ return LOOKBOOK.some(function(i){ return i.slug === id; }); })) seen.push('Saved');
     return seen;
   }
   function renderGrid(){
     hero.hidden = false;
-    var list = LOOKBOOK.filter(function(i){ return filter === 'All' || i.tag === filter; });
+    if (filter === 'Saved' && tags().indexOf('Saved') < 0) filter = 'All';
+    var savedCount = LOOKBOOK.filter(function(i){ return isSaved(i.slug); }).length;
+    var list = LOOKBOOK.filter(function(i){ return filter === 'Saved' ? isSaved(i.slug) : (filter === 'All' || i.tag === filter); });
     grid.className = 'lbk-looks is-grid';
     grid.innerHTML = '<div class="lbk-bar"><h2 class="lbk-cat">Concierge <em>Catalog</em></h2><p class="lbk-cat-sub">The Winter Edit. Tap a look to see the pieces. Next theme coming soon, stay tuned.</p>' +
-      '<div class="lbk-chips" role="group" aria-label="Filter by occasion">' + tags().map(function(t){ return '<button type="button" class="lbk-chip' + (t === filter ? ' on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (t === filter) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="lbk-chips" role="group" aria-label="Filter by occasion">' + tags().map(function(t){ return '<button type="button" class="lbk-chip' + (t === filter ? ' on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (t === filter) + '">' + (t === 'Saved' ? '\u2661 Saved (' + savedCount + ')' : esc(t)) + '</button>'; }).join('') + '</div>' + (filter === 'Saved' ? '<p class="lbk-savednote">Saved on this device. They show up in Style-11 too, under Saved looks.</p>' : '') + '</div>' +
       '<div class="lbk-grid">' + list.map(function(i){
         return '<a class="lbk-card" href="#' + i.slug + '" aria-label="' + esc(i.title) + ', ' + esc(tagOf(i)) + '">' + art(i, false) +
           '<span class="lbk-card-tag">' + esc(tagOf(i)) + '</span><span class="lbk-card-name">' + esc(i.title) + '</span>' + dots(i.colors) + '</a>';
