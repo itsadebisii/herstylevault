@@ -603,3 +603,15 @@
 /* hanger pins: roomy, easy to hit, never stacked */
 .hs.at .tg{min-width:30px; min-height:30px;}
 .hs.at .tg::after{content:""; position:absolute; inset:-7px; border-radius:50%;}
+
+/* ===== Round 3: texts from the viewer's side, Find your look, your picks ===== */
+.b.me .s9-react{right:auto; left:-10px;}
+.s11-find{font-weight:500;}
+.s11-find .her{color:#7A1321; font-weight:600;}
+.s11-picks-l{flex:0 0 100%; display:flex; align-items:center; gap:.6rem; margin:.15rem 0 .1rem; font:700 10px var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:#8B1226;}
+.s11-picks-l::before,.s11-picks-l::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#E4B7AF);}
+.s11-picks-l::after{transform:scaleX(-1);}
+.s11-picks-l span{display:inline-flex; align-items:center; gap:.35rem;}
+.s11-picks-l span::before{content:"\2661"; font-size:12px; letter-spacing:0;}
+.s11-brief .s11-chips span{background:#FFF; border:1px solid #E4B7AF; color:#6B1520; font-weight:600;}
+.s11-brief [data-act="edit"]::before{content:"\270E\00a0"; text-decoration:none; display:inline-block;}

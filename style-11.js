@@ -122,17 +122,15 @@
 
   /* ---------- chat (intro) ---------- */
   function chatHtml(){
-    return '<div class="s9-phone" role="img" aria-label="A text conversation. A client writes: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. The stylist replies: I got you girlala. Dinner sounds good, what are your vibes?">' +
+    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, what are we feeling?? I got you girlala.">' +
       '<div class="s9-notch" aria-hidden="true"></div>' +
       '<div class="s9-status" aria-hidden="true"><span>9:41</span><span class="s9-sig"><i></i><i></i><i></i><i></i><em></em></span></div>' +
       '<div class="s9-bar" aria-hidden="true"><span class="s9-back">‹</span><span class="s9-av"><img src="' + ICON + '" alt="" width="58" height="33"></span><span class="s9-who">HerStyleVault</span></div>' +
       '<div class="s9-chat" aria-hidden="true"><p class="s9-time"><b>Friday</b> 4:47 PM</p>' +
-      '<div style="--d:0.4s" class="s11-pop s9-row them"><p class="b them">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
-      '<div style="--d:1.2s" class="s11-pop s9-row them"><p class="b them tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
-      '<div style="--d:2.1s" class="s11-pop s9-row me"><p class="b me">I got you girlala 🫶🏾</p></div>' +
-      '<div style="--d:2.9s" class="s11-pop s9-row me"><p class="b me tail">Dinner sounds good, what are your vibes??</p></div>' +
-      '<p class="s9-deliv s11-pop" style="--d:3.3s">Delivered</p>' +
-      '<div style="--d:3.7s" class="s11-pop s9-row them"><p class="b them typing tail"><i></i><i></i><i></i></p></div></div>' +
+      '<div style="--d:0.4s" class="s11-pop s9-row me"><p class="b me">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
+      '<div style="--d:1.2s" class="s11-pop s9-row me"><p class="b me tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
+      '<p class="s9-deliv s11-pop" style="--d:1.6s">Delivered</p>' +
+      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, what are we feeling?? I got you girlala 🫶🏾</p></div></div>' +
       '<div class="s9-input" aria-hidden="true"><span class="s9-plus">+</span><span class="s9-field">Message</span></div></div>';
   }
 
@@ -190,7 +188,7 @@
     function clearCues(){ (st.cues || []).forEach(clearTimeout); st.cues = []; }
     function startCues(){
       clearCues();
-      [[400, false], [1200, false], [2100, true], [2900, true]].forEach(function(c){ st.cues.push(setTimeout(function(){ blip(c[1]); }, c[0])); });
+      [[400, false], [1200, false], [2500, true]].forEach(function(c){ st.cues.push(setTimeout(function(){ blip(c[1]); }, c[0])); });
       st.cues.push(setTimeout(chime, 3650));
     }
     var ISEEN = 'hsv_s11_intro';
@@ -305,8 +303,8 @@
     function renderPlay(){
       if ((st.method === 'scratch' || st.method === 'gift' || st.method === 'door') && !isClient()) st.method = 'roll';
       var left = rollsLeft(), n = savedList().length;
-      return '<section class="s9-quiz s9-play"><h2 class="s9-h2" data-title tabindex="-1">find your look</h2>' +
-        '<div class="s11-brief"><p class="s11-chips">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' +
+      return '<section class="s9-quiz s9-play"><h2 class="s9-h2 s11-find" data-title tabindex="-1"><span class="her">Find</span> your look</h2>' +
+        '<div class="s11-brief"><p class="s11-picks-l"><span>Your picks</span></p><p class="s11-chips" aria-label="Your answers">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' +
         (n ? '<button type="button" class="link-btn" data-act="saved">Saved (' + n + ')</button>' : '') + '</div>' +
         meterHtml() + (isClient() ? '' : '<button type="button" class="link-btn s11-keylink" data-act="key">Have a Suite Key?</button>') + methodsHtml() + '<p class="s11-how">' + howText() + '</p>' +
         (left ? stageHtml() : '<div class="s11-out"><p>You have used today’s rolls.</p><button type="button" class="lbk-btn s9-rollbtn" data-act="locked">Get more rolls</button></div>') +
@@ -351,7 +349,7 @@
         var flag = flagTypes && flagTypes.indexOf(p.type) > -1 ? ' flag' : '';
         var at = '', tgs = '';
         if (p.tag && w > 0 && h > 0) { at = ' at'; tgs = ' style="left:' + ((p.tag[0] - l) / w * 100).toFixed(1) + '%;top:' + ((p.tag[1] - t) / h * 100).toFixed(1) + '%"'; }
-        return '<a class="hs' + al + flag + at + '" href=""' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + h + '%;background-image:url(' + esc(look.art) + ');background-size:' + (10000 / w) + '% ' + (10000 / h) + '%;background-position:' + px + '% ' + py + '%" aria-label="Get this piece: ' + esc(p.name) + (p.affiliate ? ' (affiliate link)' : '') + ', opens in a new tab"><span class="tg"' + tgs + '><svg class="hg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.4V7.6a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 8.4 3.7 14.7a1.5 1.5 0 0 0 .95 2.7h14.7a1.5 1.5 0 0 0 .95-2.7L12 8.4z"/></svg><span class="tl">Get this piece' + star(p.affiliate) + '</span><span class="ts">Get it' + star(p.affiliate) + '</span><small>' + esc(p.name) + '</small></span></a>';
+        return '<a class="hs' + al + flag + at + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + h + '%;background-image:url(' + esc(look.art) + ');background-size:' + (10000 / w) + '% ' + (10000 / h) + '%;background-position:' + px + '% ' + py + '%" aria-label="Get this piece: ' + esc(p.name) + (p.affiliate ? ' (affiliate link)' : '') + ', opens in a new tab"><span class="tg"' + tgs + '><svg class="hg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.4V7.6a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 8.4 3.7 14.7a1.5 1.5 0 0 0 .95 2.7h14.7a1.5 1.5 0 0 0 .95-2.7L12 8.4z"/></svg><span class="tl">Get this piece' + star(p.affiliate) + '</span><span class="ts">Get it' + star(p.affiliate) + '</span><small>' + esc(p.name) + '</small></span></a>';
       }).join('');
     }
     function renderResult(r){
@@ -595,7 +593,7 @@
       var hs = e.target.closest('.hs');
       if (hs) { hs.classList.add('tapped'); var bd = hs.closest('.s9-board'); if (bd) bd.classList.add('learned'); }
       Array.prototype.forEach.call(root.querySelectorAll('.hs.active'), function(x){ if (x !== hs) x.classList.remove('active'); });
-      if (hs && noHover && !hs.classList.contains('active')) { e.preventDefault(); hs.classList.add('active'); return; }
+      if (hs && noHover && !hs.classList.contains('at') && !hs.classList.contains('active')) { e.preventDefault(); hs.classList.add('active'); return; }
       var mb = e.target.closest('[data-method]'); if (mb) { if (!st.busy) { st.method = mb.getAttribute('data-method'); go('play'); } return; }
       var dr = e.target.closest('[data-door]'); if (dr) { openDoor(+dr.getAttribute('data-door'), dr); return; }
       var pk = e.target.closest('[data-pick]'); if (pk) { pickPiece(+pk.getAttribute('data-pick')); return; }
