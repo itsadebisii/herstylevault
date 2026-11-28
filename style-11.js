@@ -1,5 +1,5 @@
 /* Style-11: the outfit shuffle.
-   Flow: lock-screen notification -> chat -> a short brief -> Roll, Spin or Pick (tailored to the brief) -> a shoppable flat lay.
+   Flow: lock-screen notification -> chat -> a short brief -> Roll, Spin or Pick (matched to the brief) -> a shoppable flat lay.
    Looks live in style-11-looks.js. Mount anywhere with Style11.mount(element); Style11.open() opens the pop-up.
    Optional settings (set before this file loads):
      window.STYLE11_PAY_URL       Stripe link for the day pass
@@ -15,9 +15,9 @@
   var noHover = window.matchMedia && matchMedia('(hover: none)').matches;
 
   /* ---------- the brief ---------- */
-  var OCC = [{k:'dinner',t:'Dinner'},{k:'date',t:'Date night'},{k:'brunch',t:'Brunch'},{k:'shower',t:'Baby shower'},{k:'wedding',t:'Wedding guest'},{k:'birthday',t:'Birthday'},{k:'nightout',t:'Night out'},{k:'dayout',t:'Day out'}];
-  var T_EVE = [['Early evening','evening'],['Night','night']], T_DAY = [['Morning','morning'],['Afternoon','afternoon']];
-  var TIMES = {dinner:T_EVE, date:T_EVE, brunch:T_DAY, shower:T_DAY, wedding:[['Afternoon','afternoon'],['Evening','evening']], birthday:[['Afternoon','afternoon'],['Evening','evening'],['Night','night']], nightout:[['Night','night']], dayout:T_DAY};
+  var OCC = [{k:'dinner',t:'Dinner'},{k:'date',t:'Date night'},{k:'brunch',t:'Brunch'},{k:'work',t:'Work'},{k:'dayout',t:'Day out'},{k:'nightout',t:'Night out'},{k:'holiday',t:'Holiday party'},{k:'birthday',t:'Birthday'},{k:'wedding',t:'Wedding guest'},{k:'shower',t:'Baby shower'}];
+  var T_MOR = ['Morning','morning'], T_AFT = ['Afternoon','afternoon'], T_EVE = ['Evening','evening'], T_NIT = ['Night','night'];
+  var TIMES = {dinner:[T_AFT,['Early evening','evening'],T_NIT], date:[T_AFT,['Early evening','evening'],T_NIT], brunch:[T_MOR,T_AFT], work:[T_MOR,T_AFT,['After work','evening']], dayout:[T_MOR,T_AFT,T_EVE], nightout:[T_EVE,T_NIT], holiday:[T_AFT,T_EVE,T_NIT], birthday:[T_AFT,T_EVE,T_NIT], wedding:[T_AFT,T_EVE,T_NIT], shower:[T_MOR,T_AFT]};
   var LOOKING = [{k:'whole',t:'The whole outfit'},{k:'dress',t:'A dress'},{k:'shoes',t:'Shoes'},{k:'accessories',t:'Bag and jewelry'},{k:'separates',t:'Top and bottom'}];
   var TYPES = {dress:['dress'], shoes:['shoes'], accessories:['bag','jewelry'], separates:['top','bottom']};
   var VIBES = [{k:'polished',t:'Polished'},{k:'romantic',t:'Romantic'},{k:'bold',t:'Bold'},{k:'easy',t:'Easy'}];
@@ -75,7 +75,11 @@
     if (t.wx.indexOf(b.wx) > -1) s += 1;
     return s;
   }
-  function ranked(b){ return LOOKS.map(function(l){ return {look:l, s:score(l, b)}; }).sort(function(x, y){ return y.s - x.s; }); }
+  function ranked(b){
+    var pool = LOOKS, want = b.looking && b.looking !== 'whole' ? TYPES[b.looking] : null;
+    if (want) { var has = LOOKS.filter(function(l){ return hasType(l, want); }); if (has.length) pool = has; }
+    return pool.map(function(l){ return {look:l, s:score(l, b)}; }).sort(function(x, y){ return y.s - x.s; });
+  }
 
   /* ---------- Pinterest search from the brief ---------- */
   function pinUrl(b){
@@ -118,17 +122,15 @@
 
   /* ---------- chat (intro) ---------- */
   function chatHtml(){
-    return '<div class="s9-phone" role="img" aria-label="A text conversation. A client writes: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. The stylist replies: I got you girlala. What are we doing this weekend? What are your vibes?">' +
+    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, what are we feeling?? I got you girlala.">' +
       '<div class="s9-notch" aria-hidden="true"></div>' +
       '<div class="s9-status" aria-hidden="true"><span>9:41</span><span class="s9-sig"><i></i><i></i><i></i><i></i><em></em></span></div>' +
       '<div class="s9-bar" aria-hidden="true"><span class="s9-back">‹</span><span class="s9-av"><img src="' + ICON + '" alt="" width="58" height="33"></span><span class="s9-who">HerStyleVault</span></div>' +
       '<div class="s9-chat" aria-hidden="true"><p class="s9-time"><b>Friday</b> 4:47 PM</p>' +
-      '<div style="--d:0.4s" class="s11-pop s9-row them"><p class="b them">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
-      '<div style="--d:1.2s" class="s11-pop s9-row them"><p class="b them tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
-      '<div style="--d:2.1s" class="s11-pop s9-row me"><p class="b me">I got you girlala 🫶🏾</p></div>' +
-      '<div style="--d:2.9s" class="s11-pop s9-row me"><p class="b me tail">What are we doing this weekend? What are your vibes??</p></div>' +
-      '<p class="s9-deliv s11-pop" style="--d:3.3s">Delivered</p>' +
-      '<div style="--d:3.7s" class="s11-pop s9-row them"><p class="b them typing tail"><i></i><i></i><i></i></p></div></div>' +
+      '<div style="--d:0.4s" class="s11-pop s9-row me"><p class="b me">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
+      '<div style="--d:1.2s" class="s11-pop s9-row me"><p class="b me tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
+      '<p class="s9-deliv s11-pop" style="--d:1.6s">Delivered</p>' +
+      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, what are we feeling?? I got you girlala 🫶🏾</p></div></div>' +
       '<div class="s9-input" aria-hidden="true"><span class="s9-plus">+</span><span class="s9-field">Message</span></div></div>';
   }
 
@@ -186,19 +188,24 @@
     function clearCues(){ (st.cues || []).forEach(clearTimeout); st.cues = []; }
     function startCues(){
       clearCues();
-      [[400, false], [1200, false], [2100, true], [2900, true]].forEach(function(c){ st.cues.push(setTimeout(function(){ blip(c[1]); }, c[0])); });
+      [[400, false], [1200, false], [2500, true]].forEach(function(c){ st.cues.push(setTimeout(function(){ blip(c[1]); }, c[0])); });
       st.cues.push(setTimeout(chime, 3650));
     }
-    function renderIntro(){
-      return '<div class="s9-hero s11-intro"><p class="s9-psst">Style-11, what’s your outfit emergency?</p>' +
+    var ISEEN = 'hsv_s11_intro';
+    function introSeen(){ try { return localStorage.getItem(ISEEN) === '1' && !st.replay; } catch (e) { return false; } }
+    function markIntroSeen(){ try { localStorage.setItem(ISEEN, '1'); } catch (e) {} }
+    function renderIntro(seen){
+      return '<div class="s9-hero s11-intro' + (seen ? ' done quick' : '') + '"><p class="s9-psst">Style-11, what’s your outfit emergency?</p>' +
         '<h' + hl + ' class="s9-title" data-title tabindex="-1"><span class="h1-kw">Style-11 outfit shuffle</span><span aria-hidden="true">Style-<em>11</em></span></h' + hl + '>' +
         '<p class="s9-sub">Nothing to wear? Roll for it.</p>' +
+        '<p class="s11-fine s11-introfine">' + (isClient() ? 'Suite Key: unlimited rolls.' : 'No sign-up. ' + FREE_ROLLS + ' free rolls a day.') + '</p>' +
         '<div class="s11-toprow">' +
         '<button type="button" class="s11-snd" data-act="snd" aria-pressed="' + soundOn() + '" aria-label="Sound ' + (soundOn() ? 'on' : 'off') + '">' + (soundOn() ? SNDI.on : SNDI.off) + '</button>' +
         '<button type="button" class="s11-skip" data-act="ff" aria-label="Skip to the end of the text messages"><span>Skip</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
         '<div class="s11-phonewrap">' + chatHtml() + bannerHtml() + '</div>' +
         '<div class="s11-slot"><button type="button" class="lbk-btn s9-start s11-pop" style="--d:3.9s" data-act="start">Help me out</button></div>' +
-        '<button type="button" class="link-btn s11-howlink" data-act="how">How it works</button></div>';
+        '<button type="button" class="link-btn s11-howlink" data-act="how">How it works</button>' +
+        (seen ? ' <button type="button" class="link-btn s11-replay" data-act="replay">Replay the texts</button>' : '') + '</div>';
     }
     function renderBrief(){
       var s = STEPS[st.step], b = st.brief, list = s.list(b), total = STEPS.length;
@@ -225,14 +232,14 @@
     }
     function methodsHtml(){
       var M = [['roll','Roll'],['spin','Spin'],['pick','Pick']];
-      return '<div class="s9-methods" role="group" aria-label="How do you want to play?">' + M.map(function(m){
+      return '<p class="s11-modelab">Free modes <em>' + (isClient() ? 'unlimited with your key' : 'each play uses a roll') + '</em></p><div class="s9-methods" role="group" aria-label="Free modes: how do you want to play?">' + M.map(function(m){
         return '<button type="button" class="s9-m' + (st.method === m[0] ? ' on' : '') + '" data-method="' + m[0] + '" aria-pressed="' + (st.method === m[0]) + '">' + IC[m[0]] + ' ' + m[1] + '</button>';
       }).join('') + '</div>' + bonusHtml();
     }
     /* Suite Key bonus modes: open for key holders, shown locked for everyone else */
     function bonusHtml(){
       var B = [['scratch','Scratch'],['gift','Gift box'],['door','Doors']], has = isClient();
-      return '<div class="s9-methods s11-bonus" role="group" aria-label="Suite Key bonus modes">' + B.map(function(m){
+      return '<p class="s11-modelab key">' + (has ? 'Suite Key modes <em>unlocked, unlimited</em>' : IC.lock + ' Suite Key modes <em>locked</em>') + '</p><div class="s9-methods s11-bonus' + (has ? ' open' : ' shut') + '" role="group" aria-label="Suite Key bonus modes">' + B.map(function(m){
         if (has) return '<button type="button" class="s9-m' + (st.method === m[0] ? ' on' : '') + '" data-method="' + m[0] + '" aria-pressed="' + (st.method === m[0]) + '">' + IC[m[0]] + ' ' + m[1] + '</button>';
         return '<button type="button" class="s9-m locked" data-act="key" aria-label="' + m[1] + ', a bonus mode. Enter a Suite Key to unlock.">' + IC.lock + ' ' + m[1] + '</button>';
       }).join('') + '</div>';
@@ -296,8 +303,8 @@
     function renderPlay(){
       if ((st.method === 'scratch' || st.method === 'gift' || st.method === 'door') && !isClient()) st.method = 'roll';
       var left = rollsLeft(), n = savedList().length;
-      return '<section class="s9-quiz s9-play"><h2 class="s9-h2" data-title tabindex="-1">find your look</h2>' +
-        '<div class="s11-brief"><p class="s11-chips">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' +
+      return '<section class="s9-quiz s9-play"><h2 class="s9-h2 s11-find" data-title tabindex="-1"><span class="her">Find</span> your look</h2>' +
+        '<div class="s11-brief"><p class="s11-picks-l"><span>Your picks</span></p><p class="s11-chips" aria-label="Your answers">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' +
         (n ? '<button type="button" class="link-btn" data-act="saved">Saved (' + n + ')</button>' : '') + '</div>' +
         meterHtml() + (isClient() ? '' : '<button type="button" class="link-btn s11-keylink" data-act="key">Have a Suite Key?</button>') + methodsHtml() + '<p class="s11-how">' + howText() + '</p>' +
         (left ? stageHtml() : '<div class="s11-out"><p>You have used today’s rolls.</p><button type="button" class="lbk-btn s9-rollbtn" data-act="locked">Get more rolls</button></div>') +
@@ -307,9 +314,9 @@
       return '<section class="s9-quiz s11-keyscr"><p class="s11-kicker">Suite Key</p><h2 class="s9-h2" data-title tabindex="-1">Have a Suite Key?</h2>' +
         '<p class="s9-rsub">Your key came with your style guide. It unlocks unlimited rolls and three bonus modes: Scratch to reveal, Gift box and Doors.</p>' +
         '<form class="s11-wl s11-keyform" id="cc" novalidate><label class="s11-vh" for="ccCode">Suite Key</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn">Unlock</button></form>' +
-        '<p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p>' +
-        '<p class="s11-fine">No key yet? One comes with every package. <a href="packages.html" target="_blank" rel="noopener">See the packages</a></p>' +
-        '<button type="button" class="s9-back-btn" data-act="keyback">\u2039 Back</button></section>';
+        '<p class="s11-keymsg" id="ccMsg" role="status" aria-live="polite"></p>' +
+        '<p class="s11-fine">No key yet? One comes with every Private Styling Package.</p>' +
+        '<div class="s11-keyout"><button type="button" class="lbk-btn ghost" data-act="keyback">\u2039 Back to the modes</button><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener">See Private Styling Packages</a></div></section>';
     }
     function renderLocked(){
       var total = FREE_ROLLS + EARN, back = '<button type="button" class="s9-back-btn" data-act="toplay">‹ Back</button></section>';
@@ -324,7 +331,7 @@
           (keyList().length ? '<div class="s11-offer"><span class="tag">Already booked?</span><h3>Enter your Suite Key</h3><p>Your key came with your style guide.</p>' +
           '<form class="s11-wl" id="cc" novalidate><label class="s11-vh" for="ccCode">Client code</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn ghost">Unlock my rolls</button></form><p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p></div>' : '') +
           wlCard +
-          '</div><p class="s11-fine">Free rolls reset tomorrow.</p>' + back;
+          '</div><p class="s11-fine">Free rolls reset tomorrow. Not ready for a package? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a> or <a href="book.html" target="_top">book a free consultation</a>.</p>' + back;
       }
       return '<section class="s9-quiz s11-locked"><p class="s11-kicker">Today’s rolls are used</p><h2 class="s9-h2" data-title tabindex="-1">Keep rolling</h2>' +
         '<p class="s9-rsub">You have used your ' + FREE_ROLLS + ' free rolls today.</p>' +
@@ -332,7 +339,7 @@
         (window.STYLE11_PAY_URL ? '<div class="s11-offer feat"><span class="tag">Quick</span><h3>Day pass</h3><p class="price">$3</p><p>Unlimited rolls, spins and picks for 24 hours.</p><button type="button" class="lbk-btn" data-act="pay">Get the day pass</button></div>' : '') +
         '<div class="s11-offer"><span class="tag">Free, once a day</span><h3>Earn ' + EARN + ' more rolls</h3><p>Take a look at my packages, then come back for ' + EARN + ' more.</p><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener" data-act="earn">See the packages</a></div>' +
         wlCard +
-        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls.</p>' + back;
+        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls. Want real help sooner? <a href="book.html" target="_top">Book a free consultation</a>.</p>' + back;
     }
     function hotspots(look, flagTypes){
       return look.pieces.map(function(p){
@@ -340,7 +347,9 @@
         var px = w >= 100 ? 0 : l / (100 - w) * 100, py = h >= 100 ? 0 : t / (100 - h) * 100;
         var cx = l + w / 2, al = cx < 30 ? ' al-l' : (cx > 70 ? ' al-r' : '');
         var flag = flagTypes && flagTypes.indexOf(p.type) > -1 ? ' flag' : '';
-        return '<a class="hs' + al + flag + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + h + '%;background-image:url(' + esc(look.art) + ');background-size:' + (10000 / w) + '% ' + (10000 / h) + '%;background-position:' + px + '% ' + py + '%" aria-label="Get this piece: ' + esc(p.name) + (p.affiliate ? ' (affiliate link)' : '') + ', opens in a new tab"><span class="tg">Get this piece' + star(p.affiliate) + '<small>' + esc(p.name) + '</small></span></a>';
+        var at = '', tgs = '';
+        if (p.tag && w > 0 && h > 0) { at = ' at'; tgs = ' style="left:' + ((p.tag[0] - l) / w * 100).toFixed(1) + '%;top:' + ((p.tag[1] - t) / h * 100).toFixed(1) + '%"'; }
+        return '<a class="hs' + al + flag + at + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '" style="left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + h + '%;background-image:url(' + esc(look.art) + ');background-size:' + (10000 / w) + '% ' + (10000 / h) + '%;background-position:' + px + '% ' + py + '%" aria-label="Get this piece: ' + esc(p.name) + (p.affiliate ? ' (affiliate link)' : '') + ', opens in a new tab"><span class="tg"' + tgs + '><svg class="hg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.4V7.6a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 8.4 3.7 14.7a1.5 1.5 0 0 0 .95 2.7h14.7a1.5 1.5 0 0 0 .95-2.7L12 8.4z"/></svg><span class="tl">Get this piece' + star(p.affiliate) + '</span><span class="ts">Get it' + star(p.affiliate) + '</span><small>' + esc(p.name) + '</small></span></a>';
       }).join('');
     }
     function renderResult(r){
@@ -360,20 +369,21 @@
         '<p class="s9-rk">Your Style-11 pick</p>' + match +
         (l.wearing ? '<p class="s9-wear"><img src="' + ICON + '" alt="" width="58" height="33"> I’m wearing this</p>' : '') +
         '<div class="s9-board pre"><img src="' + esc(l.art) + '" alt="' + esc(l.alt) + '">' + hotspots(l, flagTypes) + '</div>' +
-        '<p class="s9-boardhint"><svg class="bh-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>' + (noHover ? 'Tap any piece to shop it' : 'Hover any piece to shop it') + '</span></p>' + credit +
+        '<p class="s9-boardhint"><svg class="bh-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>' + (noHover ? 'Tap a hanger to shop that piece' : 'Click a hanger to shop that piece') + '</span></p>' + credit +
         (focusPiece ? '<a class="s11-focus" href="' + esc(focusPiece.url) + '" target="_blank" rel="noopener noreferrer' + (focusPiece.affiliate ? ' sponsored' : '') + '"><small>' + focusLabel + '</small><strong>' + esc(focusPiece.name) + '</strong><span>Get this piece' + star(focusPiece.affiliate) + ' &rarr;</span></a>' : '') +
         '<h3 data-title tabindex="-1">' + esc(l.title) + '</h3>' + tags +
         '<span class="lbk-dots" aria-hidden="true">' + (l.colors || []).map(function(c){ return '<b style="background:' + c[1] + '"></b>'; }).join('') + '</span>' +
         (l.outfit ? '<a class="lbk-btn s9-whole" href="' + esc(l.outfit.url) + '" target="_blank" rel="noopener noreferrer' + (l.outfit.affiliate ? ' sponsored' : '') + '">Get the whole look' + star(l.outfit.affiliate) + '</a>' : '') +
         '<button type="button" class="lbk-btn ghost s9-allbtn" data-act="links" aria-expanded="false" aria-controls="s11links">Get all the links</button>' +
         '<ul class="s9-links" id="s11links" hidden>' + all + '</ul>' +
-        '<p class="s9-stock">I rotate looks often, so a piece can sell out while a look is up.</p>' +
+        '<p class="s9-stock">I rotate looks often, so a piece can sell out while a look is up. If one is gone, I can pull similar pieces for you in an <a href="service-occasion-edit.html" target="_blank" rel="noopener">Occasion Edit</a>.</p>' +
         (anyAff ? '<p class="s9-aff">* Affiliate link: I may earn a small commission at no extra cost to you. Not every link is an affiliate link.</p>' : '') +
         '<p class="s9-handle">@herstylevault.official</p></div>' +
         '<div class="s9-acts">' + (st.fromBrief ? '<button type="button" class="lbk-btn s9-again" data-act="again">' + (left ? 'Play again (' + left + ' left)' : 'Get more rolls') + '</button>' : '<button type="button" class="lbk-btn s9-again" data-act="restart">Find my own look</button>') +
         '<button type="button" class="lbk-btn ghost" data-act="copy">Copy link to this look</button>' +
         '<a class="lbk-btn ghost" href="' + pinUrl(st.fromBrief ? b : null) + '" target="_blank" rel="noopener noreferrer">More ideas on Pinterest</a>' +
-        '<a class="s9-down" href="services.html"' + (modal ? ' target="_top"' : '') + '>Want it styled just for you? See my services</a></div></section>';
+        '<a class="s9-down" href="services.html"' + (modal ? ' target="_top"' : '') + '>Want it styled just for you? See my services</a>' +
+        '<p class="s9-more"><a href="digital-signature-style-report.html"' + (modal ? ' target="_top"' : '') + '>Style Reports from $25</a> <span aria-hidden="true">&middot;</span> <a href="book.html"' + (modal ? ' target="_top"' : '') + '>Free consultation</a></p></div></section>';
     }
     function renderHow(){
       return '<section class="s9-quiz s11-how-card"><p class="s11-kicker">How it works</p><h2 class="s9-h2" data-title tabindex="-1">Three quick steps</h2>' +
@@ -400,7 +410,7 @@
       var s = st.screen;
       if (s !== 'intro') clearCues();
       if (s === 'ring') view.innerHTML = renderRing();
-      else if (s === 'intro') { view.innerHTML = renderIntro(); startCues(); }
+      else if (s === 'intro') { var seenIntro = introSeen(); st.replay = false; view.innerHTML = renderIntro(seenIntro); if (!seenIntro) { startCues(); st.cues.push(setTimeout(markIntroSeen, 4300)); } }
       else if (s === 'brief') view.innerHTML = renderBrief();
       else if (s === 'play') view.innerHTML = renderPlay();
       else if (s === 'locked') view.innerHTML = renderLocked();
@@ -419,7 +429,7 @@
       var board = view.querySelector('.s9-board.pre'); if (!board) return;
       var br = board.getBoundingClientRect(), items = [];
       Array.prototype.forEach.call(board.querySelectorAll('.hs'), function(h){ h.style.removeProperty('--dy'); });
-      Array.prototype.forEach.call(board.querySelectorAll('.hs:not(.tapped)'), function(h){
+      Array.prototype.forEach.call(board.querySelectorAll('.hs:not(.tapped):not(.at)'), function(h){
         var t = h.querySelector('.tg'); if (!t || getComputedStyle(t).display === 'none') return;
         var r = t.getBoundingClientRect(); items.push({h:h, top:r.top, bottom:r.bottom, left:r.left, right:r.right});
       });
@@ -584,7 +594,7 @@
       var hs = e.target.closest('.hs');
       if (hs) { hs.classList.add('tapped'); var bd = hs.closest('.s9-board'); if (bd) bd.classList.add('learned'); }
       Array.prototype.forEach.call(root.querySelectorAll('.hs.active'), function(x){ if (x !== hs) x.classList.remove('active'); });
-      if (hs && noHover && !hs.classList.contains('active')) { e.preventDefault(); hs.classList.add('active'); return; }
+      if (hs && noHover && !hs.classList.contains('at') && !hs.classList.contains('active')) { e.preventDefault(); hs.classList.add('active'); return; }
       var mb = e.target.closest('[data-method]'); if (mb) { if (!st.busy) { st.method = mb.getAttribute('data-method'); go('play'); } return; }
       var dr = e.target.closest('[data-door]'); if (dr) { openDoor(+dr.getAttribute('data-door'), dr); return; }
       var pk = e.target.closest('[data-pick]'); if (pk) { pickPiece(+pk.getAttribute('data-pick')); return; }
@@ -604,10 +614,11 @@
       }
       var act = e.target.closest('[data-act]'); if (!act) return;
       var what = act.getAttribute('data-act');
-      if (what === 'ff') { var ig = view.querySelector('.s11-intro'); if (ig) { clearCues(); chime(); ig.classList.add('done'); var sb = ig.querySelector('.s9-start'); if (sb) sb.focus({preventScroll:true}); } }
+      if (what === 'ff') { var ig = view.querySelector('.s11-intro'); if (ig) { clearCues(); chime(); markIntroSeen(); ig.classList.add('done'); var sb = ig.querySelector('.s9-start'); if (sb) sb.focus({preventScroll:true}); } }
       else if (what === 'snd') { var on = !soundOn(); try { localStorage.setItem(SNDKEY, on ? '1' : '0'); } catch (x) {} act.setAttribute('aria-pressed', on); act.setAttribute('aria-label', 'Sound ' + (on ? 'on' : 'off')); act.innerHTML = on ? SNDI.on : SNDI.off; if (on) chime(); }
       else if (what === 'answer') go('intro');
-      else if (what === 'start') { st.step = 0; go(briefDone() ? 'play' : 'brief'); }
+      else if (what === 'replay') { st.replay = true; go('intro'); }
+      else if (what === 'start') { markIntroSeen(); st.step = 0; go(briefDone() ? 'play' : 'brief'); }
       else if (what === 'back') {
         if (st.screen === 'brief') { if (st.step > 0) { st.step--; if (STEPS[st.step].key === 'time' && (TIMES[st.brief.occ] || []).length === 1) st.step--; go('brief'); } else go('intro'); }
         else if (st.screen === 'play') { st.step = STEPS.length - 1; go('brief'); }
@@ -645,9 +656,14 @@
     root.addEventListener('submit', function(e){
       if (e.target.id === 'cc') {
         e.preventDefault();
-        var cm = view.querySelector('#ccMsg');
-        if (tryKey(view.querySelector('#ccCode').value)) { cm.textContent = 'Suite Key accepted. Unlimited rolls and bonus modes unlocked!'; setTimeout(function(){ st.picks = null; st.method = 'roll'; go('play'); }, 900); }
-        else cm.textContent = 'That key did not work. Check it and try again, or reach out and I will help.';
+        var cm = view.querySelector('#ccMsg'), ci = view.querySelector('#ccCode'), cf = view.querySelector('#cc');
+        function keyMsg(kind, txt){ cm.className = 's11-keymsg ' + kind; cm.textContent = txt; ci.setAttribute('aria-invalid', kind === 'bad'); cf.classList.toggle('bad', kind === 'bad'); cf.classList.toggle('good', kind === 'good'); }
+        if (!ci.value.trim()) { keyMsg('bad', 'Type your Suite Key first. It looks like SUITE-XXXX.'); ci.focus(); }
+        else if (tryKey(ci.value)) {
+          keyMsg('good', '\u2713 Suite Key accepted. Unlimited rolls and the bonus modes are unlocked. Taking you there\u2026'); ci.readOnly = true; cf.querySelector('button').disabled = true;
+          setTimeout(function(){ st.picks = null; st.method = 'roll'; go('play'); }, 1400);
+        }
+        else { keyMsg('bad', 'That key did not match. Check the spelling (it starts with SUITE-) and try again. Still stuck? Email me and I will sort it out.'); ci.focus(); ci.select(); }
         return;
       }
       if (e.target.id !== 'wl') return; e.preventDefault();

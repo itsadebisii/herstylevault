@@ -539,3 +539,83 @@
 .s11-door.dim{opacity:.35; transform:scale(.96);}
 @keyframes s11doorGlow{0%{filter:brightness(1)}60%{filter:brightness(1.18)}100%{filter:brightness(1.05)}}
 @media (prefers-reduced-motion:no-preference){.s11-door:not(.open):not(.dim):hover .dr-leaf{transform:rotateY(-12deg);}}
+
+/* "Get this piece" tags are small hanger buttons in empty space beside each piece, never on top of one */
+.hs .tg .ts,.hs .tg .hg{display:none;}
+.hs.at .tg,.hs.at.al-l .tg,.hs.at.al-r .tg{bottom:auto; right:auto; transform:translate(-50%,-50%); translate:none; box-sizing:border-box;}
+.s9-board.pre:not(.dropin) .hs.at:not(:hover):not(:focus-visible):not(.active) .tg{bottom:auto; right:auto; translate:none; transform:translate(-50%,-50%); box-sizing:border-box; width:26px; height:26px; padding:0; gap:0; justify-content:center; border-radius:50%; background:#8B1226; color:#FFFBF8; border:2px solid #FFFBF8; box-shadow:0 2px 8px rgba(60,20,20,.3); -webkit-backdrop-filter:none; backdrop-filter:none;}
+.s9-board.pre:not(.dropin) .hs.at:not(:hover):not(:focus-visible):not(.active) .tg::before{display:none;}
+.s9-board.pre:not(.dropin) .hs.at:not(:hover):not(:focus-visible):not(.active) .tg .tl,.s9-board.pre:not(.dropin) .hs.at:not(:hover):not(:focus-visible):not(.active) .tg .ts{display:none;}
+.s9-board.pre:not(.dropin) .hs.at:not(:hover):not(:focus-visible):not(.active) .tg .hg{display:block; width:15px; height:15px;}
+/* second time in: the texts are already there, so the intro just fades in */
+@keyframes s11quick{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.s11-intro.quick .s11-phonewrap{animation:s11quick .35s ease both;}
+.s11-replay{margin-left:.6rem;}
+@media (prefers-reduced-motion:reduce){.s11-intro.quick .s11-phonewrap{animation:none;}}
+
+.s11-introfine{text-align:center; margin:.1rem 0 .7rem;}
+
+/* ===== Round 2 polish: roomy brief, clear modes, key feedback, tidy result ===== */
+/* easy-to-tap links and controls */
+.link-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.45rem .8rem;}
+.s9-back-btn{min-height:44px;}
+.s11-skip{min-height:44px;}
+.s11-snd{width:44px; height:44px;}
+/* brief card: generous padding inside the polka-dot frame, one tap per answer */
+.s11-brief-card{padding:1.7rem 1.3rem 1.5rem;}
+.s11-brief-card .s9-opts{gap:12px; margin-top:.4rem;}
+.s11-brief-card .s11-opt{min-height:62px; padding:.8rem .7rem;}
+.s11-brief-card .s11-note{margin:.1rem 0 1rem;}
+.s11-brief-card .s9-prog{margin-bottom:1.1rem;}
+@media (max-width:480px){
+  .s11-body{padding-left:14px; padding-right:14px;}
+  .s11-brief-card,.s9-quiz{padding-left:1.15rem; padding-right:1.15rem;}
+  .s11-brief-card .s9-opts{gap:10px;}
+  .s11-brief-card .s11-opt{font-size:1.12rem;}
+}
+/* free modes vs Suite Key modes */
+.s11-modelab{display:flex; align-items:center; justify-content:center; gap:.4rem; margin:.7rem 0 .45rem; font:700 10.5px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:#8B1226;}
+.s11-modelab em{font-style:normal; font-weight:500; letter-spacing:.04em; text-transform:none; color:#7A5A56;}
+.s11-modelab svg{flex:none;}
+.s11-modelab.key{margin-top:.9rem; padding-top:.8rem; border-top:1px dashed #E4C3BC;}
+.s11-bonus.shut{padding:.45rem; border:1.5px dashed #D9B8B0; border-radius:16px; background:#F6EEEA;}
+.s11-bonus.shut .s9-m.locked{background:transparent; border-color:transparent; color:#8A6B66;}
+.s11-bonus.open{padding:.45rem; border:1.5px solid #C99A2E; border-radius:16px; background:#FFF8EA;}
+.s11-bonus.open .s9-m{border-color:#E7CE92; background:#fff;}
+.s11-bonus.open .s9-m.on{background:#8B1226; border-color:#8B1226;}
+.s9-methods .s9-m{min-height:44px;}
+/* Suite Key screen */
+.s11-keyform.good input{border-color:#2E7D4F; background:#F1FAF4;}
+.s11-keyform.bad input{border-color:#B3261E; background:#FFF4F2;}
+.s11-keymsg{min-height:1.3em; margin:.55rem auto .2rem; max-width:34ch; font:600 13.5px/1.4 var(--font-body); color:#5E3B38;}
+.s11-keymsg.good{color:#1F6B3F; background:#E9F6EE; border:1px solid #BFE0CC; border-radius:12px; padding:.6rem .8rem;}
+.s11-keymsg.bad{color:#9A1B14; background:#FFF0ED; border:1px solid #F2C5BE; border-radius:12px; padding:.6rem .8rem;}
+.s11-keyout{display:flex; flex-direction:column; gap:10px; margin-top:1rem;}
+.s11-keyout .lbk-btn{display:block; text-align:center; cursor:pointer;}
+/* result: the sub-header keeps clear of the heart, buttons breathe */
+.s9-card-in .s9-rk{padding:0 48px; margin-top:.15rem;}
+.s9-card-in .s9-match{padding:0 48px; margin:.35rem 0 .95rem; line-height:1.35;}
+.s9-card-in .s11-focus{margin-top:.2rem;}
+.s9-acts{gap:12px; margin-top:1.25rem;}
+.s9-acts .s9-down{display:block; padding:.6rem 0 .2rem; line-height:1.4;}
+.s9-card-in .s9-allbtn{margin-top:.7rem;}
+.s9-card-in .s9-whole{margin-top:.2rem;}
+/* hanger pins: roomy, easy to hit, never stacked */
+.hs.at .tg{min-width:30px; min-height:30px;}
+.hs.at .tg::after{content:""; position:absolute; inset:-7px; border-radius:50%;}
+
+/* ===== Round 3: texts from the viewer's side, Find your look, your picks ===== */
+.b.me .s9-react{right:auto; left:-10px;}
+.s11-find{font-weight:500;}
+.s11-find .her{color:#7A1321; font-weight:600;}
+.s11-picks-l{flex:0 0 100%; display:flex; align-items:center; gap:.6rem; margin:.15rem 0 .1rem; font:700 10px var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:#8B1226;}
+.s11-picks-l::before,.s11-picks-l::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#E4B7AF);}
+.s11-picks-l::after{transform:scaleX(-1);}
+.s11-picks-l span{display:inline-flex; align-items:center; gap:.35rem;}
+.s11-picks-l span::before{content:"\2661"; font-size:12px; letter-spacing:0;}
+.s11-brief .s11-chips span{background:#FFF; border:1px solid #E4B7AF; color:#6B1520; font-weight:600;}
+.s11-brief [data-act="edit"]::before{content:"\270E\00a0"; text-decoration:none; display:inline-block;}
+
+/* Round 4: soft bridge lines */
+.s9-acts .s9-more{margin:.2rem 0 0; line-height:1.5; text-align:center;}
+.s9-more a,.s11-fine a{color:#8B1226; text-decoration:underline; text-underline-offset:2px;}
