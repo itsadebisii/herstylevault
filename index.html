@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=d4de8522">
+<link rel="stylesheet" href="theme.css?v=639e90ab">
 </head>
 <body>
 <header class="site">
@@ -147,22 +147,21 @@
 
 
 
-<section class="band wrap">
-<div class="rep-band">
-<div class="rep-copy">
-<p class="eyebrow">Instant &middot; Style Reports</p>
-<h2 class="heading" style="margin:0 0 0.9rem;">Find your <em>colors</em> and your <em>shape</em></h2>
-<p class="rep-text">Choose from three personal style reports, from a 10-page color report to the full 21-page report. Answer a few quick questions, add a photo if you like, and get your color season and, in the bigger ones, your body shape, your style persona and exactly what to wear and where to shop.</p>
-<ul class="rep-tiers" id="repTiers" aria-label="The three style reports"></ul>
-<ul class="rep-chips"><li>PDF to your inbox</li><li>Price comes off a package within 12 months</li></ul>
-<div class="rep-actions"><a class="btn btn-primary" href="color-style-analysis.html">Choose Your Report</a><a class="vd-peek" href="digital-signature-style-report.html">See more <i aria-hidden="true">&rarr;</i></a></div>
+<section class="band wrap lk-band" id="shop-a-look" aria-labelledby="lkT">
+<p class="eyebrow center">Peek into Her Style Suite</p>
+<h2 class="heading center" id="lkT">Tap a hanger, <em>shop the look</em></h2>
+<p class="sub center" style="margin:-1rem auto 2rem;">Every look in the Concierge Catalog is shoppable, piece by piece. Try one, then shuffle for another.</p>
+<div class="lk-wrap" id="lkWrap" aria-live="polite">
+<div class="lk-board"><a class="lk-art" href="her-style-suite.html" aria-label="Open Her Style Suite"><img src="images/lookbook/art-merlot-dinner.jpg" alt="Merlot Dinner outfit board" width="900" height="1125" loading="lazy"></a></div>
+<div class="lk-info">
+<p class="lk-k">The Winter Edit</p>
+<h3 class="lk-name">Merlot Dinner</h3>
+<span class="lk-dots" aria-hidden="true"></span>
+<p class="lk-hint"><span class="lk-hg" aria-hidden="true"></span> Tap a hanger on the board to shop that piece.</p>
+<ul class="lk-pieces"></ul>
+<div class="lk-acts"><a class="btn btn-primary" id="lkShop" href="her-style-suite.html#merlot-dinner">See this look</a><button type="button" class="btn btn-secondary" id="lkShuffle">Shuffle a look</button></div>
+<p class="lk-more"><a href="style11.html" data-style11>Or let Style-11 pick one for your plans &rarr;</a></p>
 </div>
-<a class="rep-visual" href="digital-signature-style-report.html" aria-label="See inside the style reports">
-<span class="rep-arch" aria-hidden="true"></span>
-<img class="rep-p rep-p2" src="images/digitals/report-page-2.jpg" alt="Signature Style Report sample page: style persona, signature formula and color palette" loading="lazy">
-<img class="rep-p rep-p4" src="images/digitals/report-page-4.jpg" alt="Signature Style Report sample page: body shape, why it fits you and your styling goal" loading="lazy">
-<img class="rep-p rep-cover" src="images/digitals/report-cover.jpg" alt="Signature Style Report cover" loading="lazy">
-</a>
 </div>
 </section>
 <section class="band wrap" id="services">
@@ -296,6 +295,30 @@
   document.getElementById('rnNext').addEventListener('click', function(){ go(cur + 1); });
   tr.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
   mark();
+})();
+/* Peek into Her Style Suite: loads the looks only when the section is near the screen, then shuffles through them */
+(function(){
+  var wrap = document.getElementById('lkWrap'); if (!wrap) return;
+  var HANG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V6.5a2 2 0 1 1 2 2"/><path d="M12 8 3.3 14.6a1.2 1.2 0 0 0 .7 2.2h16a1.2 1.2 0 0 0 .7-2.2L12 8Z"/></svg>';
+  wrap.querySelector('.lk-hg').innerHTML = HANG;
+  var board = wrap.querySelector('.lk-board'), art = wrap.querySelector('.lk-art'), names = wrap.querySelector('.lk-name'), dots = wrap.querySelector('.lk-dots'), list = wrap.querySelector('.lk-pieces'), shop = document.getElementById('lkShop'), loaded = false, looks = [], order = [], at = -1;
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function show(l){
+    names.textContent = l.title; shop.href = 'her-style-suite.html#' + l.slug; art.href = 'her-style-suite.html#' + l.slug;
+    dots.innerHTML = (l.colors || []).map(function(c){ return '<b style="background:' + esc(c[1]) + '"></b>'; }).join('');
+    art.innerHTML = '<img src="' + esc(l.art) + '" alt="' + esc(l.alt || l.title) + '" width="900" height="1125">';
+    board.querySelectorAll('.lk-pin').forEach(function(x){ x.remove(); });
+    l.pieces.forEach(function(p){ if (!p.tag) return; var a = document.createElement('a'); a.className = 'lk-pin'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer' + (p.affiliate ? ' sponsored' : ''); a.style.left = p.tag[0] + '%'; a.style.top = p.tag[1] + '%'; a.setAttribute('aria-label', 'Get this piece: ' + p.name + ', opens in a new tab'); a.innerHTML = HANG; board.appendChild(a); });
+    list.innerHTML = l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it</a></li>'; }).join('');
+  }
+  function next(){ if (!looks.length) return; at = (at + 1) % order.length; show(looks[order[at]]); }
+  function load(cb){
+    if (loaded) return cb && cb(); loaded = true;
+    var sc = document.createElement('script'); sc.src = 'style-11-looks.js'; sc.onload = function(){ looks = (window.STYLE11_LOOKS || []).filter(function(l){ return l.pieces && l.pieces.some(function(p){ return p.tag; }); }); order = looks.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; }); if (looks.length) { next(); } if (cb) cb(); };
+    document.head.appendChild(sc);
+  }
+  document.getElementById('lkShuffle').addEventListener('click', function(){ load(function(){ if (looks.length && at > -1) next(); }); });
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(wrap); } else load();
 })();
 /* Real client quotes only, with their OK. Add {q:"...", who:"First name, package"} here and the section appears. */
 window.HSV_QUOTES = [];
