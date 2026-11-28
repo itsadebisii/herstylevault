@@ -13,13 +13,13 @@
     legacyCents: [4000], /* reports sold before the three options existed ($40) are treated as the full Signature report */
     starter: {
       key: 'starter', name: 'Starter Style Report', short: 'Starter', price: 25,
-      link: 'STRIPE_LINK_HERE',
+      link: 'https://buy.stripe.com/14A4gA73LaWS0fqe9b7kc05',
       includedIn: 'The Unlock', questions: 12, pages: 10,
       blurb: 'Your colors, and outfit ideas to start with.', cover: 'images/digitals/report-cover-starter.jpg'
     },
     blueprint: {
       key: 'blueprint', name: 'Blueprint Style Report', short: 'Blueprint', price: 35,
-      link: 'STRIPE_LINK_HERE',
+      link: 'https://buy.stripe.com/9B66oI1Jrc0W1ju3ux7kc06',
       includedIn: 'The Vault Edit', questions: 20, pages: 15,
       blurb: 'Your colors and body shape, with a closet plan.', cover: 'images/digitals/report-cover-blueprint.jpg'
     },
