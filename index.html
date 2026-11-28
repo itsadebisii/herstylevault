@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=48c75ec1">
+<link rel="stylesheet" href="theme.css?v=438097a6">
 </head>
 <body>
 <header class="site">
@@ -71,6 +71,39 @@
 <span class="ln-body"><span class="ln-top"><b>HerStyleVault</b><i>now</i></span><span class="ln-msg">Outfit emergency? &#x1F6A8; Roll, spin or pick a look matched to your plans.</span><span class="ln-tap">Tap to open</span></span>
 <span class="ln-dot" aria-hidden="true">1</span>
 </a>
+</section>
+
+<section class="band wrap rn-band" id="ready-now" aria-labelledby="rnT">
+<p class="eyebrow center">Ready now &middot; instant download</p>
+<h2 class="heading center" id="rnT">Start today, <em>from your couch</em></h2>
+<p class="sub center" style="margin:-1rem auto 2rem;">No appointment, no waiting. Pick one, pay once, and it is yours in minutes.</p>
+<div class="rn-grid">
+<article class="rn-card" data-rn="reports">
+<a class="rn-pic" href="digital-signature-style-report.html" aria-label="See the Style Reports"><img src="images/digitals/report-cover.jpg" alt="Signature Style Report cover" loading="lazy"></a>
+<div class="rn-body">
+<p class="rn-k">Style Reports &middot; <span data-rn-price>from $25</span></p>
+<h3>Find your colors and your shape</h3>
+<p class="rn-d">Answer a few quick questions and get a personal report: your color season, your best palette and, in the bigger ones, your body shape and what to wear. Ready in minutes.</p>
+<p class="rn-acts"><a class="btn btn-primary" href="color-style-analysis.html">Choose your report</a><a class="rn-more" href="digital-signature-style-report.html">What&rsquo;s inside</a></p>
+</div></article>
+<article class="rn-card" data-rn="detox" data-slug="wardrobe-detox-bundle" data-opt="0">
+<a class="rn-pic" href="digital-wardrobe-detox-bundle.html?opt=guide" aria-label="See the Wardrobe Detox Guide"><img src="images/digitals/detox-guide-cover.jpg" alt="The Wardrobe Detox Guide cover" loading="lazy"></a>
+<div class="rn-body">
+<p class="rn-k">Wardrobe Detox Guide &middot; <span data-rn-price>$28.99</span></p>
+<h3>Reset your closet, one zone at a time</h3>
+<p class="rn-d">An 11-page, step-by-step guide to clear your closet without the overwhelm: what to keep, sell and donate, and how to keep it that way.</p>
+<p class="rn-acts"><a class="btn btn-primary" data-rn-buy href="digital-wardrobe-detox-bundle.html?opt=guide">Buy the guide</a><a class="rn-more" href="digital-wardrobe-detox-bundle.html?opt=guide">What&rsquo;s inside</a></p>
+</div></article>
+<article class="rn-card" data-rn="coloring" data-slug="coloring-book" data-opt="0">
+<a class="rn-pic" href="digital-coloring-book.html?opt=digital" aria-label="See the Coloring Book"><img src="images/digitals/coloring-book-cover.jpg" alt="The HerStyleVault Coloring Book cover" loading="lazy"></a>
+<div class="rn-body">
+<p class="rn-k">Digital Coloring Book &middot; <span data-rn-price>$14.99</span></p>
+<h3>Pour a drink, grab your markers</h3>
+<p class="rn-d">A cocktail-and-fashion coloring book for slow evenings: seven classic drinks, heels, handbags and jewelry to color, and an origin story for every drink. Print it or color on a tablet.</p>
+<p class="rn-acts"><a class="btn btn-primary" data-rn-buy href="digital-coloring-book.html?opt=digital">Buy the book</a><a class="rn-more" href="digital-coloring-book.html?opt=digital">What&rsquo;s inside</a></p>
+</div></article>
+</div>
+<p class="rn-fine">Printed softcover and hardcover editions of the Coloring Book are coming soon.</p>
 </section>
 
 <section class="band wrap">
@@ -212,7 +245,18 @@
 </section>
 
 <script src="tiers.js"></script>
+<script src="digitals.js?v=9a9e202e"></script>
 <script>
+/* Ready-now cards: price and Buy link come from digitals.js, so they always match the shop */
+(function(){
+  if (typeof DIGITALS === "undefined") return;
+  Array.prototype.forEach.call(document.querySelectorAll(".rn-card[data-slug]"), function(c){
+    var p = DIGITALS.filter(function(d){ return d.slug === c.getAttribute("data-slug"); })[0]; if (!p) return;
+    var v = digitalView(p, +c.getAttribute("data-opt") || 0), pr = c.querySelector("[data-rn-price]"), b = c.querySelector("[data-rn-buy]");
+    if (pr && v.price) pr.textContent = v.price;
+    if (b) { if (digitalSoon(v)) { b.removeAttribute("href"); b.textContent = "Coming soon"; b.className = "btn btn-primary is-disabled"; b.setAttribute("aria-disabled", "true"); } else b.href = v.cta.href; }
+  });
+})();
 /* Real client quotes only, with their OK. Add {q:"...", who:"First name, package"} here and the section appears. */
 window.HSV_QUOTES = [];
 (function(){
