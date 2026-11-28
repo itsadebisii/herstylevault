@@ -56,7 +56,7 @@
     var buy = none
       ? '<p class="dg-pickhint">Choose a report above to see what\u2019s inside, the sample pages and the price.</p>'
       : soon
-      ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span><p class="meta">Not available to buy yet.' + ((view.soonCta || p.soonCta) ? ' <a href="' + (view.soonCta || p.soonCta).href + '">' + (view.soonCta || p.soonCta).label + '</a>' : ' Check back soon.') + '</p>' + (/--herstylevault\.netlify\.app$|^localhost$/.test(location.hostname) && /color-style-analysis/.test(cta.href || '') ? '<p class="meta"><a class="btn" href="' + cta.href + '">Preview only: try the quiz</a></p>' : '')
+      ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span><p class="meta">Not available to buy yet.' + ((view.soonCta || p.soonCta) ? ' <a href="' + (view.soonCta || p.soonCta).href + '">' + (view.soonCta || p.soonCta).label + '</a>' : ' Check back soon.') + '</p>' + (digitalLiveLinks(p) ? '<p class="meta dg-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + (/--herstylevault\.netlify\.app$|^localhost$/.test(location.hostname) && /color-style-analysis/.test(cta.href || '') ? '<p class="meta"><a class="btn" href="' + cta.href + '">Preview only: try the quiz</a></p>' : '')
       : '<a class="btn btn-primary" href="' + cta.href + '">' + cta.label + '</a><ul class="dg-assure">' + assure.map(function(m){ return '<li>' + m + '</li>'; }).join('') + '</ul>';
 
     /* flipper slides: cover first, then any sneak-peek pages */

@@ -331,7 +331,7 @@
           (keyList().length ? '<div class="s11-offer"><span class="tag">Already booked?</span><h3>Enter your Suite Key</h3><p>Your key came with your style guide.</p>' +
           '<form class="s11-wl" id="cc" novalidate><label class="s11-vh" for="ccCode">Client code</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn ghost">Unlock my rolls</button></form><p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p></div>' : '') +
           wlCard +
-          '</div><p class="s11-fine">Free rolls reset tomorrow.</p>' + back;
+          '</div><p class="s11-fine">Free rolls reset tomorrow. Not ready for a package? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a> or <a href="book.html" target="_top">book a free consultation</a>.</p>' + back;
       }
       return '<section class="s9-quiz s11-locked"><p class="s11-kicker">Today’s rolls are used</p><h2 class="s9-h2" data-title tabindex="-1">Keep rolling</h2>' +
         '<p class="s9-rsub">You have used your ' + FREE_ROLLS + ' free rolls today.</p>' +
@@ -339,7 +339,7 @@
         (window.STYLE11_PAY_URL ? '<div class="s11-offer feat"><span class="tag">Quick</span><h3>Day pass</h3><p class="price">$3</p><p>Unlimited rolls, spins and picks for 24 hours.</p><button type="button" class="lbk-btn" data-act="pay">Get the day pass</button></div>' : '') +
         '<div class="s11-offer"><span class="tag">Free, once a day</span><h3>Earn ' + EARN + ' more rolls</h3><p>Take a look at my packages, then come back for ' + EARN + ' more.</p><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener" data-act="earn">See the packages</a></div>' +
         wlCard +
-        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls.</p>' + back;
+        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls. Want real help sooner? <a href="book.html" target="_top">Book a free consultation</a>.</p>' + back;
     }
     function hotspots(look, flagTypes){
       return look.pieces.map(function(p){
@@ -382,7 +382,8 @@
         '<div class="s9-acts">' + (st.fromBrief ? '<button type="button" class="lbk-btn s9-again" data-act="again">' + (left ? 'Play again (' + left + ' left)' : 'Get more rolls') + '</button>' : '<button type="button" class="lbk-btn s9-again" data-act="restart">Find my own look</button>') +
         '<button type="button" class="lbk-btn ghost" data-act="copy">Copy link to this look</button>' +
         '<a class="lbk-btn ghost" href="' + pinUrl(st.fromBrief ? b : null) + '" target="_blank" rel="noopener noreferrer">More ideas on Pinterest</a>' +
-        '<a class="s9-down" href="services.html"' + (modal ? ' target="_top"' : '') + '>Want it styled just for you? See my services</a></div></section>';
+        '<a class="s9-down" href="services.html"' + (modal ? ' target="_top"' : '') + '>Want it styled just for you? See my services</a>' +
+        '<p class="s9-more"><a href="digital-signature-style-report.html"' + (modal ? ' target="_top"' : '') + '>Style Reports from $25</a> <span aria-hidden="true">&middot;</span> <a href="book.html"' + (modal ? ' target="_top"' : '') + '>Free consultation</a></p></div></section>';
     }
     function renderHow(){
       return '<section class="s9-quiz s11-how-card"><p class="s11-kicker">How it works</p><h2 class="s9-h2" data-title tabindex="-1">Three quick steps</h2>' +

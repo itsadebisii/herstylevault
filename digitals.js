@@ -507,19 +507,24 @@ function digitalCover(p, first){
 
 /* shop-grid card: cover (opens the details page), title, short text, prices, a buy button and a small Details link.
    A product with options shows one button that opens a "which one?" chooser. */
+/* live items to point to while something is coming soon */
+function digitalLiveLinks(except){
+  return visibleDigitals().filter(function(d){ return d !== except && (d.chooseOnPage || !(d.options ? digitalSoon(digitalView(d, 0)) && digitalSoon(digitalView(d, 1)) : digitalSoon(d))); }).map(function(d){ return '<a href="' + digitalUrl(d) + '">' + digitalAttr(d.name.replace(/^The /, '')) + '</a>'; }).join(' &middot; ');
+}
 function digitalCard(p){
   var url = digitalUrl(p), opts = p.options, v0 = digitalView(p, 0);
+  var allSoon = !!opts && !p.chooseOnPage && opts.every(function(o, i){ return digitalSoon(digitalView(p, i)); });
   var cover = '<a class="vd-media" href="' + url + '" aria-label="Details: ' + digitalAttr(p.name) + '">' + digitalCover(p.pick ? p : (p.cardCover ? { coverImage: p.cardCover, name: p.name, category: p.category } : (opts ? v0 : p))) + '</a>';
   var prices = '', buy;
   if (opts) {
-    buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose aria-expanded="false">' + (p.buyLabel || 'Buy Now') + '</button>' +
-      '<div class="vd-choose" hidden><p class="vd-choose-lab">Which one?</p>' + opts.map(function(o, i){
+    buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose aria-expanded="false">' + (allSoon ? (p.soonLabel || 'Get notified') : (p.buyLabel || 'Buy Now')) + '</button>' +
+      '<div class="vd-choose" hidden><p class="vd-choose-lab">' + (allSoon ? 'Coming soon' : 'Which one?') + '</p>' + opts.map(function(o, i){
         var v = digitalView(p, i), nm = digitalAttr(v.name || o.label);
         var tiny = (p.chooseOnPage && o.blurb) ? '<small>' + digitalAttr(o.blurb) + '</small>' : '';
         return (digitalSoon(v) && !p.chooseOnPage)
           ? '<span class="vd-opt is-soon"><b>' + nm + '</b><i>' + (v.price ? v.price + ' \u00b7 ' : '') + 'Coming soon</i></span>'
           : '<a class="vd-opt" href="' + (p.chooseOnPage ? url + '?opt=' + o.key : v.cta.href) + '"><b>' + nm + '</b><i>' + (v.price || '') + ' \u2192</i>' + tiny + '</a>';
-      }).join('') + '</div>';
+      }).join('') + (allSoon ? '<div class="vd-notify">' + (p.soonCta ? '<a class="btn btn-primary" href="' + p.soonCta.href + '">' + p.soonCta.label + '</a>' : '') + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + '</div>' : '') + '</div>';
   } else {
     var soon = digitalSoon(p);
     prices = p.price ? '<p class="vd-prices"><span class="price">' + p.price + (p.priceNote ? ' <small>' + p.priceNote + '</small>' : '') + '</span></p>' : '';

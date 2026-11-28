@@ -615,3 +615,7 @@
 .s11-picks-l span::before{content:"\2661"; font-size:12px; letter-spacing:0;}
 .s11-brief .s11-chips span{background:#FFF; border:1px solid #E4B7AF; color:#6B1520; font-weight:600;}
 .s11-brief [data-act="edit"]::before{content:"\270E\00a0"; text-decoration:none; display:inline-block;}
+
+/* Round 4: soft bridge lines */
+.s9-acts .s9-more{margin:.2rem 0 0; line-height:1.5; text-align:center;}
+.s9-more a,.s11-fine a{color:#8B1226; text-decoration:underline; text-underline-offset:2px;}
