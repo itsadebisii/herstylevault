@@ -23,7 +23,7 @@ const NAV_HTML = `${TICKER_HTML}
 <a class="wordmark" href="index.html" aria-label="HerStyleVault home"><img class="wm-icon" src="images/brand/icon-header.png" alt="" width="58" height="33"><span class="wm-text"><span class="wm-her">Her</span>StyleVault</span></a>
 <ul class="nav-links" id="navLinks">
 <li class="has-dropdown"><a class="dd-label" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'packages.html'}">Work With Me</a><div class="dropdown">
-${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">Coming soon</em>'}</a>
+${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">coming soon</em>'}</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
 <li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
