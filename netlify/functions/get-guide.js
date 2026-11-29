@@ -1,10 +1,16 @@
 // Delivers The Wardrobe Detox Guide PDF after a paid Stripe Checkout.
 // GET /.netlify/functions/get-guide?session_id=cs_...           -> the PDF (attachment)
 // GET /.netlify/functions/get-guide?session_id=cs_...&check=1   -> { ok: true } if the purchase is valid
-// Needs Netlify env vars: STRIPE_SECRET_KEY (already used by the report) and GUIDE_KEY (decrypts assets/guide.enc).
+// Needs Netlify env vars: STRIPE_SECRET_KEY (already used by the report) and DETOX_KEY (decrypts assets/guide.enc, the same key as the Workbook and Planner).
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+// A pasted key sometimes carries extra text: spaces, quotes, a line break, or the variable's own name ("NAME=value"). Tidy it so those slips do not lock the files.
+function cleanKey(v, name) {
+  let s = String(v == null ? '' : v).trim().replace(/^["']+|["']+$/g, '').trim();
+  if (name && s.toUpperCase().startsWith(name.toUpperCase() + '=')) s = s.slice(name.length + 1).trim();
+  return s.replace(/^["']+|["']+$/g, '');
+}
 
 const GUIDE_PRICE_CENTS = parseInt(process.env.GUIDE_PRICE_CENTS || '2899', 10);
 const FILENAME = 'The-Wardrobe-Detox-Guide-HerStyleVault.pdf';
@@ -32,8 +38,8 @@ async function verifyPurchase(sessionId) {
 }
 
 function readGuide() {
-  const key = process.env.GUIDE_KEY;
-  if (!key) throw new Error('GUIDE_KEY missing');
+  const key = cleanKey(process.env.DETOX_KEY, 'DETOX_KEY');
+  if (!key) throw new Error('DETOX_KEY missing');
   const candidates = [
     path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/guide.enc'),
     path.join(__dirname, 'assets/guide.enc'),
@@ -43,7 +49,7 @@ function readGuide() {
   if (!file) throw new Error('guide.enc not found');
   const buf = fs.readFileSync(file);
   const iv = buf.subarray(0, 12), tag = buf.subarray(12, 28), data = buf.subarray(28);
-  const d = crypto.createDecipheriv('aes-256-gcm', crypto.scryptSync(key, 'hsv-guide-v1', 32), iv);
+  const d = crypto.createDecipheriv('aes-256-gcm', crypto.scryptSync(key, 'hsv-detox-v1', 32), iv);
   d.setAuthTag(tag);
   return Buffer.concat([d.update(data), d.final()]);
 }
@@ -53,7 +59,7 @@ exports.handler = async (event) => {
   const qs = event.queryStringParameters || {};
   // Setup check you can open in a browser: /.netlify/functions/get-guide?health=1  (shows only ok / what is missing, never the file)
   if (qs.health) {
-    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, guideKey: !!process.env.GUIDE_KEY, guide: 'unknown' };
+    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, guideKey: !!process.env.DETOX_KEY, guide: 'unknown' };
     try { const pdf = readGuide(); out.guide = pdf.subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.guide = String(e.message || 'error').slice(0, 40); }
     out.ok = out.stripeKey && out.guideKey && out.guide === 'ok';
     return json(out.ok ? 200 : 500, out);

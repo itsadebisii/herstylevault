@@ -16,7 +16,9 @@
 
   /* ---------- the brief ---------- */
   var OCC = [{k:'dinner',t:'Dinner'},{k:'date',t:'Date night'},{k:'brunch',t:'Brunch'},{k:'work',t:'Work'},{k:'dayout',t:'Day out'},{k:'nightout',t:'Night out'},{k:'holiday',t:'Holiday party'},{k:'birthday',t:'Birthday'},{k:'wedding',t:'Wedding guest'},{k:'shower',t:'Baby shower'}];
+  var ANY = '*'; /* a skipped question */
   var T_MOR = ['Morning','morning'], T_AFT = ['Afternoon','afternoon'], T_EVE = ['Evening','evening'], T_NIT = ['Night','night'];
+  var T_ALL = [T_MOR, T_AFT, T_EVE, T_NIT];
   var TIMES = {dinner:[T_AFT,['Early evening','evening'],T_NIT], date:[T_AFT,['Early evening','evening'],T_NIT], brunch:[T_MOR,T_AFT], work:[T_MOR,T_AFT,['After work','evening']], dayout:[T_MOR,T_AFT,T_EVE], nightout:[T_EVE,T_NIT], holiday:[T_AFT,T_EVE,T_NIT], birthday:[T_AFT,T_EVE,T_NIT], wedding:[T_AFT,T_EVE,T_NIT], shower:[T_MOR,T_AFT]};
   var LOOKING = [{k:'whole',t:'The whole outfit'},{k:'dress',t:'A dress'},{k:'shoes',t:'Shoes'},{k:'accessories',t:'Bag and jewelry'},{k:'separates',t:'Top and bottom'}];
   var TYPES = {dress:['dress'], shoes:['shoes'], accessories:['bag','jewelry'], separates:['top','bottom']};
@@ -25,7 +27,7 @@
   var AGES = [{k:'u25',t:'Under 25',q:''},{k:'25',t:'25 to 34',q:'women 25-34'},{k:'35',t:'35 to 44',q:'women 35-44'},{k:'45',t:'45 and over',q:'women over 45'},{k:'na',t:'Prefer not to say',q:''}];
   var STEPS = [
     {key:'occ', title:'What are you dressing for?', list: function(){ return OCC; }},
-    {key:'time', title:'What time of day?', list: function(b){ return (TIMES[b.occ] || []).map(function(t){ return {k:t[1], t:t[0]}; }); }},
+    {key:'time', title:'What time of day?', list: function(b){ return (TIMES[b.occ] || T_ALL).map(function(t){ return {k:t[1], t:t[0]}; }); }},
     {key:'looking', title:'What are you looking for?', list: function(){ return LOOKING; }},
     {key:'vibe', title:'What is the vibe?', list: function(){ return VIBES; }},
     {key:'wx', title:'How is the weather?', list: function(){ return WX; }},
@@ -34,6 +36,7 @@
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function by(list, k){ return list.filter(function(x){ return x.k === k; })[0]; }
+  function lab(list, k){ var x = by(list, k); return x ? x.t : ''; }
   function star(a){ return a ? '*' : ''; }
   function rand(list){ return list[Math.floor(Math.random() * list.length)]; }
   function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -70,7 +73,7 @@
     var t = look.tags, s = 0;
     if (t.occ.indexOf(b.occ) > -1) s += 5;
     if (t.time.indexOf(b.time) > -1) s += 3;
-    if (b.looking && b.looking !== 'whole') { if (hasType(look, TYPES[b.looking])) s += 3; } else s += 1.5;
+    var tw = TYPES[b.looking]; if (tw) { if (hasType(look, tw)) s += 3; } else s += 1.5;
     if (t.vibe.indexOf(b.vibe) > -1) s += 2;
     if (t.wx.indexOf(b.wx) > -1) s += 1;
     return s;
@@ -83,10 +86,10 @@
 
   /* ---------- Pinterest search from the brief ---------- */
   function pinUrl(b){
-    if (!b || !b.occ) return 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent('outfit ideas');
+    if (!b) return 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent('outfit ideas');
     var look = {shoes:'shoes', dress:'dress', accessories:'bag and jewelry', separates:'top and pants'}[b.looking] || '';
     var night = (b.time === 'evening' || b.time === 'night') ? 'night' : '';
-    var q = [by(VIBES, b.vibe).t, by(OCC, b.occ).t, night, 'outfit', look, by(WX, b.wx).q, (by(AGES, b.age) || {}).q].filter(Boolean).join(' ').toLowerCase();
+    var q = [lab(VIBES, b.vibe), lab(OCC, b.occ), night, 'outfit', look, (by(WX, b.wx) || {}).q, (by(AGES, b.age) || {}).q].filter(Boolean).join(' ').toLowerCase();
     return 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q);
   }
 
@@ -122,7 +125,7 @@
 
   /* ---------- chat (intro) ---------- */
   function chatHtml(){
-    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, what are we feeling?? I got you girlala.">' +
+    return '<div class="s9-phone" role="img" aria-label="A text conversation. You write: Help, I’m stressed, I need an outfit for dinner this weekend. Style-11 please. HerStyleVault replies: We love a good dinner, I got you girlala. Then HerStyleVault is typing another message.">' +
       '<div class="s9-notch" aria-hidden="true"></div>' +
       '<div class="s9-status" aria-hidden="true"><span>9:41</span><span class="s9-sig"><i></i><i></i><i></i><i></i><em></em></span></div>' +
       '<div class="s9-bar" aria-hidden="true"><span class="s9-back">‹</span><span class="s9-av"><img src="' + ICON + '" alt="" width="58" height="33"></span><span class="s9-who">HerStyleVault</span></div>' +
@@ -130,7 +133,8 @@
       '<div style="--d:0.4s" class="s11-pop s9-row me"><p class="b me">HELP I’m stressed 🥲 I need an outfit for dinner this weekend</p></div>' +
       '<div style="--d:1.2s" class="s11-pop s9-row me"><p class="b me tail">Style-11 please 🚨<span class="s9-react">❤️</span></p></div>' +
       '<p class="s9-deliv s11-pop" style="--d:1.6s">Delivered</p>' +
-      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, what are we feeling?? I got you girlala 🫶🏾</p></div></div>' +
+      '<div style="--d:2.5s" class="s11-pop s9-row them"><p class="b them tail">We love a good dinner, I got you girlala 🫶🏾</p></div>' +
+      '<div style="--d:3.4s" class="s11-pop s9-row them"><p class="b them typing tail"><i></i><i></i><i></i></p></div></div>' +
       '<div class="s9-input" aria-hidden="true"><span class="s9-plus">+</span><span class="s9-field">Message</span></div></div>';
   }
 
@@ -159,8 +163,9 @@
     function go(screen){ st.screen = screen; render(true); }
     function briefDone(){ var b = st.brief; return !!(b.occ && b.time && b.looking && b.vibe && b.wx && b.age); }
     function briefChips(){
-      var b = st.brief, tl = (TIMES[b.occ] || []).filter(function(t){ return t[1] === b.time; })[0];
-      return [by(OCC, b.occ).t, tl ? tl[0] : '', by(LOOKING, b.looking).t, by(VIBES, b.vibe).t, by(WX, b.wx).t].filter(Boolean);
+      var b = st.brief, tl = (TIMES[b.occ] || T_ALL).filter(function(t){ return t[1] === b.time; })[0];
+      var c = [lab(OCC, b.occ), tl ? tl[0] : '', lab(LOOKING, b.looking), lab(VIBES, b.vibe), lab(WX, b.wx)].filter(Boolean);
+      return c.length ? c : ['Anything goes'];
     }
 
     /* ---------- screens ---------- */
@@ -205,6 +210,7 @@
         '<div class="s11-phonewrap">' + chatHtml() + bannerHtml() + '</div>' +
         '<div class="s11-slot"><button type="button" class="lbk-btn s9-start s11-pop" style="--d:3.9s" data-act="start">Help me out</button></div>' +
         '<button type="button" class="link-btn s11-howlink" data-act="how">How it works</button>' +
+        '<button type="button" class="link-btn s11-introsurprise" data-act="surprise">Or just surprise me</button>' +
         (seen ? ' <button type="button" class="link-btn s11-replay" data-act="replay">Replay the texts</button>' : '') + '</div>';
     }
     function renderBrief(){
@@ -219,6 +225,7 @@
         '<p class="s9-qn">Step ' + (st.step + 1) + ' of ' + total + '</p>' +
         '<div class="s9-step in"><h2 class="s11-q" id="s11q" data-title tabindex="-1">' + s.title + '</h2>' + (s.note ? '<p class="s11-note">' + s.note + '</p>' : '') +
         '<div class="s9-opts' + cols + '" role="group" aria-labelledby="s11q">' + opts + '</div></div>' +
+        '<div class="s11-stepacts"><button type="button" class="link-btn" data-act="skip">Skip this question</button><button type="button" class="s11-surprise" data-act="surprise"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg> Surprise me</button></div>' +
         '<button type="button" class="s9-back-btn" data-act="back">‹ Back</button> <button type="button" class="link-btn" data-act="how">How it works</button></section>';
     }
     function meterHtml(){
@@ -246,14 +253,21 @@
     }
     /* the wheel: one slice per look that matches the brief */
     function polar(r, ang){ var t = (ang - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; }
+    function wheelLines(name){
+      var w = String(name).split(' '); if (w.length < 2) return [String(name), ''];
+      var best = null, i, a, b, m;
+      for (i = 1; i < w.length; i++) { a = w.slice(0, i).join(' '); b = w.slice(i).join(' '); m = Math.max(a.length, b.length); if (!best || m < best.m) best = {a:a, b:b, m:m}; }
+      return [best.a, best.b];
+    }
     function wheelHtml(){
+      var longest = 1; st.strip.forEach(function(l){ var q = wheelLines(l.short || l.title); longest = Math.max(longest, q[0].length, q[1].length); });
+      var FS = Math.max(9.5, Math.min(13, 56 / (longest * 0.53))).toFixed(1);
       var n = st.strip.length || 1, seg = 360 / n, fills = ['#8B1226','#FBE9E4','#C99A2E','#F4B3BB','#6E0F1E','#FFF8F3'], inks = ['#FCF3EE','#2A1814','#2A1814','#2A1814','#FCF3EE','#2A1814'], s = '', lights = '', i;
       st.strip.forEach(function(l, k){
         var a0 = k * seg, a1 = a0 + seg, p0 = polar(104, a0), p1 = polar(104, a1), big = seg > 180 ? 1 : 0, mid = a0 + seg / 2;
-        var words = String(l.short || l.title).split(' '), half = Math.ceil(words.length / 2), l1 = words.slice(0, half).join(' '), l2 = words.slice(half).join(' ');
-        var fs = Math.max(9.5, Math.min(14, 76 / (Math.max(l1.length, l2.length) * 0.56)));
+        var ln = wheelLines(l.short || l.title), l1 = ln[0], l2 = ln[1];
         s += '<path d="M0 0 L' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A104 104 0 ' + big + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Z" fill="' + fills[k % fills.length] + '" stroke="#fff" stroke-width="1.5"/>' +
-          '<g transform="rotate(' + mid + ')"><g' + ((mid > 90 && mid < 270) ? ' transform="rotate(180 0 -62)"' : '') + ' fill="' + inks[k % inks.length] + '" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" text-anchor="middle"><text y="' + (l2 ? '-69' : '-62') + '" font-size="' + fs.toFixed(1) + '">' + esc(l1) + '</text>' + (l2 ? '<text y="-54" font-size="' + fs.toFixed(1) + '">' + esc(l2) + '</text>' : '') + '</g></g>';
+          '<g transform="rotate(' + mid + ')"><g' + ((mid > 90 && mid < 270) ? ' transform="rotate(180 0 -63)"' : '') + ' fill="' + inks[k % inks.length] + '" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" text-anchor="middle"><text y="' + (l2 ? '-73' : '-65') + '" font-size="' + FS + '">' + esc(l1) + '</text>' + (l2 ? '<text y="-59" font-size="' + FS + '">' + esc(l2) + '</text>' : '') + '</g></g>';
       });
       for (i = 0; i < 24; i++) { var q = polar(118, i * 15); lights += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.2" fill="' + (i % 2 ? '#F4B3BB' : '#fff') + '"/>'; }
       return '<div class="s9-wheelwrap"><span class="s9-ptr" aria-hidden="true"></span><svg class="s9-wheel" viewBox="-126 -126 252 252" aria-hidden="true" focusable="false">' +
@@ -304,7 +318,7 @@
       if ((st.method === 'scratch' || st.method === 'gift' || st.method === 'door') && !isClient()) st.method = 'roll';
       var left = rollsLeft(), n = savedList().length;
       return '<section class="s9-quiz s9-play"><h2 class="s9-h2 s11-find" data-title tabindex="-1"><span class="her">Find</span> your look</h2>' +
-        '<div class="s11-brief"><p class="s11-picks-l"><span>Your picks</span></p><p class="s11-chips" aria-label="Your answers">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' +
+        '<div class="s11-brief"><p class="s11-picks-l"><span>Your picks</span></p><p class="s11-chips" aria-label="Your answers">' + briefChips().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</p><button type="button" class="link-btn" data-act="edit">Edit answers</button>' + (st.surprise ? '<button type="button" class="link-btn" data-act="surprise">Surprise me again</button>' : '') +
         (n ? '<button type="button" class="link-btn" data-act="saved">Saved (' + n + ')</button>' : '') + '</div>' +
         meterHtml() + (isClient() ? '' : '<button type="button" class="link-btn s11-keylink" data-act="key">Have a Suite Key?</button>') + methodsHtml() + '<p class="s11-how">' + howText() + '</p>' +
         (left ? stageHtml() : '<div class="s11-out"><p>You have used today’s rolls.</p><button type="button" class="lbk-btn s9-rollbtn" data-act="locked">Get more rolls</button></div>') +
@@ -358,8 +372,9 @@
       var saved = savedList().indexOf(l.slug) > -1;
       var focusPiece = flagTypes ? l.pieces.filter(function(p){ return flagTypes.indexOf(p.type) > -1; })[0] : null;
       var focusLabel = (b.looking === 'shoes') ? 'Your shoes' : (b.looking === 'dress' ? 'Your dress' : (b.looking === 'accessories' ? 'Your accessories' : 'Your pieces'));
-      var tags = st.fromBrief ? '<p class="s9-tagsline">' + [by(OCC, b.occ).t, by(VIBES, b.vibe).t, by(WX, b.wx).t].map(esc).join(' &middot; ') + '</p>' : '';
-      var match = st.fromBrief ? '<p class="s9-match">' + (r.s >= 8 ? (r.look.theme ? 'From the Concierge Catalog \u00b7 ' + esc(r.look.theme) : 'Matched to your brief') : 'Closest look for now. More coming soon.') + '</p>' : '';
+      var skipped = Object.keys(b).some(function(k){ return b[k] === ANY; });
+      var tags = st.fromBrief ? '<p class="s9-tagsline">' + [lab(OCC, b.occ), lab(VIBES, b.vibe), lab(WX, b.wx)].filter(Boolean).map(esc).join(' &middot; ') + '</p>' : '';
+      var match = st.fromBrief ? '<p class="s9-match">' + ((r.s >= 8 || skipped) ? (r.look.theme ? 'From the Concierge Catalog \u00b7 ' + esc(r.look.theme) : 'Matched to your brief') : 'Closest look for now. More coming soon.') + '</p>' : '';
       var all = (l.outfit ? '<li class="whole"><span>The whole look</span><a href="' + esc(l.outfit.url) + '" target="_blank" rel="noopener noreferrer' + (l.outfit.affiliate ? ' sponsored' : '') + '">Get it' + star(l.outfit.affiliate) + '</a></li>' : '') +
         l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it' + star(p.affiliate) + '</a></li>'; }).join('');
       var credit = l.credit ? '<p class="s9-credit">' + (l.credit.url ? '<a href="' + esc(l.credit.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.credit.text) + '</a>' : esc(l.credit.text)) + '</p>' : '';
@@ -461,11 +476,28 @@
     }
     function dealStrip(){ st.strip = shuffle(candidates().map(function(r){ return r.look; })); }
     function dealPicks(){
-      var pool = candidates().slice(0, 3), want = st.brief.looking && st.brief.looking !== 'whole' ? TYPES[st.brief.looking] : null;
-      st.picks = shuffle(pool).map(function(r){
-        var ps = r.look.pieces, p = (want && ps.filter(function(x){ return want.indexOf(x.type) > -1; })[0]) || ps.slice().sort(function(a, b){ return b.box[2] * b.box[3] - a.box[2] * a.box[3]; })[0];
-        return {look:r.look, s:r.s, piece:p, chosen:false, dim:false};
+      var want = TYPES[st.brief.looking] || null, used = {}, out = [];
+      function nm(p){ return String(p.name || '').toLowerCase().replace(/[^a-z]/g, ''); }
+      function pieceOf(look){
+        var ps = look.pieces.filter(function(x){ return !want || want.indexOf(x.type) > -1; });
+        if (!ps.length) ps = look.pieces.slice();
+        var fresh = ps.filter(function(x){ return !used[nm(x)]; });
+        if (!fresh.length) return null;
+        /* prefer a piece you can actually see, not a tiny accessory */
+        fresh.sort(function(a, b){ return b.box[2] * b.box[3] - a.box[2] * a.box[3]; });
+        return rand(fresh.slice(0, Math.min(2, fresh.length)));
+      }
+      var all = ranked(st.brief), top = all.length ? all[0].s : 0;
+      var pool = all.filter(function(r){ return r.s >= top - 3; });
+      if (pool.length < 6) pool = all.slice(0, 8);
+      var unseen = pool.filter(function(r){ return st.seen.indexOf(r.look.slug) < 0; });
+      var order = shuffle(unseen).concat(shuffle(pool.filter(function(r){ return st.seen.indexOf(r.look.slug) > -1; })), shuffle(all.slice(8)));
+      order.forEach(function(r){
+        if (out.length >= 3) return;
+        var p = pieceOf(r.look); if (!p) return;
+        used[nm(p)] = 1; out.push({look:r.look, s:r.s, piece:p, chosen:false, dim:false});
       });
+      st.picks = out;
     }
 
     /* ---------- reveal ---------- */
@@ -589,6 +621,16 @@
 
     /* ---------- events ---------- */
     root.addEventListener('mouseover', function(e){ var h = e.target.closest ? e.target.closest('.hs') : null; if (h) { h.classList.add('tapped'); var bd = h.closest('.s9-board'); if (bd) bd.classList.add('learned'); } });
+    function advance(){
+      st.step++;
+      if (STEPS[st.step] && STEPS[st.step].key === 'time') { var tl = STEPS[st.step].list(st.brief); if (tl.length === 1) { st.brief.time = tl[0].k; st.step++; } }
+      if (st.step >= STEPS.length) go('play'); else go('brief');
+    }
+    function surpriseMe(){
+      var o = rand(OCC).k, ts = TIMES[o] || T_ALL;
+      st.brief = {occ:o, time:rand(ts)[1], looking:rand(['whole','whole','dress','shoes','accessories','separates']), vibe:rand(VIBES).k, wx:rand(WX).k, age:'na'};
+      st.seen = []; st.strip = []; st.picks = null; st.surprise = true; st.step = STEPS.length - 1; go('play');
+    }
     root.addEventListener('click', function(e){
       ac();
       var hs = e.target.closest('.hs');
@@ -605,11 +647,8 @@
         if (s.key === 'occ' && st.brief.occ !== v) st.brief.time = null;
         st.brief[s.key] = v; st.seen = []; st.strip = []; st.picks = null;
         Array.prototype.forEach.call(view.querySelectorAll('.s11-opt'), function(x){ x.classList.toggle('on', x === opt); x.setAttribute('aria-pressed', x === opt); });
-        setTimeout(function(){
-          st.step++;
-          if (STEPS[st.step] && STEPS[st.step].key === 'time') { var tl = STEPS[st.step].list(st.brief); if (tl.length === 1) { st.brief.time = tl[0].k; st.step++; } }
-          if (st.step >= STEPS.length) go('play'); else go('brief');
-        }, reduce ? 0 : 240);
+        st.surprise = false;
+        setTimeout(advance, reduce ? 0 : 240);
         return;
       }
       var act = e.target.closest('[data-act]'); if (!act) return;
@@ -624,6 +663,8 @@
         else if (st.screen === 'play') { st.step = STEPS.length - 1; go('brief'); }
         else go('intro');
       }
+      else if (what === 'skip') { var sk = STEPS[st.step]; st.brief[sk.key] = ANY; st.seen = []; st.strip = []; st.picks = null; st.surprise = false; advance(); }
+      else if (what === 'surprise') surpriseMe();
       else if (what === 'toplay') go('play');
       else if (what === 'how') { st.from = st.screen; go('how'); }
       else if (what === 'backhow') go(st.from || 'intro');

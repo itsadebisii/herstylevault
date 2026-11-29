@@ -13,20 +13,19 @@
     legacyCents: [4000], /* reports sold before the three options existed ($40) are treated as the full Signature report */
     starter: {
       key: 'starter', name: 'Starter Style Report', short: 'Starter', price: 25,
-      link: 'STRIPE_LINK_HERE',
+      link: 'https://buy.stripe.com/14A4gA73LaWS0fqe9b7kc05',
       includedIn: 'The Unlock', questions: 12, pages: 10,
       blurb: 'Your colors, and outfit ideas to start with.', cover: 'images/digitals/report-cover-starter.jpg'
     },
     blueprint: {
       key: 'blueprint', name: 'Blueprint Style Report', short: 'Blueprint', price: 35,
-      link: 'STRIPE_LINK_HERE',
+      link: 'https://buy.stripe.com/9B66oI1Jrc0W1ju3ux7kc06',
       includedIn: 'The Vault Edit', questions: 20, pages: 15,
       blurb: 'Your colors and body shape, with a closet plan.', cover: 'images/digitals/report-cover-blueprint.jpg'
     },
     signature: {
-      key: 'signature', name: 'Signature Style Report', short: 'Signature', price: 40,
-      /* TEMPORARY: this is still today's $40 link, so the report keeps selling. When the $55 Payment Link exists, change price to 55 and paste the new link here. */
-      link: 'https://buy.stripe.com/4gM7sMgEle946DOd577kc00',
+      key: 'signature', name: 'Signature Style Report', short: 'Signature', price: 55,
+      link: 'https://buy.stripe.com/9B6fZi1Jrfd87HSd577kc07',
       includedIn: 'The Full Reveal', questions: 26, pages: 21,
       blurb: 'The full picture: colors, shape, style persona and shopping.', cover: 'images/digitals/report-cover.jpg'
     }

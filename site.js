@@ -233,9 +233,10 @@ function hsvReportChooser(href){
     var T = window.HSV_TIERS, m = document.createElement('div'); m.id = 'hsvChooser'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'hsvChT');
     m.innerHTML = '<div class="ch-panel"><button type="button" class="ch-x" aria-label="Close">×</button>' +
       '<p class="ch-k">Style reports</p><h2 id="hsvChT" tabindex="-1">Which report would you like?</h2>' +
-      T.order.map(function(k){ var t = T.get(k);
-        if (quiz && !T.live(k)) return '<button type="button" class="ch-opt" disabled style="opacity:.55;cursor:default"><b>' + t.name + ' <i>Opens soon</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></button>';
-        return '<button type="button" class="ch-opt" data-k="' + k + '"><b>' + t.name + ' <i>' + T.money(k) + '</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></button>'; }).join('') + '</div>';
+      T.order.map(function(k){ var t = T.get(k), live = T.live(k);
+        return '<div class="ch-row"><div class="ch-info"><b>' + t.name + ' <i>' + T.money(k) + '</i></b><span>' + t.blurb + ' ' + t.pages + ' pages.</span></div>' +
+          '<div class="ch-acts">' + (live ? '<a class="ch-btn" href="color-style-analysis.html?tier=' + k + '">Start my report</a>' : '<span class="ch-btn off">Opens soon</span>') +
+          '<a class="ch-btn ghost" href="digital-signature-style-report.html?opt=' + k + '">What\u2019s inside</a></div></div>'; }).join('') + '</div>';
     function close(){ m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc); }
     function esc(e){ if (e.key === 'Escape') close(); }
     m.addEventListener('click', function(e){
@@ -261,7 +262,7 @@ document.addEventListener('click', function(e){
 
 /* ===== Style-11 =====
    Opens as a pop-up from anywhere. Its files load the first time someone asks for it (or hovers/touches a Style-11 link). */
-var S11_V = '20261128l', s11Loading = null;
+var S11_V = '20261129b', s11Loading = null;
 function loadStyle11(){
   if (window.Style11) return Promise.resolve();
   if (s11Loading) return s11Loading;
@@ -346,16 +347,16 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
 
 /* ===== "Not sure where to start?" helper: a short pick-one guide that recommends a package, service or digital ===== */
 (function(){
-  var skip = /(analysis-results|color-style-analysis|guide-download)/.test(location.pathname);
+  var skip = /(analysis-results|color-style-analysis|guide-download|coloring-book-download)/.test(location.pathname);
   if (skip || window.__hsvHelper) return; window.__hsvHelper = true;
   var R = {
     unlock:   {n:'The Unlock', p:'$225', u:'package-unlock.html', t:'3 sessions and 5 complete outfits. A great place to start: you learn your colors and shape and leave with a plan.'},
-    vault:    {n:'The Vault Edit', p:'$400', u:'package-vault-edit.html', t:'4 sessions and 7 outfits, plus the Wardrobe Detox Checklist. Our most popular package.'},
-    reveal:   {n:'The Full Reveal', p:'$950', u:'package-full-reveal.html', t:'5 in-person sessions: a closet audit, three shopping trips and 10 outfits, plus the full Wardrobe Detox Bundle and a try-on reveal.'},
+    vault:    {n:'The Vault Edit', p:'$400', u:'package-vault-edit.html', t:'4 sessions and 7 outfits, plus the Wardrobe Detox Quick Card and Workbook. Our most popular package.'},
+    reveal:   {n:'The Full Reveal', p:'$950', u:'package-full-reveal.html', t:'5 in-person sessions: a closet audit, three shopping trips and 10 outfits, plus the Wardrobe Detox Guide, Quick Card, Workbook and Shopping Planner, and a try-on reveal.'},
     occasion: {n:'Occasion Edit', p:'From $55', u:'service-occasion-edit.html', t:'Outfits for one event or trip, built around your style and emailed to you as a finished PDF.'},
     ensemble: {n:'The Ensemble', p:'From $95 per person', u:'service-ensemble.html', t:'Everyone in your group gets their own outfits, pulled around one shared vibe.'},
     mini:     {n:'The Mini Collection', p:'From $240', u:'service-mini-collection.html', t:'A small set of new pieces that all mix and match, sourced for you with shopping links.'},
-    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston and Southern NH).'},
+    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston, Northern MA and Southern NH).'},
     guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today.'},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
     consult:  {n:'A free consultation', p:'Free', u:'book.html', t:'A free 30-minute call for first-time clients. We talk it through and I recommend what fits.'}
@@ -364,9 +365,9 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   function recommend(a){
     var k = a.budget === 'low' ? 'unlock' : a.budget === 'mid' ? 'vault' : 'reveal', note = '';
     if (k === 'reveal' && a.where === 'virtual') { k = 'vault'; note = 'The Full Reveal is in person only, so The Vault Edit is the best fit for virtual sessions.'; }
-    else if (k === 'reveal') note = 'The Full Reveal is in person (near Boston and Southern NH) and includes three shopping trips with you.';
+    else if (k === 'reveal') note = 'The Full Reveal is in person (near Boston, Northern MA and Southern NH) and includes three shopping trips with you.';
     else if (k === 'unlock' && a.focus === 'own') note = 'The Unlock builds your 5 outfits from the pieces you already own.';
-    else if (k === 'vault' && a.focus === 'own') note = 'The Vault Edit includes the Wardrobe Detox Checklist to help you clear your closet.';
+    else if (k === 'vault' && a.focus === 'own') note = 'The Vault Edit includes the Wardrobe Detox Quick Card and Workbook to help you clear your closet.';
     if (k !== 'reveal' && a.where !== 'virtual' && a.focus !== 'own') note = (note ? note + ' ' : '') + 'Want a shopping trip with me? You can add one in person for $100.';
     return {k: k, note: note};
   }

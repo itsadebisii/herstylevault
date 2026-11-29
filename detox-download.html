@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Order | HerStyleVault</title>
+<meta name="author" content="HerStyleVault">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=d5a21036">
+</head>
+<body>
+<header class="site"><nav><div class="nav-mount"></div></nav></header>
+
+<section class="band wrap" style="max-width:720px;">
+<p class="eyebrow center" id="gdEyebrow">One moment</p>
+<h1 class="page-title center" id="gdTitle">Checking your purchase…</h1>
+<div id="gdBody" class="center" style="margin-top:1.4rem;"><p class="sub center" style="margin:0 auto;">This only takes a second.</p></div>
+</section>
+
+<footer class="site"><div class="footer-mount"></div></footer>
+<script src="site.js?v=13668ba9"></script>
+<script>
+(function(){
+  var sid = new URLSearchParams(location.search).get('session_id') || '';
+  var eb = document.getElementById('gdEyebrow'), tt = document.getElementById('gdTitle'), bd = document.getElementById('gdBody');
+  var base = '/.netlify/functions/get-detox?session_id=' + encodeURIComponent(sid);
+  var MAIL = 'contact.html?topic=Digital%20products&note=I%20need%20help%20with%20my%20Wardrobe%20Detox%20order.';
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function problem(msg){
+    eb.textContent = 'Something went wrong';
+    tt.innerHTML = 'We couldn’t load your <em>order</em>';
+    bd.innerHTML = '<p class="sub center" style="margin:0 auto 1.2rem;">' + msg + '</p><div class="cta-row"><a class="btn btn-primary" href="' + MAIL + '">Contact Us and I’ll sort it out</a></div>';
+  }
+  function money(c, cur){ try { return (c / 100).toLocaleString('en-US', { style: 'currency', currency: (cur || 'usd').toUpperCase() }); } catch (e) { return '$' + (c / 100).toFixed(2); } }
+  function when(iso){ try { return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return ''; } }
+  function row(k, v){ return v ? '<div style="display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid #DCD8D0;"><span style="color:#6B6862;">' + k + '</span><span style="text-align:right;">' + v + '</span></div>' : ''; }
+  function receipt(m){
+    var pay = m.card ? esc((m.card.brand || 'Card').replace(/^./, function(c){ return c.toUpperCase(); })) + ' ending in ' + esc(m.card.last4) : (m.amount === 0 ? 'No payment needed (promo code)' : '');
+    return '<div style="text-align:left;max-width:460px;margin:0 auto 1.6rem;padding:.4rem 1.2rem;background:#FAF9F6;border:1px solid #DCD8D0;border-radius:8px;font-size:15px;">' +
+      row('Item', esc(m.product)) + row('Amount paid', esc(money(m.amount, m.currency))) + row('Paid with', pay) + row('Receipt sent to', esc(m.email)) + row('Date', esc(when(m.date))) +
+      '<p style="margin:.7rem 0 .5rem;font-size:12.5px;color:#6B6862;">' + (m.amount === 0 ? 'Order processed securely by Stripe.' : 'Payment processed securely by Stripe. Your receipt is on its way from Stripe.') + '</p></div>';
+  }
+  function fileCard(it, url){
+    return '<div style="max-width:460px;margin:0 auto 12px;padding:.9rem 1.1rem;background:#FAF9F6;border:1px solid #DCD8D0;border-radius:8px;text-align:left;">' +
+      '<p style="margin:0 0 .6rem;font:500 19px/1.25 var(--font-display,serif);">' + esc(it.label) + '</p>' +
+      '<a class="btn btn-primary" href="' + url + '" download="' + esc(it.file) + '">Download (PDF)</a></div>';
+  }
+  function appCard(tabs){
+    var t = (tabs && tabs.length > 1) ? 'Detox, Outfits and Shop, all in one app.' : (tabs && tabs[0] === 'sp' ? 'Your Shopping Planner, ready for the store.' : (tabs && tabs[0] === 'wb' ? 'Your Workbook, ready to tap through.' : 'Your Detox Day checklist, ready to tick off.'));
+    var ttl = (tabs && tabs.length > 1) ? 'Your Wardrobe Detox app' : 'Your Wardrobe Detox app';
+    return '<div style="max-width:460px;margin:1.4rem auto;padding:1.2rem 1.2rem 1rem;background:linear-gradient(180deg,#F6EAE7,#FAF9F6);border:1.5px solid #E8D5D0;border-radius:16px;text-align:center;">' +
+      '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A1321" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg>' +
+      '<p style="margin:.35rem 0 .1rem;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7A1321;">Included &middot; for your phone</p>' +
+      '<p style="margin:0 0 .25rem;font:500 26px/1.1 var(--font-display,serif);">' + ttl + '</p>' +
+      '<p style="margin:0 0 .85rem;font-size:14.5px;line-height:1.5;color:#3a3633;">' + t + ' Tap, tick and type, no printing needed. Save it once to your Home Screen.</p>' +
+      '<a class="btn btn-primary" href="app.html?session_id=' + encodeURIComponent(sid) + '">Open on my phone</a>' +
+      '<details style="margin-top:.9rem;text-align:left;"><summary style="cursor:pointer;font-weight:600;color:#7A1321;text-align:center;">How to add it to your Home Screen</summary>' +
+      '<div style="font-size:14px;line-height:1.55;margin-top:.6rem;"><p style="margin:0 0 .3rem;font-weight:600;">iPhone</p><ol style="margin:0 0 .7rem;padding-left:1.2rem;"><li>Open the app in <b>Safari</b>.</li><li>Tap <b>Share</b>. It is the square with an arrow up, or on newer iPhones it is inside the little page-menu button at the left end of the address bar (or the <b>…</b> button).</li><li>Tap <b>Add to Home Screen</b>.</li><li>Rename it <b>Detox</b>, then tap <b>Add</b>.</li></ol>' +
+      '<p style="margin:0 0 .3rem;font-weight:600;">Android</p><ol style="margin:0 0 .7rem;padding-left:1.2rem;"><li>Open the app in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</li></ol>' +
+      '<p style="margin:0;color:#6B6862;">Add it first, then always open it from the new icon. Your lists save on your phone, even if you close the app. They won’t move to another phone, and clearing your browser data erases them.</p></div></details></div>';
+  }
+  function help(){
+    return '<div style="max-width:460px;margin:1.4rem auto 0;padding:1rem 1.2rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;font-size:14px;line-height:1.55;"><p style="margin:0 0 .5rem;font-weight:600;color:#7A1321;">How to save and print</p>' +
+      '<p style="margin:0 0 .45rem;"><b>iPhone:</b> if a file opens instead of saving, tap <b>Share</b>, then <b>Save to Files</b>.</p>' +
+      '<p style="margin:0 0 .45rem;"><b>Android and computer:</b> check your Downloads folder.</p>' +
+      '<ul class="dg-list" style="margin:.7rem 0 0;"><li>Print on <b>US Letter</b> at <b>Actual size</b> (100%), not “Fit to page.”</li>' +
+      '<li>For two-sided pages, print <b>double-sided</b> and flip on the <b>long edge</b>.</li>' +
+      '<li>Print as many copies as you like for yourself. It is for personal use only, not for sharing or resale.</li>' +
+      '<li>Keep this page’s link. You can come back and download again anytime.</li></ul></div>';
+  }
+  function tail(){
+    var lk = 'style="color:#7A1321;text-underline-offset:2px;"';
+    return '<aside style="max-width:460px;margin:2.2rem auto 0;padding:1.1rem 1.3rem;background:#FAF9F6;border:1px solid #DCD8D0;border-radius:8px;text-align:center;" aria-label="More from HerStyleVault">' +
+      '<h2 style="font:500 22px/1.2 var(--font-display,serif);margin:0 0 .45rem;">Want me there with you?</h2>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#3a3633;">See <a href="service-wardrobe-detox.html" ' + lk + '>The Wardrobe Detox</a> in person, or explore <a href="packages.html" ' + lk + '>Private Styling Packages</a> and <a href="vault-digitals.html" ' + lk + '>Vault Digitals</a>.</p></aside>';
+  }
+  function join(item, n){
+    var got = [], i = 0;
+    return new Promise(function(resolve, reject){
+      (function next(){
+        if (i >= n) { resolve(got); return; }
+        fetch(base + '&item=' + encodeURIComponent(item) + '&part=' + i).then(function(r){ if (!r.ok) throw new Error('part'); return r.arrayBuffer(); }).then(function(buf){ got.push(new Uint8Array(buf)); i++; next(); }).catch(reject);
+      })();
+    });
+  }
+  if (!sid) { problem('This page needs the link you were sent right after checkout. If you paid and lost it, email me and I’ll send your order details.'); return; }
+  fetch(base + '&check=1').then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(res){
+    if (!(res.j && res.j.ok)) {
+      if (res.s === 402) problem('Your payment hasn’t finished processing yet. Wait a moment, then refresh this page.');
+      else problem('If you just paid, wait a moment and refresh. If it still doesn’t work, email me and I’ll send your order right away.');
+      return;
+    }
+    var j = res.j, m = j.summary || {}, first = m.firstName ? ', ' + esc(m.firstName) : '';
+    eb.textContent = 'Order confirmed';
+    tt.innerHTML = 'Thank you' + first + '. Getting your files <em>ready</em>';
+    bd.innerHTML = receipt(m) + '<p class="sub center" id="dtProg" style="margin:0 auto;">Preparing your files…</p>';
+    var cards = [], idx = 0;
+    (function nextItem(){
+      if (idx >= j.items.length) {
+        tt.innerHTML = (j.items.length > 1 ? 'Your files are' : 'Your file is') + ' <em>ready</em>';
+        bd.innerHTML = receipt(m) + '<p class="sub center" style="margin:0 auto 1.4rem;">Tap each button to download.</p>' + cards.join('') + help() + tail();
+        return;
+      }
+      var it = j.items[idx], p = document.getElementById('dtProg'); if (p) p.textContent = 'Preparing ' + it.label + ' (' + (idx + 1) + ' of ' + j.items.length + ')…';
+      if (it.web) { cards.push(appCard(it.tabs)); idx++; nextItem(); return; }
+      join(it.key, it.parts).then(function(got){ cards.push(fileCard(it, URL.createObjectURL(new Blob(got, { type: 'application/octet-stream' })))); idx++; nextItem(); }).catch(function(){ problem('A file didn’t finish loading. Please refresh this page to try again.'); });
+    })();
+  }).catch(function(){ problem('We couldn’t reach the download service. Please refresh, or email me and I’ll send your order.'); });
+})();
+</script>
+<script src="arrows.js?v=ad91749e"></script>
+</body>
+</html>
