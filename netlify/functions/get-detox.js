@@ -2,7 +2,7 @@
 // and the Complete Bundle (Guide + Quick Card + Workbook + Planner). The Quick Card sold alone uses get-quick-card.js.
 // GET ?session_id=cs_...&check=1                     -> { ok, kind, items: [{ key, label, file, parts }], summary }
 // GET ?session_id=cs_...&item=guide&part=0..N-1      -> that slice of that file
-// Env vars: STRIPE_SECRET_KEY (already set), GUIDE_KEY (guide.enc), QUICKCARD_KEY (quick-card.enc), DETOX_KEY (workbook.enc, planner.enc).
+// Env vars: STRIPE_SECRET_KEY (already set), QUICKCARD_KEY (quick-card.enc), DETOX_KEY (guide.enc, workbook.enc, planner.enc).
 // The price on the order says which product it was. These must equal the Stripe Payment Link prices:
 //   Workbook $13.99, Shopping Planner $8.99, Complete Bundle $47.99 (change with the env vars below if you change the price).
 const fs = require('fs');
@@ -11,7 +11,7 @@ const crypto = require('crypto');
 
 const cents = (name, dflt) => parseInt(process.env[name] || dflt, 10);
 const FILES = {
-  guide:    { label: 'The Wardrobe Detox Guide', file: 'guide.enc', keyEnv: 'GUIDE_KEY', salt: 'hsv-guide-v1', name: 'HerStyleVault-Wardrobe-Detox-Guide.pdf' },
+  guide:    { label: 'The Wardrobe Detox Guide', file: 'guide.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Guide.pdf' },
   quickcard:{ label: 'The Wardrobe Detox Quick Card', file: 'quick-card.enc', keyEnv: 'QUICKCARD_KEY', salt: 'hsv-quickcard-v1', name: 'HerStyleVault-Wardrobe-Detox-Quick-Card.pdf' },
   workbook: { label: 'The Wardrobe Detox Workbook: Closet to Outfits', file: 'workbook.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Workbook.pdf' },
   planner:  { label: 'The Wardrobe Detox Shopping Planner', file: 'planner.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Shopping-Planner.pdf' }

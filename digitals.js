@@ -319,33 +319,33 @@ var DIGITALS = [
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
       ,{
-        key: 'workbook', peek: ["Three printable pages", "Keepers, Outfit Builder, Gap Builder", "Built from your own closet"], label: 'Workbook', badge: '3 pages',
+        key: 'workbook', peek: ["Three printable pages", "Keepers, Outfit Builder, Close the Gaps", "Built from your own closet"], label: 'Workbook', badge: '3 pages',
         name: 'The Wardrobe Detox Workbook: Closet to Outfits',
         headline: 'From closet to <em>outfits</em>',
-        lead: 'The Wardrobe Detox Workbook is three printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and note exactly what is missing so you only buy what completes your looks.',
+        lead: 'The Wardrobe Detox Workbook is three printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and decide how to close each gap so you only buy what completes your looks.',
         status: 'live',
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
-          {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: the Gap Builder and session prep list', locked:true}
+          {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
         price: '$13.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
           ['Download and print', 'Your PDF is ready the moment you pay. It opens with a cover and a Start Here page, then your 3 pages.'],
-          ['Build your outfits', 'Fill in your Keepers, build your outfits, and list your gaps.']
+          ['Build your outfits', 'Fill in your Keepers, build your outfits, and close your gaps.']
         ],
         faqs: [
-          ['What is in the Workbook?', 'Three pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder: build ten outfits from what you kept. The Gap Builder: list what is missing, the outfit it completes and a budget, plus a bring-to-your-session list.'],
+          ['What is in the Workbook?', 'Three pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder: build ten outfits from what you kept. Close the Gaps: for each unfinished outfit, decide whether to use what you own, alter it, borrow, thrift or buy, with a max budget for each.'],
           ['Do I need the Guide or the Quick Card first?', 'It works best after a detox, but you can use it on its own.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal include the Workbook.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: build ten outfits one piece at a time', 'The Gap Builder: what is missing, the outfit it completes and a budget', 'A bring-to-your-session list'],
+        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: build ten outfits one piece at a time', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need'],
         cta: { label: 'Buy the Workbook', href: 'https://buy.stripe.com/00w8wQ9bTe947HS9SV7kc0b' },
         meta: 'Instant PDF download · One-time payment · 3 pages'
       }
@@ -369,7 +369,7 @@ var DIGITALS = [
           ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
         ],
         faqs: [
-          ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces and your stores and route. Page 2, the Store Log: a Buy, Skip or Maybe log, a budget tracker, an after-trip checklist and notes.'],
+          ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces (start with the pieces you marked Buy in the Workbook) and your stores and route. Page 2, the Store Log: a Buy, Skip or Maybe log, a budget tracker, an after-trip checklist and notes.'],
           ['Is this included with a package?', 'Yes. The Full Reveal includes the Shopping Planner, to use on your three guided shopping trips.'],
           ['Is this the same as a Guided Shopping Trip?', 'No. The Guided Shopping Trip is an in-person service with me. The Planner is the do-it-yourself printable.'],
           ['Works for thrifting too?', 'Yes. It has a thrift tip and room to plan for tailoring.'],
