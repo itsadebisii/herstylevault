@@ -631,6 +631,32 @@ function digitalView(p, i){
   if (p.options && !o.status) v.status = p.status;
   return v;
 }
+/* "Pairs well together": for each product option, two others that go with it. Keys are 'slug|option key'. */
+var DIGITAL_PAIRS = {
+  'wardrobe-detox-bundle|guide': [['wardrobe-detox-bundle','checklist'], ['wardrobe-detox-bundle','workbook']],
+  'wardrobe-detox-bundle|checklist': [['wardrobe-detox-bundle','guide'], ['wardrobe-detox-bundle','workbook']],
+  'wardrobe-detox-bundle|workbook': [['wardrobe-detox-bundle','planner'], ['wardrobe-detox-bundle','checklist']],
+  'wardrobe-detox-bundle|planner': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','guide']],
+  'wardrobe-detox-bundle|complete': [['coloring-book','digital'], ['signature-style-report','blueprint']],
+  'signature-style-report|starter': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'signature-style-report|blueprint': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'signature-style-report|signature': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'coloring-book|digital': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|paper': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|hard': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|bundle': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']]
+};
+function digitalPairs(p, key){
+  var list = DIGITAL_PAIRS[p.slug + '|' + key] || [], out = [];
+  list.forEach(function(pr){
+    var prod = DIGITALS.filter(function(x){ return x.slug === pr[0]; })[0]; if (!prod || !prod.options) return;
+    var idx = -1; prod.options.forEach(function(o, i){ if (o.key === pr[1]) idx = i; }); if (idx < 0) return;
+    var v = digitalView(prod, idx); if (digitalSoon(v)) return;
+    out.push({ name: v.name || prod.options[idx].label, price: v.price || '', img: v.coverImage || prod.coverImage || '', url: digitalUrl(prod) + '?opt=' + pr[1], badge: v.badge || '' });
+  });
+  return out;
+}
+
 /* everything that should appear on the site (live + coming soon); legacy live:false and status:'hidden' are skipped */
 function visibleDigitals(){ return DIGITALS.filter(function(d){ return d.live !== false && d.status !== 'hidden'; }); }
 var liveDigitals = visibleDigitals; /* older name, kept so nothing breaks */

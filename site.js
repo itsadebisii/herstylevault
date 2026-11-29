@@ -26,7 +26,7 @@ const NAV_HTML = `${TICKER_HTML}
 ${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">Coming soon</em>'}</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
-<li><a href="her-style-suite.html">Her Style Suite</a></li>
+<li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
 <li><a href="locations.html">Locations</a></li>
 <li><a href="about.html">About</a></li>
@@ -56,7 +56,7 @@ const FOOTER_HTML = `<div class="wrap">
 <li><a href="packages.html">Private Styling Packages</a></li>
 <li><a href="services.html">À La Carte Services</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
-<li><a href="her-style-suite.html">Her Style Suite</a></li>
+<li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 </ul>
 </div>
 <div class="footer-col">
