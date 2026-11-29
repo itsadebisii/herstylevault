@@ -1748,3 +1748,24 @@ html.intro-on,html.intro-on body{overflow:hidden;}
   .offer-hero .crumb{margin-bottom:.6rem;}
   .offer-hero .dg-info .sub{margin-bottom:.6rem;}
 }
+
+/* The pieces list: every row lines up the same, linked or not */
+.lbk-pieces li,.lbk-pieces.shoppable li{position:static; display:flex; align-items:center; gap:.85rem; padding:0; min-height:54px; border-bottom:1px solid rgba(42,24,20,.15);}
+.lbk-pieces li:last-child{border-bottom:0;}
+.lbk-pieces li::before,.lbk-pieces.shoppable li::before{content:""; position:static; flex:none; width:7px; height:7px; margin:0; border-radius:50%; background:#8B1226;}
+.lbk-pieces li>span{flex:1; min-width:0; padding:.75rem 0; font-size:14.5px; line-height:1.4;}
+.lbk-piece{flex:1; min-width:0; padding:.75rem 0; min-height:54px;}
+.lbk-piece span{flex:1; min-width:0; font-size:14.5px; line-height:1.4;}
+.lbk-hangnote{margin:.7rem 0 0;}
+
+/* ===== Tidy-ups ===== */
+@media (max-width:620px){
+  .badge{font-size:11px; letter-spacing:.06em; padding:.4rem .65rem;}
+  .badges{gap:.5rem; margin-bottom:1.4rem;}
+}
+.footer-locs{gap:.5rem 1.2rem; line-height:1.5;}
+.footer-locs span{white-space:nowrap;}
+.hi-sticker{display:none;}
+.hi-photo{padding:0 0 14px 14px;}
+.svc-grid,.pkg-grid,.vd-grid{row-gap:44px !important;}
+@media (max-width:620px){.svc-grid>*,.pkg-grid>*{margin-bottom:0;}}
