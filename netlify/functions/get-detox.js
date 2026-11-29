@@ -14,13 +14,14 @@ const FILES = {
   guide:    { label: 'The Wardrobe Detox Guide', file: 'guide.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Guide.pdf' },
   quickcard:{ label: 'The Wardrobe Detox Quick Card', file: 'quick-card.enc', keyEnv: 'QUICKCARD_KEY', salt: 'hsv-quickcard-v1', name: 'HerStyleVault-Wardrobe-Detox-Quick-Card.pdf' },
   workbook: { label: 'The Wardrobe Detox Workbook: Closet to Outfits', file: 'workbook.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Workbook.pdf' },
-  planner:  { label: 'The Wardrobe Detox Shopping Planner', file: 'planner.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Shopping-Planner.pdf' }
+  planner:  { label: 'The Wardrobe Detox Shopping Planner', file: 'planner.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'HerStyleVault-Wardrobe-Detox-Shopping-Planner.pdf' },
+  app:      { label: 'The Shopping Planner for your phone', file: 'planner-app.enc', keyEnv: 'DETOX_KEY', salt: 'hsv-detox-v1', name: 'planner-app.html', web: true }
 };
 function products() {
   const p = {};
   p[cents('DETOX_WORKBOOK_CENTS', '1399')] = { key: 'workbook', name: 'The Wardrobe Detox Workbook: Closet to Outfits', items: ['workbook'] };
-  p[cents('DETOX_PLANNER_CENTS', '899')] = { key: 'planner', name: 'The Wardrobe Detox Shopping Planner', items: ['planner'] };
-  p[cents('DETOX_BUNDLE_CENTS', '4799')] = { key: 'bundle', name: 'The Complete Wardrobe Detox Bundle', items: ['guide', 'quickcard', 'workbook', 'planner'] };
+  p[cents('DETOX_PLANNER_CENTS', '899')] = { key: 'planner', name: 'The Wardrobe Detox Shopping Planner', items: ['planner', 'app'] };
+  p[cents('DETOX_BUNDLE_CENTS', '4799')] = { key: 'bundle', name: 'The Complete Wardrobe Detox Bundle', items: ['guide', 'quickcard', 'workbook', 'planner', 'app'] };
   return p;
 }
 const PART_BYTES = 3 * 1024 * 1024;
@@ -67,7 +68,7 @@ exports.handler = async (event) => {
   const qs = event.queryStringParameters || {};
   if (qs.health) { // /.netlify/functions/get-detox?health=1  shows only ok / what is missing, never a file
     const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, files: {} };
-    Object.keys(FILES).forEach((k) => { try { out.files[k] = readFile(k).subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.files[k] = String(e.message || 'error').slice(0, 40); } });
+    Object.keys(FILES).forEach((k) => { try { out.files[k] = readFile(k).subarray(0, 4).toString() === (FILES[k].web ? '<!DO' : '%PDF') ? 'ok' : 'bad'; } catch (e) { out.files[k] = String(e.message || 'error').slice(0, 40); } });
     out.ok = out.stripeKey && Object.keys(out.files).every((k) => out.files[k] === 'ok');
     return json(out.ok ? 200 : 500, out);
   }
@@ -76,7 +77,7 @@ exports.handler = async (event) => {
     if (!v.ok) return json(v.code, { ok: false, error: v.error });
     const keys = v.product.items;
     if (qs.check) {
-      const list = keys.map((k) => ({ key: k, label: FILES[k].label, file: FILES[k].name, parts: Math.ceil(readFile(k).length / PART_BYTES) }));
+      const list = keys.map((k) => ({ key: k, label: FILES[k].label, file: FILES[k].name, web: !!FILES[k].web, parts: Math.ceil(readFile(k).length / PART_BYTES) }));
       return json(200, { ok: true, kind: v.product.key, items: list, summary: v.summary });
     }
     if (!keys.includes(qs.item)) return json(403, { ok: false, error: 'not_in_order' });

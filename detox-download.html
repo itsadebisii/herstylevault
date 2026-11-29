@@ -49,6 +49,12 @@
       '<p style="margin:0 0 .6rem;font:500 19px/1.25 var(--font-display,serif);">' + esc(it.label) + '</p>' +
       '<a class="btn btn-primary" href="' + url + '" download="' + esc(it.file) + '">Download (PDF)</a></div>';
   }
+  function appCard(it){
+    return '<div style="max-width:460px;margin:0 auto 12px;padding:.9rem 1.1rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;">' +
+      '<p style="margin:0 0 .3rem;font:500 19px/1.25 var(--font-display,serif);">' + esc(it.label) + '</p>' +
+      '<p style="margin:0 0 .7rem;font-size:14px;line-height:1.5;color:#3a3633;">Tap through your list in the store, no pen needed. Open it on your phone, then add it to your Home Screen.</p>' +
+      '<a class="btn btn-primary" href="planner.html?session_id=' + encodeURIComponent(sid) + '">Open on my phone</a></div>';
+  }
   function help(){
     return '<div style="max-width:460px;margin:1.4rem auto 0;padding:1rem 1.2rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;font-size:14px;line-height:1.55;"><p style="margin:0 0 .5rem;font-weight:600;color:#7A1321;">How to save and print</p>' +
       '<p style="margin:0 0 .45rem;"><b>iPhone:</b> if a file opens instead of saving, tap <b>Share</b>, then <b>Save to Files</b>.</p>' +
@@ -92,6 +98,7 @@
         return;
       }
       var it = j.items[idx], p = document.getElementById('dtProg'); if (p) p.textContent = 'Preparing ' + it.label + ' (' + (idx + 1) + ' of ' + j.items.length + ')…';
+      if (it.web) { cards.push(appCard(it)); idx++; nextItem(); return; }
       join(it.key, it.parts).then(function(got){ cards.push(fileCard(it, URL.createObjectURL(new Blob(got, { type: 'application/octet-stream' })))); idx++; nextItem(); }).catch(function(){ problem('A file didn’t finish loading. Please refresh this page to try again.'); });
     })();
   }).catch(function(){ problem('We couldn’t reach the download service. Please refresh, or email me and I’ll send your order.'); });
