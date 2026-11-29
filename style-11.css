@@ -619,3 +619,10 @@
 /* Round 4: soft bridge lines */
 .s9-acts .s9-more{margin:.2rem 0 0; line-height:1.5; text-align:center;}
 .s9-more a,.s11-fine a{color:#8B1226; text-decoration:underline; text-underline-offset:2px;}
+
+/* ===== Round 5: skip a question, surprise me ===== */
+.s11-stepacts{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.4rem 1.2rem; margin:1.1rem 0 .3rem;}
+.s11-surprise{display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:.5rem 1.15rem; border:1.5px solid #8B1226; border-radius:999px; background:#fff; color:#8B1226; font:600 13.5px var(--font-body); cursor:pointer;}
+.s11-surprise:hover,.s11-surprise:focus-visible{background:#8B1226; color:#fff;}
+.s11-surprise:focus-visible{outline:2px solid #2A1814; outline-offset:2px;}
+.s11-introsurprise{margin-left:.4rem;}
