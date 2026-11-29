@@ -290,7 +290,7 @@ var DIGITALS = [
         name: 'The Wardrobe Detox Quick Card',
         headline: 'Detox your closet, <em>in one sitting</em>',
         lead: 'The Wardrobe Detox Quick Card is a two-sided page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a selling plan with a write-in sell list. Use it on its own, or right alongside the Guide.',
-        status: 'coming-soon',
+        status: 'live',
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
@@ -315,7 +315,7 @@ var DIGITALS = [
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide'],
-        cta: { label: 'Buy the Quick Card', href: 'STRIPE_LINK_HERE' },
+        cta: { label: 'Buy the Quick Card', href: 'https://buy.stripe.com/4gMeVeco5fd86DOaWZ7kc0c' },
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
       ,{
@@ -323,7 +323,7 @@ var DIGITALS = [
         name: 'The Wardrobe Detox Workbook: Closet to Outfits',
         headline: 'From closet to <em>outfits</em>',
         lead: 'The Wardrobe Detox Workbook is three printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and note exactly what is missing so you only buy what completes your looks.',
-        status: 'coming-soon',
+        status: 'live',
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
@@ -346,7 +346,7 @@ var DIGITALS = [
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: build ten outfits one piece at a time', 'The Gap Builder: what is missing, the outfit it completes and a budget', 'A bring-to-your-session list'],
-        cta: { label: 'Buy the Workbook', href: 'STRIPE_LINK_HERE' },
+        cta: { label: 'Buy the Workbook', href: 'https://buy.stripe.com/00w8wQ9bTe947HS9SV7kc0b' },
         meta: 'Instant PDF download · One-time payment · 3 pages'
       }
       ,{
@@ -354,7 +354,7 @@ var DIGITALS = [
         name: 'The Wardrobe Detox Shopping Planner',
         headline: 'Shop with a <em>plan</em>',
         lead: 'The Wardrobe Detox Shopping Planner is two printable pages for shopping with purpose: your spending cap, your top five priority pieces, your stores and route, then a store log and budget tracker so you only buy what completes your outfits.',
-        status: 'coming-soon',
+        status: 'live',
         coverImage: 'images/digitals/detox-planner-cover.jpg',
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
@@ -377,7 +377,7 @@ var DIGITALS = [
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A store log with Buy, Skip or Maybe and a budget tracker'],
-        cta: { label: 'Buy the Planner', href: 'STRIPE_LINK_HERE' },
+        cta: { label: 'Buy the Planner', href: 'https://buy.stripe.com/aFa14o4VDaWSbY86GJ7kc0a' },
         meta: 'Instant PDF download · One-time payment · 2 pages'
       }
       ,{
@@ -385,7 +385,7 @@ var DIGITALS = [
         name: 'The Complete Wardrobe Detox Bundle',
         headline: 'Everything you need, <em>in one place</em>',
         lead: 'The Complete Wardrobe Detox Bundle is the whole series: the 11-page Guide for the method, the Quick Card for detox day, the Workbook to turn what you kept into outfits, and the Shopping Planner to fill the gaps without overspending.',
-        status: 'coming-soon',
+        status: 'live',
         coverImage: 'images/digitals/detox-bundle-complete-cover.jpg',
         coverSub: 'The whole series', coverTone: 'stone',
         previews: [
@@ -409,7 +409,7 @@ var DIGITALS = [
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 3-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner'],
-        cta: { label: 'Buy the Bundle', href: 'STRIPE_LINK_HERE' },
+        cta: { label: 'Buy the Bundle', href: 'https://buy.stripe.com/14A4gA4VD1mi3rC1mp7kc09' },
         meta: 'Instant PDF downloads · One-time payment · 4 files'
       }
     ],
