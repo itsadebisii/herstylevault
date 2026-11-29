@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=b6fb9e90">
+<link rel="stylesheet" href="theme.css?v=1728a938">
 </head>
 <body>
 <header class="site">
@@ -148,19 +148,25 @@
 
 
 <section class="band wrap lk-band" id="shop-a-look" aria-labelledby="lkT">
-<p class="eyebrow center">Peek into Her Style Suite</p>
-<h2 class="heading center" id="lkT">Tap a hanger, <em>shop the look</em></h2>
-<p class="sub center" style="margin:-1rem auto 2rem;">Every look in the Concierge Catalog is shoppable, piece by piece. Try one, then shuffle for another.</p>
+<div class="lk-room">
+<p class="lbk-eyebrow"><span class="lbk-plaque">Suite 01</span><span class="lbk-eyebrow-t">Check in. Get dressed.</span></p>
+<h2 class="lk-title" id="lkT"><span class="her">Her</span>StyleSuite</h2>
+<p class="lk-sub">Tap a hanger, shop the look. Every look in the Concierge Catalog is shoppable, piece by piece.</p>
 <div class="lk-wrap" id="lkWrap" aria-live="polite">
-<div class="lk-board"><a class="lk-art" href="her-style-suite.html" aria-label="Open Her Style Suite"><img src="images/lookbook/art-merlot-dinner.jpg" alt="Merlot Dinner outfit board" width="900" height="1125" loading="lazy"></a></div>
+<div class="lk-board" id="lkBoard">
+<a class="lk-art" href="her-style-suite.html" aria-label="Open Her Style Suite"><img class="lk-img" src="images/lookbook/art-merlot-dinner.jpg" alt="Merlot Dinner outfit board" width="900" height="1125" loading="lazy"></a>
+<a class="lbk-sticker lk-sticker" href="style11.html" data-style11 aria-label="Style-11, 1 new message" title="Style-11"><img src="images/brand/icon-header.png" alt="" width="58" height="33"><i class="lbk-badge" aria-hidden="true">1</i></a>
+</div>
 <div class="lk-info">
-<p class="lk-k">The Winter Edit</p>
+<p class="lk-rk">Today&rsquo;s look &middot; <span class="lk-k">The Winter Edit</span></p>
 <h3 class="lk-name">Merlot Dinner</h3>
 <span class="lk-dots" aria-hidden="true"></span>
-<p class="lk-hint"><span class="lk-hg" aria-hidden="true"></span> Tap a hanger on the board to shop that piece.</p>
+<p class="lk-hint"><span class="lk-hg" aria-hidden="true"></span> Tap a hanger on the board to shop that piece</p>
 <details class="lk-drop"><summary><span>Shop the pieces <em class="lk-count"></em></span></summary><ul class="lk-pieces"></ul></details>
-<div class="lk-acts"><a class="btn btn-primary" id="lkShop" href="her-style-suite.html#merlot-dinner">See this look</a><button type="button" class="btn btn-secondary" id="lkShuffle">Shuffle a look</button></div>
+<div class="lk-acts"><a class="btn btn-primary" id="lkShop" href="her-style-suite.html#merlot-dinner">See this look</a><button type="button" class="btn btn-secondary" id="lkShuffle">Another look, please</button></div>
 <p class="lk-more"><a href="style11.html" data-style11>Or let Style-11 pick one for your plans &rarr;</a></p>
+<p class="lk-hand">@herstylevault.official</p>
+</div>
 </div>
 </div>
 </section>
@@ -301,15 +307,24 @@
   var wrap = document.getElementById('lkWrap'); if (!wrap) return;
   var HANG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V6.5a2 2 0 1 1 2 2"/><path d="M12 8 3.3 14.6a1.2 1.2 0 0 0 .7 2.2h16a1.2 1.2 0 0 0 .7-2.2L12 8Z"/></svg>';
   wrap.querySelector('.lk-hg').innerHTML = HANG;
-  var board = wrap.querySelector('.lk-board'), art = wrap.querySelector('.lk-art'), names = wrap.querySelector('.lk-name'), dots = wrap.querySelector('.lk-dots'), list = wrap.querySelector('.lk-pieces'), shop = document.getElementById('lkShop'), loaded = false, looks = [], order = [], at = -1;
+  /* the scalloped frame, the same one Her Style Suite uses */
+  (function(){ var W = 900, H = 1125, c = '', x, y;
+    for (x = 70; x <= 830; x += 52) { c += '<circle cx="' + x + '" cy="46" r="34"/><circle cx="' + x + '" cy="' + (H - 46) + '" r="34"/>'; }
+    for (y = 122; y <= H - 122; y += 52) { c += '<circle cx="46" cy="' + y + '" r="34"/><circle cx="' + (W - 46) + '" cy="' + y + '" r="34"/>'; }
+    c += '<circle cx="50" cy="50" r="36"/><circle cx="' + (W - 50) + '" cy="50" r="36"/><circle cx="50" cy="' + (H - 50) + '" r="36"/><circle cx="' + (W - 50) + '" cy="' + (H - 50) + '" r="36"/>';
+    document.getElementById('lkBoard').insertAdjacentHTML('afterbegin', '<svg class="lk-plate" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false"><g fill="#FFFFFF" stroke="#8B1226" stroke-width="6">' + c + '</g><rect x="50" y="50" width="' + (W - 100) + '" height="' + (H - 100) + '" rx="40" fill="#FFFFFF"/><rect x="74" y="74" width="' + (W - 148) + '" height="' + (H - 148) + '" rx="30" fill="none" stroke="#8B1226" stroke-width="3" opacity=".55"/></svg>'); })();
+  var board = document.getElementById('lkBoard'), art = wrap.querySelector('.lk-art'), names = wrap.querySelector('.lk-name'), dots = wrap.querySelector('.lk-dots'), list = wrap.querySelector('.lk-pieces'), shop = document.getElementById('lkShop'), loaded = false, looks = [], order = [], at = -1;
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  /* the art sits inside the frame (9% in, 7% down, 82% by 86%) and is fitted to its width, so pin positions are mapped the same way */
+  var HF = (0.82 * 900 / 0.8) / (0.86 * 1125), OFF = (1 - HF) / 2;
   function show(l){
     names.textContent = l.title; shop.href = 'her-style-suite.html#' + l.slug; art.href = 'her-style-suite.html#' + l.slug;
     dots.innerHTML = (l.colors || []).map(function(c){ return '<b style="background:' + esc(c[1]) + '"></b>'; }).join('');
-    art.innerHTML = '<img src="' + esc(l.art) + '" alt="' + esc(l.alt || l.title) + '" width="900" height="1125">';
+    art.innerHTML = '<img class="lk-img" src="' + esc(l.art) + '" alt="' + esc(l.alt || l.title) + '" width="900" height="1125">';
     board.querySelectorAll('.lk-pin').forEach(function(x){ x.remove(); });
-    l.pieces.forEach(function(p){ if (!p.tag) return; var a = document.createElement('a'); a.className = 'lk-pin'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer' + (p.affiliate ? ' sponsored' : ''); a.style.left = p.tag[0] + '%'; a.style.top = p.tag[1] + '%'; a.setAttribute('aria-label', 'Get this piece: ' + p.name + ', opens in a new tab'); a.innerHTML = HANG; board.appendChild(a); });
-    wrap.querySelector('.lk-count').textContent = '(' + l.pieces.length + ')'; list.innerHTML = l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it</a></li>'; }).join('');
+    l.pieces.forEach(function(p){ if (!p.tag) return; var a = document.createElement('a'); a.className = 'lk-pin'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer' + (p.affiliate ? ' sponsored' : ''); a.style.left = (9 + 82 * p.tag[0] / 100) + '%'; a.style.top = (7 + 86 * (OFF + HF * p.tag[1] / 100)) + '%'; a.setAttribute('aria-label', 'Get this piece: ' + p.name + ', opens in a new tab'); a.innerHTML = HANG; board.appendChild(a); });
+    wrap.querySelector('.lk-count').textContent = '(' + l.pieces.length + ')';
+    list.innerHTML = l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it</a></li>'; }).join('');
   }
   function next(){ if (!looks.length) return; at = (at + 1) % order.length; show(looks[order[at]]); }
   function load(cb){
