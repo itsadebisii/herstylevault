@@ -289,7 +289,7 @@ var DIGITALS = [
         key: 'checklist', peek: ["Two printable sides", "3 zones + Keep, Sell, Donate", "A write-in sell list"], label: 'Quick Card', badge: '2 sides',
         name: 'The Wardrobe Detox Quick Card',
         headline: 'Detox your closet, <em>in one sitting</em>',
-        lead: 'The Wardrobe Detox Quick Card is a two-sided page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a selling plan with a write-in sell list. Use it on its own, or right alongside the Guide.',
+        lead: 'The Wardrobe Detox Quick Card is the Guide on one printable, reusable card. Two sides you tick off while you work: three zones, the Keep, Sell, Donate check, a selling plan with a write-in sell list, and a Detox Scoreboard to track how much you cleared. Use it on its own, or right alongside the Guide.',
         status: 'live',
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         coverImage: 'images/digitals/quick-card-cover.jpg',
@@ -306,7 +306,7 @@ var DIGITALS = [
         ],
         faqs: [
           ['What is the Quick Card?', 'Two sides you print and tick off while you work. The front has your prep list, the Golden Rule, a quick check and the three zones with the key steps for each. The back has the selling workflow, where to sell, the bag and box labels, a write-in sell list and a few habits to keep your closet clear.'],
-          ['Do I need the Guide too?', 'No. The Quick Card works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
+          ['Do I need the Guide too?', 'No. The Quick Card is the Guide’s checklists on one card, so it works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
           ['How long does it take?', 'It is built for one sitting. Plan on about 45 minutes per zone, or a full afternoon to do all three.'],
           ['Can I use it more than once?', 'Yes. Print as many copies as you like for yourself, on cardstock or in a laminating pouch if you want to reuse it, and reset your closet again every season.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
@@ -314,7 +314,7 @@ var DIGITALS = [
           ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Quick Card is the do-it-yourself version.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide'],
+        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide'],
         cta: { label: 'Buy the Quick Card', href: 'https://buy.stripe.com/4gMeVeco5fd86DOaWZ7kc0c' },
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
