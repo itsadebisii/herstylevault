@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function(){
     + '#s11Toast .t-main:focus-visible,#s11Toast .t-x:focus-visible{outline:2px solid #8B1226;outline-offset:2px;}'
     + '@media (max-width:620px){#s11Toast{bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 68px));}}'
     + '@media (prefers-reduced-motion:reduce){#s11Toast{transition:opacity .2s;transform:none;}#s11Toast.out{transform:none;}}';
-  function busy(){ return !!document.querySelector('#hsvChooser,#hsvFormModal,#s11Modal,#lookBox') || (document.getElementById('hsvHelper') && !document.getElementById('hsvHelper').hidden); }
+  function busy(){ return document.documentElement.classList.contains('intro-on') || !!document.querySelector('#hsvChooser,#hsvFormModal,#s11Modal,#lookBox') || (document.getElementById('hsvHelper') && !document.getElementById('hsvHelper').hidden); }
   function show(){
     if (document.getElementById('s11Toast')) return;
     if (busy()) { setTimeout(show, 4000); return; }
