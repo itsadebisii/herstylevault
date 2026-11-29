@@ -380,33 +380,36 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     workbook: {n:'The Wardrobe Detox Workbook', p:'$13.99', u:'digital-wardrobe-detox-bundle.html?opt=workbook', t:'Turn what you kept into outfits: count your keepers, build 10 outfits and plan how to fill the gaps. Also opens on your phone.'},
     planner:  {n:'The Shopping Planner', p:'$8.99', u:'digital-wardrobe-detox-bundle.html?opt=planner', t:'Shop with a plan, not on impulse: your top 5 pieces, a spending cap and a quick log you can tap through in the store.'},
     complete: {n:'The Complete Bundle', p:'$47.99', u:'digital-wardrobe-detox-bundle.html?opt=complete', t:'The whole Wardrobe Detox Series in one purchase: the Guide, Quick Card, Workbook and Shopping Planner, plus the phone app. It costs less than buying the four one by one.', u2:['See the whole series','digital-wardrobe-detox-bundle.html']},
+    suite:    {n:'Her Style Suite', p:'Free to browse', u:'her-style-suite.html', t:'Shoppable outfit boards for real occasions, built around color and body shape. Tap a look to shop the pieces.'},
     style11:  {n:'Style-11', p:'Free', u:'style11.html', t:'Answer six quick questions and get a shoppable outfit matched to your plans. No sign-up, 3 free rolls a day.', u2:['Browse Her Style Suite','her-style-suite.html']},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
     coloring: {n:'Our Coloring Books', p:'From $14.99', u:'vault-digitals.html#windown', t:'Check out our coloring books for now. Fashion and cocktail pages for slow evenings, to print or color on a tablet. More are on the way.'},
     consult:  {n:'A free consultation', p:'Free', u:'book.html', t:'A free 30-minute call for first-time clients. We talk it through and I recommend what fits.'}
   };
-  /* what people can pick (as many as they like). Each need lists what we offer for it, in order. */
+  /* what people can pick (as many as they like). Each bubble lists what we offer for it, in order.
+     Styling sessions only appear when someone picks the stylist bubbles (a stylist one on one, or decluttering in person). */
   var NEEDS = [
-    {k:'event',    t:'Outfits for an event or trip', r:['occasion']},
-    {k:'group',    t:'Outfits for a group trip or event', r:['ensemble']},
-    {k:'pieces',   t:'A few new pieces that all work together', r:['mini']},
-    {k:'declutter',t:'Declutter and organize my closet', r:['quickcard','guide','detox']},
-    {k:'outfits',  t:'Turn my closet into outfits', r:['workbook']},
-    {k:'shopplan', t:'Shop with a plan, not on impulse', r:['planner']},
-    {k:'colors',   t:'Find my colors and body shape', r:['report']},
-    {k:'overhaul', t:'A full style overhaul with a stylist', r:['unlock','vault','reveal']},
-    {k:'free',     t:'Free outfit ideas', r:['style11']},
-    {k:'color',    t:'Something fun to color', r:['coloring']},
-    {k:'unsure',   t:'I am not sure yet', r:['consult']}
+    {k:'event',    t:'Outfits for an event or trip', r:['occasion'], c:'rose'},
+    {k:'group',    t:'Outfits for a group', r:['ensemble'], c:'sage'},
+    {k:'pieces',   t:'New pieces that mix and match', r:['mini'], c:'sand'},
+    {k:'colors',   t:'My colors and body shape', r:['report'], c:'blush'},
+    {k:'declutter',t:'Declutter my closet', r:['quickcard','guide'], c:'mist'},
+    {k:'outfits',  t:'Closet to outfits', r:['workbook'], c:'stone'},
+    {k:'shopplan', t:'Shop with a plan', r:['planner'], c:'rose'},
+    {k:'free',     t:'Free outfit ideas', r:['style11'], c:'sage'},
+    {k:'lookbook', t:'Lookbook inspo', r:['suite'], c:'blush'},
+    {k:'color',    t:'Something fun to color', r:['coloring'], c:'sand'},
+    {k:'stylist',  t:'A stylist, one on one', r:['unlock','vault','reveal'], c:'mist'},
+    {k:'inperson', t:'Declutter with me there, in person', r:['detox'], c:'stone'},
+    {k:'unsure',   t:'Not sure yet', r:['style11','report'], c:'blush'}
   ];
   var SERIES = {declutter:1, outfits:1, shopplan:1}, SEL = {};
   function isSoon(k){ return !HSV_SESSIONS_OPEN && /^(unlock|vault|reveal|detox|consult)$/.test(k); }
   function picks(){
-    var out = [], seen = {}, last = -1, n;
+    var out = [], seen = {}, last = -1;
     function add(k){ if (!seen[k]) { seen[k] = 1; out.push(k); } }
     NEEDS.forEach(function(x, i){ if (SEL[x.k] && SERIES[x.k]) last = i; });
     NEEDS.forEach(function(x, i){ if (!SEL[x.k]) return; x.r.forEach(add); if (i === last) add('complete'); });
-    n = out.length; if (n > 1) out = out.filter(function(k){ return k !== 'consult'; });
     return out.filter(function(k){ return !isSoon(k); }).concat(out.filter(isSoon));
   }
   var css = '#hsvHelperBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:999px;background:#7A1321;color:#FAF9F6;font:500 14px/1 var(--font-body,sans-serif);padding:14px 20px;cursor:pointer;}'
@@ -418,13 +421,23 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     + '#hsvHelper .hh-o:hover{border-color:#7A1321;background:#F7F0EE;}#hsvHelper .hh-res{background:#EFECE6;border-radius:6px;padding:14px;margin:0 0 12px;}'
     + '#hsvHelper .hh-res b{font:500 22px/1.2 var(--font-display,serif);display:block;}#hsvHelper .hh-res i{font-style:normal;color:#7A1321;font-weight:600;font-size:14px;}#hsvHelper .hh-res p{font-size:14px;line-height:1.5;margin:6px 0 0;}'
     + '#hsvHelper .hh-go{display:inline-block;background:#7A1321;color:#FAF9F6;text-decoration:none;border-radius:4px;padding:11px 16px;font-size:14px;font-weight:500;margin:0 8px 8px 0;}#hsvHelper .hh-link{font-size:13px;color:#6B6862;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 0;font-family:inherit;}';
-  css += '#hsvHelper .hh-o{display:flex;align-items:center;gap:10px;}#hsvHelper .hh-o i{flex:none;width:20px;height:20px;border:1.5px solid #B9B3A8;border-radius:4px;background:#fff;position:relative;}'
-    + '#hsvHelper .hh-o[aria-pressed="true"]{border-color:#7A1321;background:#F7F0EE;}#hsvHelper .hh-o[aria-pressed="true"] i{background:#7A1321;border-color:#7A1321;}'
-    + '#hsvHelper .hh-o[aria-pressed="true"] i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}'
+  css += '#hsvHelper.hh-bub{width:min(420px,calc(100vw - 32px));}'
+    + '#hsvHelper .hh-bubs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;padding:6px 0 4px;}'
+    + '#hsvHelper .hh-b{--bg:#F6EAE7;position:relative;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid #8B1226;border-radius:50%;background:var(--bg);color:#181716;font:500 12.5px/1.2 var(--font-body,sans-serif);padding:10px;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease;animation:hhFloat 5s ease-in-out infinite;}'
+    + '#hsvHelper .hh-b:nth-child(4n+1){width:112px;height:112px;}#hsvHelper .hh-b:nth-child(4n+2){width:94px;height:94px;margin-top:14px;animation-delay:-1.2s;}#hsvHelper .hh-b:nth-child(4n+3){width:104px;height:104px;margin-bottom:8px;animation-delay:-2.4s;}#hsvHelper .hh-b:nth-child(4n){width:88px;height:88px;margin-top:-6px;animation-delay:-3.6s;}'
+    + '#hsvHelper .hh-b[data-c="rose"]{--bg:#EBD5D1;}#hsvHelper .hh-b[data-c="sage"]{--bg:#E1E6DA;}#hsvHelper .hh-b[data-c="sand"]{--bg:#EFE6D8;}#hsvHelper .hh-b[data-c="mist"]{--bg:#E4E8EA;}#hsvHelper .hh-b[data-c="stone"]{--bg:#E8E4DD;}'
+    + '#hsvHelper .hh-b:hover{transform:scale(1.06);}#hsvHelper .hh-b[aria-pressed="true"]{background:#7A1321;color:#FAF9F6;border-color:#7A1321;transform:scale(1.04);animation:none;box-shadow:0 8px 18px -10px rgba(122,19,33,.7);}'
+    + '#hsvHelper .hh-b[aria-pressed="true"]::after{content:"";position:absolute;top:5px;right:9px;width:7px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(.8);}'
+    + '@keyframes hhFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}@media (prefers-reduced-motion:reduce){#hsvHelper .hh-b{animation:none;transition:none;}}'
     + '#hsvHelper .hh-bar{position:sticky;bottom:-18px;margin:6px -20px -18px;padding:12px 20px 16px;background:linear-gradient(rgba(250,249,246,0),#FAF9F6 28%);}'
-    + '#hsvHelper .hh-show{display:block;width:100%;border:0;border-radius:6px;background:#7A1321;color:#FAF9F6;font:500 15px var(--font-body,sans-serif);padding:14px;cursor:pointer;}#hsvHelper .hh-show:disabled{background:#C9C4BA;cursor:default;}'
-    + '#hsvHelper .hh-sec{font:600 11px var(--font-body,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#6B6862;margin:14px 0 8px;}#hsvHelper .hh-sec:first-of-type{margin-top:4px;}'
-    + '#hsvHelper .hh-res.soon{background:#F6EAE7;}';
+    + '#hsvHelper .hh-show{display:block;width:100%;border:0;border-radius:999px;background:#7A1321;color:#FAF9F6;font:500 15px var(--font-body,sans-serif);padding:14px;cursor:pointer;}#hsvHelper .hh-show:disabled{background:#C9C4BA;cursor:default;}'
+    + '#hsvHelper .hh-mine{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}#hsvHelper .hh-mine span{padding:4px 10px;border-radius:999px;background:#F6EAE7;border:1px solid #EBD5D1;font-size:12px;color:#7A1321;}'
+    + '#hsvHelper .hh-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;}#hsvHelper .hh-rail::-webkit-scrollbar{display:none;}'
+    + '#hsvHelper .hh-card{flex:0 0 84%;scroll-snap-align:center;background:#fff;border:1.5px solid #8B1226;border-radius:26px;padding:18px 18px 16px;box-shadow:0 14px 26px -22px rgba(24,23,22,.6);animation:hhPop .35s ease both;}'
+    + '#hsvHelper .hh-card.soon{background:#F6EAE7;}#hsvHelper .hh-card b{font:500 22px/1.15 var(--font-display,serif);display:block;}#hsvHelper .hh-card i{display:inline-block;margin:6px 0 4px;font-style:normal;color:#7A1321;font-weight:600;font-size:13.5px;}#hsvHelper .hh-card p{font-size:14px;line-height:1.5;margin:6px 0 0;}'
+    + '@keyframes hhPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#hsvHelper .hh-card{animation:none;}}'
+    + '#hsvHelper .hh-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 6px;}#hsvHelper .hh-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#D8D2C8;cursor:pointer;}#hsvHelper .hh-dots button.on{background:#7A1321;width:20px;border-radius:6px;}'
+    + '#hsvHelper .hh-nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;}#hsvHelper .hh-nav button.hh-arrow{border:1.5px solid #7A1321;background:#fff;color:#7A1321;border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1;cursor:pointer;}#hsvHelper .hh-nav button:disabled{opacity:.3;cursor:default;}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function lbl(){ return window.innerWidth <= 620 ? 'Help me choose' : 'Not sure where to start?'; }
   var btn = document.createElement('button'); btn.id = 'hsvHelperBtn'; btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = lbl();
@@ -434,28 +447,39 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   function head(h, sub){ return '<button type="button" class="hh-x" aria-label="Close">\u00d7</button><h2>' + h + '</h2><p class="hh-sub">' + sub + '</p>'; }
   function show(){
     var n = NEEDS.filter(function(x){ return SEL[x.k]; }).length;
-    box.innerHTML = head('What do you need help with?', 'Pick all that apply. No wrong answers.')
-      + NEEDS.map(function(x){ return '<button type="button" class="hh-o" data-k="' + x.k + '" aria-pressed="' + !!SEL[x.k] + '"><i aria-hidden="true"></i><span>' + esc(x.t) + '</span></button>'; }).join('')
-      + '<div class="hh-bar"><button type="button" class="hh-show"' + (n ? '' : ' disabled') + '>' + (n ? 'Show me what fits (' + n + ')' : 'Pick at least one') + '</button></div>';
-    Array.prototype.forEach.call(box.querySelectorAll('.hh-o'), function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-k'); SEL[k] = !SEL[k]; var y = box.scrollTop; show(); box.scrollTop = y; }); });
+    box.className = 'hh-bub';
+    box.innerHTML = head('What do you need help with?', 'Tap every bubble that sounds like you.')
+      + '<div class="hh-bubs">' + NEEDS.map(function(x){ return '<button type="button" class="hh-b" data-k="' + x.k + '" data-c="' + x.c + '" aria-pressed="' + !!SEL[x.k] + '">' + esc(x.t) + '</button>'; }).join('') + '</div>'
+      + '<div class="hh-bar"><button type="button" class="hh-show"' + (n ? '' : ' disabled') + '>' + (n ? 'Show me what fits (' + n + ')' : 'Pick a bubble or two') + '</button></div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.hh-b'), function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-k'); SEL[k] = !SEL[k]; b.setAttribute('aria-pressed', !!SEL[k]); var c = NEEDS.filter(function(x){ return SEL[x.k]; }).length, sb = box.querySelector('.hh-show'); sb.disabled = !c; sb.textContent = c ? 'Show me what fits (' + c + ')' : 'Pick a bubble or two'; }); });
     box.querySelector('.hh-show').addEventListener('click', results);
     wire();
   }
   function card(k){
     var r = R[k], soon = isSoon(k);
-    return '<div class="hh-res' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' \u00b7 opening soon' : '') + '</i><p>' + esc(r.t) + '</p>'
-      + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:10px">'
+    return '<div class="hh-card' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' · opening soon' : '') + '</i><p>' + esc(r.t) + '</p>'
+      + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:12px">'
       + (soon
-        ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + (k !== 'consult' ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>' : '')
+        ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>'
         : '<a class="hh-go" href="' + r.u + '">' + (k === 'coloring' ? 'See the coloring books' : 'See details') + '</a>'
           + (r.u2 ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u2[1] + '">' + esc(r.u2[0]) + '</a>' : ''))
       + '</p></div>';
   }
   function results(){
-    var list = picks(), html = '', sec = '';
-    list.forEach(function(k){ var w = isSoon(k) ? 'Opening soon' : 'Available now'; if (w !== sec) { sec = w; html += '<p class="hh-sec">' + w + '</p>'; } html += card(k); });
-    box.innerHTML = head('Here is what fits you', list.length + (list.length === 1 ? ' thing' : ' things') + ' for what you picked. Scroll to see them all.') + html
-      + '<button type="button" class="hh-link" data-back>Change my picks</button> &nbsp; <button type="button" class="hh-link" data-restart>Start over</button>';
+    var list = picks(), mine = NEEDS.filter(function(x){ return SEL[x.k]; }), at = 0;
+    box.className = '';
+    box.innerHTML = head('Here is what fits you', list.length + (list.length === 1 ? ' thing' : ' things') + '. Swipe through.')
+      + '<div class="hh-mine">' + mine.map(function(x){ return '<span>' + esc(x.t) + '</span>'; }).join('') + '</div>'
+      + '<div class="hh-rail" tabindex="0">' + list.map(card).join('') + '</div>'
+      + '<div class="hh-nav"><button type="button" class="hh-arrow" data-prev aria-label="Previous">←</button><span class="hh-dots">' + list.map(function(k, i){ return '<button type="button" data-d="' + i + '" aria-label="Pick ' + (i + 1) + '"></button>'; }).join('') + '</span><button type="button" class="hh-arrow" data-next aria-label="Next">→</button></div>'
+      + '<button type="button" class="hh-link" data-back>Change my bubbles</button> &nbsp; <button type="button" class="hh-link" data-restart>Start over</button>';
+    var rail = box.querySelector('.hh-rail'), cards = rail.children, dots = box.querySelectorAll('.hh-dots button'), pv = box.querySelector('[data-prev]'), nx = box.querySelector('[data-next]');
+    function mark(){ var w = cards[0].getBoundingClientRect().width + 12; at = Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / w))); Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle('on', i === at); }); pv.disabled = at === 0; nx.disabled = at === cards.length - 1; }
+    function go(i){ i = Math.max(0, Math.min(cards.length - 1, i)); rail.scrollTo({left: cards[i].offsetLeft - rail.offsetLeft - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    rail.addEventListener('scroll', function(){ clearTimeout(rail._t); rail._t = setTimeout(mark, 60); }, {passive:true});
+    pv.addEventListener('click', function(){ go(at - 1); }); nx.addEventListener('click', function(){ go(at + 1); });
+    Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ go(+d.getAttribute('data-d')); }); });
+    mark();
     box.querySelector('[data-back]').addEventListener('click', show);
     box.querySelector('[data-restart]').addEventListener('click', function(){ SEL = {}; show(); });
     box.scrollTop = 0; wire();
