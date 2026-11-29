@@ -1824,3 +1824,6 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 .vd-cover.has-img img{height:auto;}
 .dg-stage .vd-cover.has-img img{height:100%; object-fit:cover;}
 .vd-thumb .vd-cover.has-img img{height:auto;}
+
+.aff-note{max-width:640px; margin:2rem auto 1.4rem; padding:0 16px; text-align:center; font:italic 400 13px/1.55 var(--font-body); color:var(--ink-soft);}
+.aff-note a{color:var(--accent); text-underline-offset:3px;}
