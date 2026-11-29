@@ -1612,3 +1612,22 @@ html[data-sessions="open"] [data-when="closed"]{display:none !important;}
 html.intro-on,html.intro-on body{overflow:hidden;}
 .hero-car .hc-slide .hc-logo{width:100%; height:100%; object-fit:cover; display:block;}
 @media (prefers-reduced-motion:reduce){.intro{transition:none;}}
+
+/* ===== Home: "Sound familiar?" speech-bubble cards ===== */
+.sf-sub{margin:-1rem auto 2rem; color:var(--ink-soft);}
+.sf-grid{display:grid; grid-template-columns:1fr; gap:34px; max-width:1100px; margin:0 auto;}
+@media (min-width:900px){.sf-grid{grid-template-columns:repeat(3,1fr); gap:26px; align-items:stretch;}}
+.sf-card{--tone:#F6EAE7; --edge:#EBD5D1; position:relative; display:flex; flex-direction:column; gap:14px; text-align:left; background:var(--tone); border:1.5px solid var(--edge); border-radius:30px; padding:28px 24px 24px; box-shadow:0 18px 30px -26px rgba(24,23,22,.55);}
+.sf-card::after{content:""; position:absolute; bottom:-13px; left:44px; width:24px; height:24px; background:var(--tone); border-right:1.5px solid var(--edge); border-bottom:1.5px solid var(--edge); transform:rotate(45deg) skew(8deg,8deg); border-bottom-right-radius:6px;}
+.sf-card:nth-child(even)::after{left:auto; right:44px;}
+.sf-rose{--tone:#F6EAE7; --edge:#E9CFCA;} .sf-sage{--tone:#E8EDE1; --edge:#D3DCC8;} .sf-sand{--tone:#F3EADB; --edge:#E5D8C0;}
+@media (min-width:900px){.sf-card:nth-child(2){margin-top:26px;}}
+.sf-ico{display:flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:50%; background:#fff; color:var(--accent); box-shadow:0 6px 14px -8px rgba(24,23,22,.45);}
+.sf-ico svg{width:26px; height:26px;}
+.sf-card blockquote{margin:0; font-family:var(--font-display); font-style:italic; font-weight:500; font-size:26px; line-height:1.22; color:var(--ink);}
+.sf-tag{align-self:flex-start; padding:5px 12px; border-radius:999px; background:#fff; color:var(--accent); font:600 11px/1.4 var(--font-body); letter-spacing:.1em; text-transform:uppercase;}
+.sf-card .q-go{margin-top:auto; display:flex; flex-direction:column; align-items:flex-start; gap:10px;}
+.sf-card .q-go .btn{width:100%; border-radius:999px; text-align:center;}
+.sf-card .q-alt{font-size:14px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; padding:2px 6px;}
+.sf-band .cta-row{margin-top:2.6rem;}
+@media (prefers-reduced-motion:no-preference){.sf-card{transition:transform .2s ease;} .sf-card:hover{transform:translateY(-3px);}}
