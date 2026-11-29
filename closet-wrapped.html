@@ -52,6 +52,15 @@ h2{font:500 32px/1.12 "Cormorant Garamond",serif;text-align:center;margin:10px 0
 .cap{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
 .fine{text-align:center;color:var(--soft);font-size:12.5px;margin-top:22px}
 canvas{display:none}
+.dd{margin-top:18px;border:1.5px solid var(--bur);border-radius:20px;padding:20px 18px;background:#fff;text-align:left;position:relative;overflow:hidden}
+.dd h3{font:500 27px/1.1 "Cormorant Garamond",serif;color:var(--bur);margin-bottom:4px}.dd .k{text-align:left;margin-bottom:10px}
+.dd h4{font:700 11px "Plus Jakarta Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:14px 0 4px}.dd p,.dd li{font-size:15px}.dd ol{padding-left:20px}
+.dd.lock .body{filter:blur(6px);user-select:none;pointer-events:none}
+.dd .gate{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:rgba(250,249,246,.78)}
+.dd .gate b{font:500 25px/1.15 "Cormorant Garamond",serif;margin-bottom:6px}.dd .gate span{font-size:14px;color:var(--soft);margin-bottom:10px}
+.keyrow{display:flex;gap:8px;width:100%;max-width:330px}.keyrow input{flex:1;min-width:0;font:600 15px "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.keyrow button{border:0;background:var(--bur);color:#fff;border-radius:12px;padding:0 16px;font:700 14px "Plus Jakarta Sans"}
+.gate a{color:var(--bur);font-weight:600;font-size:14px;margin-top:10px}.err{color:#9A3B3B;font-size:13px;margin-top:6px;min-height:18px}
 </style>
 </head>
 <body>
@@ -66,7 +75,7 @@ canvas{display:none}
     <h1>Your closet,<br><i>wrapped.</i></h1>
     <p class="lead">Ten taps. Your Closet Personality, your wear rate and your biggest regret buy, in a card made to share.</p>
     <button class="btn" id="start">Wrap my closet</button>
-    <p class="cap">Free. No sign-up. Takes about a minute.</p>
+    <p class="cap" id="left">Free. No sign-up. Takes about a minute.</p>
   </div></section>
 
   <section class="screen" id="s-q">
@@ -77,6 +86,13 @@ canvas{display:none}
 
   <section class="screen" id="s-load"><div class="center load"><div class="dots"><span></span><span></span><span></span></div><h2 id="lt" style="margin-top:22px">Counting your hangers&hellip;</h2></div></section>
 
+  <section class="screen" id="s-lock"><div class="center">
+    <p class="k">That&rsquo;s today&rsquo;s 3 wraps</p><h2>Come back tomorrow,<br>or unlock unlimited.</h2>
+    <p class="lead">Your free wraps reset every day. A HerStyleVault key unlocks unlimited wraps and the Deep Dive. Keys come with every styling package.</p>
+    <div class="keyrow" style="margin:18px auto 0"><input id="k1" placeholder="SUITE-XXXX" autocomplete="off"><button id="kb1">Unlock</button></div><div class="err" id="e1" style="text-align:center"></div>
+    <a class="btn o" href="packages.html">See the styling packages</a><a class="btn o" href="#" id="lockback" style="border-color:var(--line);color:var(--soft)">Back</a>
+  </div></section>
+
   <section class="screen" id="s-res">
     <p class="k" style="margin-top:14px">Your closet, wrapped</p>
     <div class="res"><p class="k" style="color:var(--soft)">Your Closet Personality</p><div class="big" id="rname"></div><p class="d" id="rdesc"></p>
@@ -85,12 +101,14 @@ canvas{display:none}
     <button class="btn" id="share">Share my card</button>
     <button class="btn o" id="save">Save the image</button>
     <button class="btn o" id="copy" style="border-color:var(--line);color:var(--soft)">Copy a caption</button>
-    <div class="next"><h3>Ready to fix it?</h3><p id="rnext"></p><a href="digital-wardrobe-detox-bundle.html">See the Wardrobe Detox</a></div>
+    <div class="dd" id="dd"></div>
+    <div class="next"><h3>Ready to fix it?</h3><p id="rnext"></p><a href="digital-wardrobe-detox-bundle.html" id="rcta">See the Wardrobe Detox</a></div>
     <p class="cap"><a href="#" id="again" style="color:var(--bur)">Play again</a></p>
     <p class="fine">Just for fun. Your answers stay on your device.<br>&copy; 2026 HerStyleVault</p>
   </section>
 </div>
 <canvas id="cv" width="1080" height="1920"></canvas>
+<script src="style-11-keys.js"></script>
 
 <script>
 (function(){
@@ -127,6 +145,35 @@ canvas{display:none}
    {t:'Your "just in case" pile is...', o:[
      ['What pile?',{capsule:3}],['A few things',{blazer:1,comfort:2}],['A whole closet shelf',{keeper:3}],['I have lost count',{impulse:1,keeper:1,trend:1}]]}
   ];
+
+  var DD = {
+    blazer:{blind:'You rely on your reliable pieces so much that new ones rarely get a turn.',plan:['Pull your 5 most-worn pieces and note what they have in common.','Add one unexpected color or print this month.','Retire anything you have not worn in 12 months.']},
+    impulse:{blind:'You are not buying too much. You are buying without an outfit in mind.',plan:['Sort your closet into Keep, Sell and Donate before you shop again.','Write three outfits for any piece before you buy it.','Set a spending cap and a store list for every trip.']},
+    capsule:{blind:'A tight closet can get repetitive. Variety, not volume, is your gap.',plan:['Build 10 outfits from what you own and see which pieces repeat.','List the 3 pieces that would unlock the most new outfits.','Use accessories and layers to change the mood.']},
+    keeper:{blind:'Your closet is full of memories and short on room for who you are now.',plan:['Photograph what you are letting go, then bag it.','Keep a small, labeled box for the pieces that truly matter.','Give the rest a deadline: wear it in 30 days or let it go.']},
+    trend:{blind:'Trends are fun, but they are not telling you what suits you.',plan:['Find your color palette so you can filter every trend.','Keep 3 trend pieces maximum in your rotation at a time.','Invest in two classic pieces that anchor the fun ones.']},
+    thrift:{blind:'Great finds can pile up without a plan for how they work together.',plan:['Keep a missing-pieces list in your phone for every trip.','Set a cap and a one-in-one-out rule.','Photograph new finds styled three ways before keeping them.']},
+    comfort:{blind:'Comfort is the goal, but a few small upgrades would make it feel more like you.',plan:['Upgrade your three most-worn basics for fit and fabric.','Add one polished layer you can throw over anything.','Choose one signature accessory.']},
+    occasion:{blind:'Your closet is dressed for the big moments and underdressed for Tuesdays.',plan:['Pick 3 event pieces and style them for everyday wear.','Build a simple uniform for work and weekends.','Keep only the occasion pieces you would wear again.']}
+  };
+  var WK='hsv_cw_wraps', FREE=3, CKEY='hsv_s11_key';
+  function nk(x){return String(x||'').trim().toUpperCase().replace(/\s+/g,'');}
+  function keys(){return (window.STYLE11_KEYS||[]).map(nk);}
+  function isClient(){try{var k=nk(localStorage.getItem(CKEY));return !!k&&keys().indexOf(k)>-1;}catch(e){return false;}}
+  function tryKey(raw){var k=nk(raw);if(k&&k.indexOf('SUITE-')!==0)k='SUITE-'+k.replace(/^SUITE-?/,'');if(!k||keys().indexOf(k)<0)return false;try{localStorage.setItem(CKEY,k);}catch(e){}return true;}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function used(){try{var s=JSON.parse(localStorage.getItem(WK)||'null');if(s&&s.date===today())return s.used;}catch(e){}return 0;}
+  function addUse(){try{localStorage.setItem(WK,JSON.stringify({date:today(),used:used()+1}));}catch(e){}}
+  function wrapsLeft(){return isClient()?99:Math.max(0,FREE-used());}
+  function introNote(){$('left').textContent=isClient()?'Unlimited wraps unlocked. Deep Dive included.':(wrapsLeft()+' free '+(wrapsLeft()===1?'wrap':'wraps')+' left today. No sign-up.');}
+  function deepDive(){
+    var d=DD[result.type],sec=result.second,el=$('dd'),client=isClient();
+    var body='<div class="body"><h4>Your runner-up</h4><p>'+P[sec].n.join(' ')+'. '+P[sec].d.split('. ')[0]+'.</p><h4>Your closet blind spot</h4><p>'+d.blind+'</p><h4>Your 3-step plan</h4><ol>'+d.plan.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div>';
+    el.className='dd'+(client?'':' lock');
+    el.innerHTML='<p class="k">The Deep Dive</p><h3>Your closet, decoded</h3>'+body+(client?'':'<div class="gate"><b>Unlock your Deep Dive</b><span>Your runner-up, blind spot and 3-step plan. Included with every HerStyleVault styling package.</span><div class="keyrow"><input id="k2" placeholder="SUITE-XXXX" autocomplete="off"><button id="kb2">Unlock</button></div><div class="err" id="e2"></div><a href="packages.html">See the styling packages</a></div>');
+    if(!client){$('kb2').onclick=function(){if(tryKey($('k2').value)){var c=CTA[result.type];$('rcta').href=c[0];$('rcta').textContent=c[1];deepDive();introNote();}else $('e2').textContent='That key did not work. Check it and try again.';};}
+  }
+  var CTA={blazer:['digital-wardrobe-detox-bundle.html?opt=complete','See the Wardrobe Detox'],impulse:['digital-wardrobe-detox-bundle.html?opt=complete','See the Wardrobe Detox'],capsule:['digital-wardrobe-detox-bundle.html?opt=workbook','See the Workbook'],keeper:['digital-wardrobe-detox-bundle.html?opt=guide','See the Detox Guide'],trend:['digital-signature-style-report.html','See the Signature Style Report'],thrift:['digital-wardrobe-detox-bundle.html?opt=planner','See the Shopping Planner'],comfort:['digital-wardrobe-detox-bundle.html?opt=workbook','See the Workbook'],occasion:['digital-wardrobe-detox-bundle.html?opt=workbook','See the Workbook']};
   var ans=[], qi=0, result=null;
   function $(id){return document.getElementById(id);}
   function show(id){[].forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.toggle('on',s.id===id);});window.scrollTo(0,0);}
@@ -140,14 +187,14 @@ canvas{display:none}
   function finish(){
     $('pf').style.width='100%';show('s-load');
     var lines=['Counting your hangers…','Checking the tags…','Finding your personality…'],n=0;var iv=setInterval(function(){n=(n+1)%lines.length;$('lt').textContent=lines[n];},650);
-    setTimeout(function(){clearInterval(iv);compute();show('s-res');},2000);
+    setTimeout(function(){clearInterval(iv);addUse();compute();show('s-res');},2000);
   }
   function compute(){
     var sc={},wear=50,color='Neutrals',regret='Tags still on';T.forEach(function(t){sc[t]=0;});
     ans.forEach(function(a,i){var o=Q[i].o[a];var w=o[1];for(var k in w)sc[k]+=w[k];var e=o[2]||{};if(e.wear)wear=e.wear;if(e.color)color=e.color;if(e.regret)regret=e.regret;});
     var best=T.slice().sort(function(a,b){return sc[b]-sc[a]||T.indexOf(a)-T.indexOf(b);})[0],p=P[best];
-    result={type:best,p:p,wear:wear+'%',color:color,regret:regret};
-    $('rname').innerHTML=p.n[0]+'<br><i>'+p.n[1]+'</i>';$('rdesc').textContent=p.d;$('s1').textContent=result.wear;$('s2').textContent=color;$('s3').textContent=regret;$('rtip').textContent=p.tip;$('rnext').textContent=p.next;
+    var second=T.slice().sort(function(a,b){return sc[b]-sc[a]||T.indexOf(a)-T.indexOf(b);})[1];result={type:best,second:second,p:p,wear:wear+'%',color:color,regret:regret};
+    $('rname').innerHTML=p.n[0]+'<br><i>'+p.n[1]+'</i>';$('rdesc').textContent=p.d;$('s1').textContent=result.wear;$('s2').textContent=color;$('s3').textContent=regret;$('rtip').textContent=p.tip;$('rnext').textContent=p.next;deepDive();
   }
   function wrapText(c,t,x,y,mw,lh){var w=t.split(' '),l='',yy=y;for(var i=0;i<w.length;i++){var tt=l+w[i]+' ';if(c.measureText(tt).width>mw&&l){c.fillText(l.trim(),x,yy);l=w[i]+' ';yy+=lh;}else l=tt;}c.fillText(l.trim(),x,yy);return yy;}
   function card(){
@@ -178,9 +225,12 @@ canvas{display:none}
     else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-closet-wrapped.png';a.click();}});};
   $('save').onclick=function(){makeBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-closet-wrapped.png';a.click();});};
   $('copy').onclick=function(){var t=caption(),el=$('copy');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){el.textContent='Copied!';setTimeout(function(){el.textContent='Copy a caption';},1600);}).catch(function(){prompt('Copy this caption:',t);});};
-  $('start').onclick=function(){qi=0;ans=[];show('s-q');ask();};
+  $('start').onclick=function(){if(wrapsLeft()<=0){show('s-lock');return;}qi=0;ans=[];show('s-q');ask();};
+  $('kb1').onclick=function(){if(tryKey($('k1').value)){introNote();show('s-intro');}else $('e1').textContent='That key did not work. Check it and try again.';};
+  $('lockback').onclick=function(e){e.preventDefault();introNote();show('s-intro');};
+  introNote();
   $('back').onclick=function(){if(qi>0){qi--;ask();}};
-  $('again').onclick=function(e){e.preventDefault();show('s-intro');};
+  $('again').onclick=function(e){e.preventDefault();introNote();show('s-intro');};
 })();
 </script>
 </body>
