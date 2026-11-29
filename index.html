@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=1728a938">
+<link rel="stylesheet" href="theme.css?v=d4ae3565">
 </head>
 <body>
 <header class="site">
@@ -163,7 +163,9 @@
 <span class="lk-dots" aria-hidden="true"></span>
 <p class="lk-hint"><span class="lk-hg" aria-hidden="true"></span> Tap a hanger on the board to shop that piece</p>
 <details class="lk-drop"><summary><span>Shop the pieces <em class="lk-count"></em></span></summary><ul class="lk-pieces"></ul></details>
+<div class="lk-actwrap"><div class="lk-nudge" id="lkNudge" hidden role="status"><button type="button" class="lk-nudge-x" id="lkNudgeX" aria-label="Close this tip">&times;</button><span class="lk-nudge-ico" aria-hidden="true"><img src="images/brand/icon-header.png" alt="" width="58" height="33"></span><span class="lk-nudge-tx"><b>That&rsquo;s 3 looks! &#x1F6A8;</b> Want one matched to <em>your</em> plans? Style-11 finds it in a second.</span><a class="btn btn-primary lk-nudge-go" href="style11.html" data-style11>Try Style-11</a></div>
 <div class="lk-acts"><a class="btn btn-primary" id="lkShop" href="her-style-suite.html#merlot-dinner">See this look</a><button type="button" class="btn btn-secondary" id="lkShuffle">Another look, please</button></div>
+</div>
 <p class="lk-more"><a href="style11.html" data-style11>Or let Style-11 pick one for your plans &rarr;</a></p>
 <p class="lk-hand">@herstylevault.official</p>
 </div>
@@ -332,7 +334,11 @@
     var sc = document.createElement('script'); sc.src = 'style-11-looks.js'; sc.onload = function(){ looks = (window.STYLE11_LOOKS || []).filter(function(l){ return l.pieces && l.pieces.some(function(p){ return p.tag; }); }); order = looks.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; }); if (looks.length) { next(); } if (cb) cb(); };
     document.head.appendChild(sc);
   }
-  document.getElementById('lkShuffle').addEventListener('click', function(){ load(function(){ if (looks.length && at > -1) next(); }); });
+  var shuffles = 0, nudge = document.getElementById('lkNudge');
+  function nudged(){ try { return sessionStorage.getItem('hsv_lk_nudge') === '1'; } catch (e) { return false; } }
+  document.getElementById('lkNudgeX').addEventListener('click', function(){ nudge.hidden = true; try { sessionStorage.setItem('hsv_lk_nudge', '1'); } catch (e) {} });
+  nudge.querySelector('.lk-nudge-go').addEventListener('click', function(){ try { sessionStorage.setItem('hsv_lk_nudge', '1'); } catch (e) {} });
+  document.getElementById('lkShuffle').addEventListener('click', function(){ load(function(){ if (looks.length && at > -1) { next(); shuffles++; if (shuffles >= 3 && !nudged()) nudge.hidden = false; } }); });
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(wrap); } else load();
 })();
 /* Real client quotes only, with their OK. Add {q:"...", who:"First name, package"} here and the section appears. */
