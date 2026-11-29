@@ -7,9 +7,11 @@ function hsvIcon(name, size){ return HSV_ICON_BASE.replace(/SIZE/g, size || 14) 
 /* Styling sessions switch. false = the free consultation, the three packages and The Wardrobe Detox service show "opening soon" and send people to the waitlist.
    true = booking works as before. Flip it when sessions open. (book.html and the report page's call-to-action also carry the closed wording.) */
 var HSV_SESSIONS_OPEN = false;
-function hsvWaitlistUrl(what){ return 'contact.html?topic=Booking%20or%20packages&note=' + encodeURIComponent('Please add me to the styling sessions waitlist' + (what ? ' (' + what + ')' : '') + '.'); }
+/* Optional: paste your Tally form ID here (the part after tally.so/r/) and every waitlist button opens that form instead of the contact page. */
+var HSV_WAITLIST_TALLY = '';
+function hsvWaitlistUrl(what){ if (HSV_WAITLIST_TALLY) return 'https://tally.so/r/' + HSV_WAITLIST_TALLY; return 'contact.html?topic=Booking%20or%20packages&note=' + encodeURIComponent('Please add me to the styling sessions waitlist' + (what ? ' (' + what + ')' : '') + '.'); }
 document.documentElement.setAttribute('data-sessions', HSV_SESSIONS_OPEN ? 'open' : 'closed');
-var TICKER_ITEMS = ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping', HSV_SESSIONS_OPEN ? 'Now Booking' : 'Digitals Available Now'];
+var TICKER_ITEMS = HSV_SESSIONS_OPEN ? ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping','Now Booking'] : ['Style Reports','Wardrobe Detox Series','Coloring Books','Free Outfit Ideas','Her Style Suite Lookbook'];
 var TICKER_MARKS = ['hanger','bag','hanger','bag','hanger'];
 function tickerSet(hidden){
   return '<div class="ticker-set"' + (hidden ? ' aria-hidden="true"' : '') + '>' + TICKER_ITEMS.map(function(t,i){ return '<span class="ticker-item">' + t + '</span><span class="ticker-sep">' + hsvIcon(TICKER_MARKS[i], 15) + '</span>'; }).join('') + '</div>';
@@ -217,7 +219,7 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('a[data-consult]');
   if (!b || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  if (!HSV_SESSIONS_OPEN) { location.href = hsvWaitlistUrl(); return; }
+  if (!HSV_SESSIONS_OPEN) { if (HSV_WAITLIST_TALLY) hsvOpenForm(HSV_WAITLIST_TALLY, { source: (b.textContent || '').trim().slice(0, 60) }); else location.href = hsvWaitlistUrl(); return; }
   if (b.getAttribute('data-consult') === 'choose') hsvChooser();
   else hsvOpenForm('yPeEjp', { source: (b.textContent || '').trim().slice(0, 60) });
 }, true);
@@ -225,6 +227,7 @@ document.addEventListener('click', function(e){
 /* while sessions are closed, consultation and package buttons on any page say Join the Waitlist */
 document.addEventListener('DOMContentLoaded', function(){
   if (HSV_SESSIONS_OPEN) return;
+  if (HSV_WAITLIST_TALLY) Array.prototype.forEach.call(document.querySelectorAll('a[data-waitlist]'), function(a){ a.href = hsvWaitlistUrl(); });
   Array.prototype.forEach.call(document.querySelectorAll('a[data-consult]'), function(a){
     var t = (a.textContent || '').trim();
     if (!/waitlist/i.test(t)) a.textContent = a.getAttribute('data-consult') === 'direct' ? 'Join the Styling Waitlist' : 'Join the Waitlist';
