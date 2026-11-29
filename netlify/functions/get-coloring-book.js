@@ -8,6 +8,12 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+// A pasted key sometimes carries extra text: spaces, quotes, a line break, or the variable's own name ("NAME=value"). Tidy it so those slips do not lock the files.
+function cleanKey(v, name) {
+  let s = String(v == null ? '' : v).trim().replace(/^["']+|["']+$/g, '').trim();
+  if (name && s.toUpperCase().startsWith(name.toUpperCase() + '=')) s = s.slice(name.length + 1).trim();
+  return s.replace(/^["']+|["']+$/g, '');
+}
 
 const PRODUCTS = {
   1499: { key: 'digital', name: 'The HerStyleVault Coloring Book, Digital PDF', digital: true, ships: false },
@@ -64,7 +70,7 @@ function summarize(s, product, li) {
 }
 
 function readBook() {
-  const key = process.env.COLORING_KEY;
+  const key = cleanKey(process.env.COLORING_KEY, 'COLORING_KEY');
   if (!key) throw new Error('COLORING_KEY missing');
   const candidates = [
     path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/coloring-book.enc'),

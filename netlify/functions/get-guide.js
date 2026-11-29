@@ -5,6 +5,12 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+// A pasted key sometimes carries extra text: spaces, quotes, a line break, or the variable's own name ("NAME=value"). Tidy it so those slips do not lock the files.
+function cleanKey(v, name) {
+  let s = String(v == null ? '' : v).trim().replace(/^["']+|["']+$/g, '').trim();
+  if (name && s.toUpperCase().startsWith(name.toUpperCase() + '=')) s = s.slice(name.length + 1).trim();
+  return s.replace(/^["']+|["']+$/g, '');
+}
 
 const GUIDE_PRICE_CENTS = parseInt(process.env.GUIDE_PRICE_CENTS || '2899', 10);
 const FILENAME = 'The-Wardrobe-Detox-Guide-HerStyleVault.pdf';
@@ -32,7 +38,7 @@ async function verifyPurchase(sessionId) {
 }
 
 function readGuide() {
-  const key = process.env.DETOX_KEY;
+  const key = cleanKey(process.env.DETOX_KEY, 'DETOX_KEY');
   if (!key) throw new Error('DETOX_KEY missing');
   const candidates = [
     path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/guide.enc'),

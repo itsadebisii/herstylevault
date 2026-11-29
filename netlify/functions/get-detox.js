@@ -8,6 +8,12 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+// A pasted key sometimes carries extra text: spaces, quotes, a line break, or the variable's own name ("NAME=value"). Tidy it so those slips do not lock the files.
+function cleanKey(v, name) {
+  let s = String(v == null ? '' : v).trim().replace(/^["']+|["']+$/g, '').trim();
+  if (name && s.toUpperCase().startsWith(name.toUpperCase() + '=')) s = s.slice(name.length + 1).trim();
+  return s.replace(/^["']+|["']+$/g, '');
+}
 
 const cents = (name, dflt) => parseInt(process.env[name] || dflt, 10);
 const FILES = {
@@ -52,7 +58,7 @@ function summarize(s, product, li) {
     email: maskEmail(cd.email), firstName: String(cd.name || '').split(/\s+/)[0] || '', card: card ? { brand: card.brand, last4: card.last4 } : null };
 }
 function readFile(k) {
-  const f = FILES[k], key = process.env[f.keyEnv];
+  const f = FILES[k], key = cleanKey(process.env[f.keyEnv], f.keyEnv);
   if (!key) throw new Error(f.keyEnv + ' missing');
   const candidates = [path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/' + f.file), path.join(__dirname, 'assets/' + f.file), path.join(process.cwd(), 'netlify/functions/assets/' + f.file)];
   const file = candidates.find((c) => c && fs.existsSync(c));
