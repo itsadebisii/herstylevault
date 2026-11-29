@@ -53,7 +53,11 @@
     return '<div style="max-width:460px;margin:0 auto 12px;padding:.9rem 1.1rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;">' +
       '<p style="margin:0 0 .3rem;font:500 19px/1.25 var(--font-display,serif);">' + esc(it.label) + '</p>' +
       '<p style="margin:0 0 .7rem;font-size:14px;line-height:1.5;color:#3a3633;">Tap through your list in the store, no pen needed. Open it on your phone, then add it to your Home Screen.</p>' +
-      '<a class="btn btn-primary" href="planner.html?session_id=' + encodeURIComponent(sid) + '">Open on my phone</a></div>';
+      '<a class="btn btn-primary" href="planner.html?session_id=' + encodeURIComponent(sid) + '">Open on my phone</a>' +
+      '<details style="margin-top:.8rem;"><summary style="cursor:pointer;font-weight:600;color:#7A1321;">How to add it to your Home Screen</summary>' +
+      '<div style="font-size:14px;line-height:1.55;margin-top:.6rem;"><p style="margin:0 0 .35rem;font-weight:600;">iPhone</p><ol style="margin:0 0 .7rem;padding-left:1.2rem;"><li>Open the Planner in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow up). If you don’t see it, tap the <b>…</b> next to the address bar.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Rename it <b>Planner</b>, then tap <b>Add</b>.</li></ol>' +
+      '<p style="margin:0 0 .35rem;font-weight:600;">Android</p><ol style="margin:0 0 .7rem;padding-left:1.2rem;"><li>Open the Planner in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</li></ol>' +
+      '<p style="margin:0;color:#6B6862;">Add it before you start, then always open the Planner from the new icon so your list stays in one place.</p></div></details></div>';
   }
   function help(){
     return '<div style="max-width:460px;margin:1.4rem auto 0;padding:1rem 1.2rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;font-size:14px;line-height:1.55;"><p style="margin:0 0 .5rem;font-weight:600;color:#7A1321;">How to save and print</p>' +
