@@ -332,7 +332,7 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book',
-    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A 48-page fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
+    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
     name: 'The HerStyleVault Coloring Book',
     eyebrow: 'Wind Down · Edition 001',
     category: 'windown', status: 'live', coverTone: 'stone',
@@ -347,11 +347,11 @@ var DIGITALS = [
       {src:'images/digitals/cb-b1.jpg', alt:'Blurred coloring page from the book', locked:true},
       {src:'images/digitals/cb-b2.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
-    short: 'A 48-page cocktail and fashion coloring book for slow evenings: seven classic drinks, style illustrations and fun cocktail lore.',
+    short: 'A cocktail and fashion coloring book for slow evenings: seven classic drinks, style illustrations and fun cocktail lore.',
     headline: 'Pour a drink, grab your markers, <em>romanticize your night in</em>',
     lead: 'A chic escape where classic cocktail culture meets high-fashion aesthetics. Each chapter pairs an iconic drink with curated style illustrations and a little cocktail history, made for slow evenings and creative self-care.',
     includes: [
-      '48 pages of hand-drawn illustrations to color',
+      'Hand-drawn illustrations to color',
       'Seven chapters, one classic cocktail each: Olive Martini, Mai Tai, Margarita, Gin & Tonic, Strawberry Daiquiri, Mojito and Tequila Cosmo',
       'Cocktail scenes, plus heels, handbags, jewelry and accessories to color',
       'An origin story page for every drink, with fun cocktail lore',
@@ -371,7 +371,7 @@ var DIGITALS = [
     buyLabel: 'Choose Your Copy',
     options: [
       {
-        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF \u00b7 48 pages', price: '$14.99', priceNote: 'one-time',
+        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF', price: '$14.99', priceNote: 'one-time',
         /* The $14.99 Payment Link redirects after payment to
            https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
            (the file is delivered by netlify/functions/get-coloring-book.js, which needs COLORING_KEY set in Netlify). */
@@ -384,9 +384,9 @@ var DIGITALS = [
         coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and hold it in your hands</em>',
-        lead: 'The same 48-page cocktail and fashion coloring book as a softcover paper copy, printed and shipped to your door. A cozy treat for yourself, or a gift for a friend who loves a slow evening.',
+        lead: 'The same cocktail and fashion coloring book as a softcover paper copy, printed and shipped to your door. A cozy treat for yourself, or a gift for a friend who loves a slow evening.',
         includes: [
-          'The full 48-page coloring book, printed as a softcover paper copy',
+          'The full coloring book, printed as a softcover paper copy',
           'Seven chapters, one classic cocktail each, with an origin story for every drink',
           'Cocktail scenes, plus heels, handbags, jewelry and accessories to color',
           'Shipped to your door'
@@ -411,9 +411,9 @@ var DIGITALS = [
         coverImage: 'images/digitals/coloring-book-hardback.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and keep it forever</em>',
-        lead: 'The same 48-page cocktail and fashion coloring book as a sturdy hardcover, printed and shipped to your door. A keepsake to color, display and give as a gift.',
+        lead: 'The same cocktail and fashion coloring book as a sturdy hardcover, printed and shipped to your door. A keepsake to color, display and give as a gift.',
         includes: [
-          'The full 48-page coloring book, printed as a hardcover',
+          'The full coloring book, printed as a hardcover',
           'A sturdier, longer-lasting cover than the paper copy',
           'Seven chapters, one classic cocktail each, with an origin story for every drink',
           'Cocktail scenes, plus heels, handbags, jewelry and accessories to color',
@@ -442,7 +442,7 @@ var DIGITALS = [
         includes: [
           'The digital PDF, ready to use as soon as you check out',
           'The softcover paper copy, printed and shipped to you',
-          'The same 48 pages in both: seven cocktail chapters with an origin story for every drink',
+          'The same book in both: seven cocktail chapters with an origin story for every drink',
           'Cocktail scenes, plus heels, handbags, jewelry and accessories to color'
         ],
         steps: [

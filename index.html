@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=639e90ab">
+<link rel="stylesheet" href="theme.css?v=b6fb9e90">
 </head>
 <body>
 <header class="site">
@@ -158,7 +158,7 @@
 <h3 class="lk-name">Merlot Dinner</h3>
 <span class="lk-dots" aria-hidden="true"></span>
 <p class="lk-hint"><span class="lk-hg" aria-hidden="true"></span> Tap a hanger on the board to shop that piece.</p>
-<ul class="lk-pieces"></ul>
+<details class="lk-drop"><summary><span>Shop the pieces <em class="lk-count"></em></span></summary><ul class="lk-pieces"></ul></details>
 <div class="lk-acts"><a class="btn btn-primary" id="lkShop" href="her-style-suite.html#merlot-dinner">See this look</a><button type="button" class="btn btn-secondary" id="lkShuffle">Shuffle a look</button></div>
 <p class="lk-more"><a href="style11.html" data-style11>Or let Style-11 pick one for your plans &rarr;</a></p>
 </div>
@@ -271,7 +271,7 @@
 </section>
 
 <script src="tiers.js"></script>
-<script src="digitals.js?v=9a9e202e"></script>
+<script src="digitals.js?v=00e4fdbd"></script>
 <script>
 /* Ready-now cards: price and Buy link come from digitals.js, so they always match the shop */
 (function(){
@@ -309,7 +309,7 @@
     art.innerHTML = '<img src="' + esc(l.art) + '" alt="' + esc(l.alt || l.title) + '" width="900" height="1125">';
     board.querySelectorAll('.lk-pin').forEach(function(x){ x.remove(); });
     l.pieces.forEach(function(p){ if (!p.tag) return; var a = document.createElement('a'); a.className = 'lk-pin'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer' + (p.affiliate ? ' sponsored' : ''); a.style.left = p.tag[0] + '%'; a.style.top = p.tag[1] + '%'; a.setAttribute('aria-label', 'Get this piece: ' + p.name + ', opens in a new tab'); a.innerHTML = HANG; board.appendChild(a); });
-    list.innerHTML = l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it</a></li>'; }).join('');
+    wrap.querySelector('.lk-count').textContent = '(' + l.pieces.length + ')'; list.innerHTML = l.pieces.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get it</a></li>'; }).join('');
   }
   function next(){ if (!looks.length) return; at = (at + 1) % order.length; show(looks[order[at]]); }
   function load(cb){
