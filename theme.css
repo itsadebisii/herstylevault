@@ -762,15 +762,6 @@ h1.page-title .h1-kw{display:block;font-family:var(--font-body);font-weight:500;
 
 /* ---------- phone layout: shorter, easier to scroll ---------- */
 @media (max-width:620px){
-  .svc-grid[data-view="1"]{max-width:none;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"]{display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:14px; align-items:start; padding:12px;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-media{grid-column:1; grid-row:1;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-body{grid-column:2; grid-row:1; min-width:0; gap:.35rem;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-toprow{flex-direction:column; align-items:flex-start; gap:.35rem;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-eyebrow{font-size:12px; letter-spacing:.1em;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .card-title{font-size:22px; line-height:1.15;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-desc{font-size:13px;}
-  .svc-grid[data-view="1"]>.vd-card[class*="tone-"] .vd-buy{font-size:13px; padding:.7rem .6rem; width:100%; text-align:center;}
   .cmp{min-width:0; font-size:13px;}
   .cmp th,.cmp td{padding:.55rem .3rem;}
   .cmp thead th{font-size:.98rem;}
@@ -1430,3 +1421,13 @@ html.vdm-open,html.vdm-open body{overflow:hidden;}
 
 .sr-steps.sr-three{grid-template-columns:repeat(3,1fr);}
 @media (max-width:820px){.sr-steps.sr-three{grid-template-columns:1fr;}}
+
+/* Services and packages use the same plain grid cards as Vault Digitals: one big card per row on a phone, two on a tablet, three or four on a computer */
+.svc-grid>.vd-card[class*="tone-"]{background:transparent !important; padding:0 !important; border:0 !important;}
+.svc-grid>.vd-card .kind-badge{align-self:flex-start;}
+@media (max-width:620px){
+  .svc-grid[data-view="1"]{max-width:none;}
+  .svc-grid[data-view="1"]>.vd-card{flex-basis:100%; max-width:420px;}
+}
+.svc-grid[data-view="4"] .vd-toprow{flex-direction:column; align-items:flex-start; gap:.45rem;}
+.svc-grid[data-view="4"] .vd-eyebrow{font-size:12px; letter-spacing:.1em;}

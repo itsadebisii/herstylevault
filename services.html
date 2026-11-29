@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=3ffaa8cd">
+<link rel="stylesheet" href="theme.css?v=f48c542f">
 </head>
 <body>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -56,11 +56,11 @@
   function setView(v, save){
     g.setAttribute('data-view', v);
     Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
-    if (save) { try { localStorage.setItem('hsvSvcView', v); } catch(e){} }
+    if (save) { try { localStorage.setItem('hsvSvcView2', v); } catch(e){} }
   }
   Array.prototype.forEach.call(btns, function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-v'), true); }); });
-  var start = phone ? '1' : '2';
-  try { var sv = localStorage.getItem('hsvSvcView'); if (!phone && ((sv === '1' || sv === '2') || (sv === '4' && wide))) start = sv; } catch(e){}
+  var start = phone ? '1' : (wide ? '4' : '2');
+  try { var sv = localStorage.getItem('hsvSvcView2'); if (!phone && ((sv === '1' || sv === '2') || (sv === '4' && wide))) start = sv; } catch(e){}
   setView(start, false);
 })();
 </script>
