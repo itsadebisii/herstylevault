@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=83aafbd2">
+<link rel="stylesheet" href="theme.css?v=d7a13f1f">
 </head>
 <body class="lbk-page">
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -124,8 +124,8 @@
       '<h3 class="lbk-h3">The colors</h3><div class="lbk-pal">' + ripple(i.colors) + '<ul class="lbk-cols">' + i.colors.map(function(c){ return '<li><b style="background:' + c[1] + '"></b>' + esc(c[0]) + '</li>'; }).join('') + '</ul></div>' +
       '<h3 class="lbk-h3">The pieces</h3><ul class="lbk-pieces' + (i.shop ? ' shoppable' : '') + '">' + (i.pieces || []).map(function(p){
         var hit = (i.shop || []).filter(function(x){ return x.name === p; })[0];
-        return '<li><span>' + esc(p) + '</span>' + (hit ? '<a class="lbk-hang" href="' + esc(hit.url) + '" target="_blank" rel="noopener noreferrer' + (hit.affiliate ? ' sponsored' : '') + '" aria-label="Get this piece: ' + esc(p) + ', opens in a new tab">' + HANGER + '</a>' : '') + '</li>'; }).join('') + '</ul>' +
-      (i.shop && i.shop.length ? '<p class="lbk-hangnote">' + HANGER + ' Tap a hanger to get that piece.</p>' : '') +
+        return '<li>' + (hit ? '<a class="lbk-piece" href="' + esc(hit.url) + '" target="_blank" rel="noopener noreferrer' + (hit.affiliate ? ' sponsored' : '') + '" aria-label="Get this piece: ' + esc(p) + ', opens in a new tab"><span>' + esc(p) + '</span><i aria-hidden="true">\u2192</i></a>' : '<span>' + esc(p) + '</span>') + '</li>'; }).join('') + '</ul>' +
+      (i.shop && i.shop.length ? '<p class="lbk-hangnote">Tap any piece to shop it.</p>' : '') +
       '<p class="lbk-stock">I rotate looks often, so a piece can sell out while a look is up. If one you love is gone, I can pull similar pieces for you in an <a href="service-occasion-edit.html">Occasion Edit</a>, or <a href="style11.html" data-style11>roll Style-11</a> for another look.</p>' +
       (i.why ? '<h3 class="lbk-h3">Why it works</h3><p class="lbk-why">' + esc(i.why) + '</p>' : '') +
       (i.wear ? '<h3 class="lbk-h3">Wear it to</h3><ul class="lbk-wear">' + i.wear.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
@@ -152,7 +152,7 @@
     var aff = i.shop.some(function(p){ return p.affiliate; });
     var m = document.createElement('div'); m.id = 'lbkShop'; m.className = 'lbk-shop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'lbkShopT');
     m.innerHTML = '<div class="lbk-shop-panel"><button type="button" class="lbk-shop-x" aria-label="Close">\u00d7</button><p class="lbk-shop-k">Shop the look</p><h2 id="lbkShopT" tabindex="-1">' + esc(i.title) + '</h2>' +
-      '<ul class="lbk-shop-list">' + i.shop.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a class="lbk-shop-get" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">' + HANGER + 'Get this piece' + (p.affiliate ? '*' : '') + '</a></li>'; }).join('') + '</ul>' +
+      '<ul class="lbk-shop-list">' + i.shop.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a class="lbk-shop-get" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get this piece' + (p.affiliate ? '*' : '') + '</a></li>'; }).join('') + '</ul>' +
       '<p class="lbk-shop-note">I rotate looks often, so a piece can sell out while a look is up. If one is gone, I can pull similar pieces in an <a href="service-occasion-edit.html">Occasion Edit</a>.' + (aff ? ' *Affiliate link.' : '') + '</p></div>';
     function close(){ m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); if (opener && opener.focus) opener.focus(); }
     function onKey(e){ if (e.key === 'Escape') close(); }
