@@ -1450,3 +1450,9 @@ html.vdm-open,html.vdm-open body{overflow:hidden;}
 .bk-steps{margin:0; padding:0 0 0 1.2rem; font-size:14.5px; line-height:1.5;}
 .bk-steps li{margin-bottom:.45rem;}
 .bk-steps b{font-weight:600;}
+
+/* styling sessions open / closed */
+html[data-sessions="closed"] [data-when="open"]{display:none !important;}
+html[data-sessions="open"] [data-when="closed"]{display:none !important;}
+.soon-banner{max-width:640px; margin:0 auto 1.6rem; padding:.8rem 1.1rem; text-align:center; font-size:14.5px; line-height:1.5; background:#F6EAE7; border:1px solid #EBD5D1; border-radius:4px;}
+.soon-banner a{color:var(--accent);}

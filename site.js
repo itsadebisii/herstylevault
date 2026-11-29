@@ -4,7 +4,12 @@ var HSV_ICONS = {
   bag: '<path d="M5.2 9h13.6l1 11.5H4.2L5.2 9Z"/><path d="M8.6 9V7.2a3.4 3.4 0 0 1 6.8 0V9"/>'
 };
 function hsvIcon(name, size){ return HSV_ICON_BASE.replace(/SIZE/g, size || 14) + HSV_ICONS[name] + '</svg>'; }
-var TICKER_ITEMS = ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping','Now Booking'];
+/* Styling sessions switch. false = the free consultation, the three packages and The Wardrobe Detox service show "opening soon" and send people to the waitlist.
+   true = booking works as before. Flip it when sessions open. (book.html and the report page's call-to-action also carry the closed wording.) */
+var HSV_SESSIONS_OPEN = false;
+function hsvWaitlistUrl(what){ return 'contact.html?topic=Booking%20or%20packages&note=' + encodeURIComponent('Please add me to the styling sessions waitlist' + (what ? ' (' + what + ')' : '') + '.'); }
+document.documentElement.setAttribute('data-sessions', HSV_SESSIONS_OPEN ? 'open' : 'closed');
+var TICKER_ITEMS = ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping', HSV_SESSIONS_OPEN ? 'Now Booking' : 'Digitals Available Now'];
 var TICKER_MARKS = ['hanger','bag','hanger','bag','hanger'];
 function tickerSet(hidden){
   return '<div class="ticker-set"' + (hidden ? ' aria-hidden="true"' : '') + '>' + TICKER_ITEMS.map(function(t,i){ return '<span class="ticker-item">' + t + '</span><span class="ticker-sep">' + hsvIcon(TICKER_MARKS[i], 15) + '</span>'; }).join('') + '</div>';
@@ -16,7 +21,7 @@ const NAV_HTML = `${TICKER_HTML}
 <a class="wordmark" href="index.html" aria-label="HerStyleVault home"><img class="wm-icon" src="images/brand/icon-header.png" alt="" width="58" height="33"><span class="wm-text"><span class="wm-her">Her</span>StyleVault</span></a>
 <ul class="nav-links" id="navLinks">
 <li class="has-dropdown"><a class="dd-label" href="book.html">Work With Me</a><div class="dropdown">
-<a href="book.html">Free Consultation</a>
+<a href="book.html">${HSV_SESSIONS_OPEN ? 'Free Consultation' : 'Styling Sessions (Opening Soon)'}</a>
 <a href="packages.html">Private Styling Packages</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
@@ -32,7 +37,7 @@ const NAV_HTML = `${TICKER_HTML}
 </ul>
 <div class="nav-right">
 <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-<a class="btn btn-primary" href="book.html">Book Now</a>
+<a class="btn btn-primary" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'shop.html'}">${HSV_SESSIONS_OPEN ? 'Book Now' : 'Shop Now'}</a>
 </div>
 </div>`;
 
@@ -212,9 +217,19 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('a[data-consult]');
   if (!b || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
   e.preventDefault(); e.stopImmediatePropagation();
+  if (!HSV_SESSIONS_OPEN) { location.href = hsvWaitlistUrl(); return; }
   if (b.getAttribute('data-consult') === 'choose') hsvChooser();
   else hsvOpenForm('yPeEjp', { source: (b.textContent || '').trim().slice(0, 60) });
 }, true);
+
+/* while sessions are closed, consultation and package buttons on any page say Join the Waitlist */
+document.addEventListener('DOMContentLoaded', function(){
+  if (HSV_SESSIONS_OPEN) return;
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-consult]'), function(a){
+    var t = (a.textContent || '').trim();
+    if (!/waitlist/i.test(t)) a.textContent = a.getAttribute('data-consult') === 'direct' ? 'Join the Styling Waitlist' : 'Join the Waitlist';
+  });
+});
 
 /* ===== Style report chooser =====
    Any link to the style report (its page or its quiz) first asks which of the three reports she wants, with a tiny description of each.
@@ -421,11 +436,13 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     wire();
   }
   function result(k, note){
-    var r = R[k], pk = /^(unlock|vault|reveal)$/.test(k);
+    var r = R[k], pk = /^(unlock|vault|reveal)$/.test(k), soon = !HSV_SESSIONS_OPEN && /^(unlock|vault|reveal|detox|consult)$/.test(k);
     box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>I would start here</h2><p class="hh-sub">A good fit for what you told me.</p>'
-      + '<div class="hh-res"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + '</i><p>' + esc(r.t) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</div>'
-      + '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : (k === 'coloring' ? 'See the coloring books' : 'See details')) + '</a>'
-      + (pk ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="book.html">Book a free call first</a>' : '')
+      + '<div class="hh-res"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' \u00b7 opening soon' : '') + '</i><p>' + esc(r.t) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '</div>'
+      + (soon
+        ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + (k !== 'consult' ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>' : '')
+        : '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : (k === 'coloring' ? 'See the coloring books' : 'See details')) + '</a>'
+          + (pk ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="book.html">Book a free call first</a>' : ''))
       + (r.u2 ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u2[1] + '">' + esc(r.u2[0]) + '</a>' : '')
       + '<br><button type="button" class="hh-link" data-restart>Start over</button>';
     box.querySelector('[data-restart]').addEventListener('click', function(){ A = {}; show('start'); });

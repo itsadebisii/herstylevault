@@ -162,6 +162,9 @@ function offerUrl(o){ return (o.kind === 'package' ? 'package-' : 'service-') + 
 
 /* The same card on the Packages, Services and Shop pages */
 var OFFER_TAG_NOTE = { 'the-unlock':'Starter', 'the-vault-edit':'Most Popular', 'the-full-reveal':'Premium' };
+/* While styling sessions are closed (HSV_SESSIONS_OPEN in site.js), packages and The Wardrobe Detox service show "opening soon" and a waitlist button */
+function offerClosed(o){ return typeof HSV_SESSIONS_OPEN !== 'undefined' && !HSV_SESSIONS_OPEN && (o.kind === 'package' || o.slug === 'the-wardrobe-detox'); }
+function offerWaitlistBtn(o, cls){ return '<a class="btn ' + (cls || 'btn-secondary') + ' vd-buy" href="' + hsvWaitlistUrl(o.name) + '">Join the Waitlist</a>'; }
 /* "Best if" drop box: the short bold label opens a few easy bullets (packages only) */
 function bestBox(o){
   if (!o.bestIf || !o.bestIf.length) return '';
@@ -174,10 +177,10 @@ function offerCard(o){
   var best = bestBox(o);
   return '<div class="vd-card tone-' + (o.tone || 'cream') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
     '<div class="vd-toprow"><p class="vd-eyebrow">' + (pkg ? (OFFER_TAG_NOTE[o.slug] || 'Private Styling Package') : o.tag) + '</p><a class="vd-peek" href="' + url + '">See more <i aria-hidden="true">\u2192</i></a></div>' +
-    '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time') + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '<p class="vd-desc">' + o.short + '</p>') +
+    '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (offerClosed(o) ? 'Opening soon' : (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time')) + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '<p class="vd-desc">' + o.short + '</p>') +
     '<p class="vd-prices"><span class="price">' + (pkg ? o.from + ' <small>/ package</small>' : 'From ' + o.from + (o.fromNote.indexOf('per person') > -1 ? ' <small>per person</small>' : '')) + '</span></p>' +
     (pkg ? '<p class="vd-desc">Free first-time consultation included</p>' : '') +
-    '<div class="vd-actions">' + (pkg
+    '<div class="vd-actions">' + (offerClosed(o) ? offerWaitlistBtn(o, o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') : pkg
       ? '<a class="btn ' + (o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') + ' vd-buy" href="book.html" data-consult="choose">Book ' + o.name + '</a>'
       : '<a class="btn btn-primary vd-buy book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a>') +
     '</div></div></div>';
