@@ -1818,3 +1818,9 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 }
 @media (max-width:1024px){ .crumb{text-align:center;} .vd-toprow{justify-content:center; gap:.8rem;} }
 @media (max-width:1024px){ .crumb{display:block; width:100%;} }
+
+/* Covers show whole: no cropping of the footer line at the bottom */
+.vd-cover.has-img{aspect-ratio:auto;}
+.vd-cover.has-img img{height:auto;}
+.dg-stage .vd-cover.has-img img{height:100%; object-fit:cover;}
+.vd-thumb .vd-cover.has-img img{height:auto;}
