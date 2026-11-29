@@ -231,9 +231,9 @@ var DIGITALS = [
     category: 'guides', status: 'live',
     buyLabel: 'Buy Now', /* the card button; it opens a small "which one?" chooser built from options below */
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wardrobe%20Detox%20Bundle%20updates%20are%20ready.' },
-    short: 'Declutter your closet your way: the 11-page Guide for the full reset, or the printable Quick Card for a quick one.',
+    short: 'Declutter your closet your way: the 11-page Guide, a printable Quick Card, a Workbook, a Shopping Planner, or all of it in the Complete Bundle.',
     headline: 'Reset your closet, <em>one zone at a time</em>',
-    lead: 'The Wardrobe Detox Bundle is the calm, step-by-step method I use to clear a closet without the overwhelm. Choose the 11-page Guide for the full zone-by-zone reset, or the printable Quick Card when you want the quick version.',
+    lead: 'The Wardrobe Detox Bundle is the calm, step-by-step method I use to clear a closet without the overwhelm. Choose the 11-page Guide for the full zone-by-zone reset, the Quick Card for the quick version, the Workbook and Shopping Planner for what comes next, or everything in the Complete Bundle.',
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
     options: [
@@ -318,9 +318,103 @@ var DIGITALS = [
         cta: { label: 'Buy the Quick Card', href: 'STRIPE_LINK_HERE' },
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
+      ,{
+        key: 'workbook', peek: ["Three printable pages", "Keepers, Outfit Builder, Gap Builder", "Built from your own closet"], label: 'Workbook', badge: '3 pages',
+        name: 'The Wardrobe Detox Workbook: Closet to Outfits',
+        headline: 'From closet to <em>outfits</em>',
+        lead: 'The Wardrobe Detox Workbook is three printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and note exactly what is missing so you only buy what completes your looks.',
+        status: 'coming-soon',
+        coverImage: 'images/digitals/detox-workbook-cover.jpg',
+        coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
+        previews: [
+          {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
+          {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: the Gap Builder and session prep list', locked:true}
+        ],
+        price: '$12.99', priceNote: 'one-time',
+        soonNote: 'Coming soon.',
+        steps: [
+          ['Check out once', 'No account and no subscription.'],
+          ['Download and print', 'Your 3-page PDF is ready the moment you pay.'],
+          ['Build your outfits', 'Fill in your Keepers, build your outfits, and list your gaps.']
+        ],
+        faqs: [
+          ['What is in the Workbook?', 'Three pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder: build ten outfits from what you kept. The Gap Builder: list what is missing, the outfit it completes and a budget, plus a bring-to-your-session list.'],
+          ['Do I need the Guide or the Quick Card first?', 'It works best after a detox, but you can use it on its own.'],
+          ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal include the Workbook.'],
+          ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
+          ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
+          ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
+        ],
+        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: build ten outfits one piece at a time', 'The Gap Builder: what is missing, the outfit it completes and a budget', 'A bring-to-your-session list'],
+        cta: { label: 'Buy the Workbook', href: 'STRIPE_LINK_HERE' },
+        meta: 'Instant PDF download · One-time payment · 3 pages'
+      }
+      ,{
+        key: 'planner', peek: ["Two printable pages", "Top 5 priority pieces and a store log", "Budget tracker for every trip"], label: 'Shopping Planner', badge: '2 pages',
+        name: 'The Wardrobe Detox Shopping Planner',
+        headline: 'Shop with a <em>plan</em>',
+        lead: 'The Wardrobe Detox Shopping Planner is two printable pages for shopping with purpose: your spending cap, your top five priority pieces, your stores and route, then a store log and budget tracker so you only buy what completes your outfits.',
+        status: 'coming-soon',
+        coverImage: 'images/digitals/detox-planner-cover.jpg',
+        coverSub: 'Plan · Shop · Track', coverTone: 'sage',
+        previews: [
+          {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
+          {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
+        ],
+        price: '$7.99', priceNote: 'one-time',
+        soonNote: 'Coming soon.',
+        steps: [
+          ['Check out once', 'No account and no subscription.'],
+          ['Download and print', 'Your 2-page PDF is ready the moment you pay.'],
+          ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
+        ],
+        faqs: [
+          ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces and your stores and route. Page 2, the Store Log: a Buy, Skip or Maybe log, a budget tracker, an after-trip checklist and notes.'],
+          ['Is this the same as a Guided Shopping Trip?', 'No. The Guided Shopping Trip is an in-person service with me. The Planner is the do-it-yourself printable.'],
+          ['Works for thrifting too?', 'Yes. It has a thrift tip and room to plan for tailoring.'],
+          ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
+          ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
+          ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
+        ],
+        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A store log with Buy, Skip or Maybe and a budget tracker'],
+        cta: { label: 'Buy the Planner', href: 'STRIPE_LINK_HERE' },
+        meta: 'Instant PDF download · One-time payment · 2 pages'
+      }
+      ,{
+        key: 'complete', peek: ["The Guide, Quick Card, Workbook and Planner", "Everything in the series", "Saves you money"], label: 'Complete Bundle', badge: '4 files',
+        name: 'The Complete Wardrobe Detox Bundle',
+        headline: 'Everything you need, <em>in one place</em>',
+        lead: 'The Complete Wardrobe Detox Bundle is the whole series: the 11-page Guide for the method, the Quick Card for detox day, the Workbook to turn what you kept into outfits, and the Shopping Planner to fill the gaps without overspending.',
+        status: 'coming-soon',
+        coverImage: 'images/digitals/detox-bundle-complete-cover.jpg',
+        coverSub: 'The whole series', coverTone: 'stone',
+        previews: [
+          {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front'},
+          {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
+          {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
+        ],
+        price: '$39.99', priceNote: 'one-time',
+        soonNote: 'Coming soon.',
+        steps: [
+          ['Check out once', 'No account and no subscription.'],
+          ['Download all four files', 'They are ready the moment you pay, each with its own download button.'],
+          ['Work through it in order', 'Read the Guide, do the detox with the Quick Card, build your outfits in the Workbook, then shop with the Planner.']
+        ],
+        faqs: [
+          ['What is in the Bundle?', 'The 11-page Wardrobe Detox Guide, the 2-page Quick Card, the 3-page Closet-to-Outfits Workbook and the 2-page Shopping Planner.'],
+          ['Is it cheaper than buying them separately?', 'Yes. The Bundle costs less than the four bought one by one.'],
+          ['Is this included with a package?', 'The Full Reveal includes the Guide, Quick Card and Workbook. The Vault Edit includes the Quick Card and Workbook.'],
+          ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
+          ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
+          ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
+        ],
+        includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 3-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner'],
+        cta: { label: 'Buy the Bundle', href: 'STRIPE_LINK_HERE' },
+        meta: 'Instant PDF downloads · One-time payment · 4 files'
+      }
     ],
     steps: [
-      ['Choose your version', 'The 11-page Guide or the printable Quick Card.'],
+      ['Choose your version', 'The Guide, the Quick Card, the Workbook, the Shopping Planner, or the Complete Bundle.'],
       ['Check out once', 'No account and no subscription. Your PDF is ready the moment you pay.'],
       ['Work at your pace', 'Do every zone in one day, or take one zone a day. About 45 minutes per zone, or a full afternoon for everything.']
     ],
