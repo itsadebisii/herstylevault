@@ -359,6 +359,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston, Northern MA and Southern NH).'},
     guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today.'},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
+    coloring: {n:'Our Coloring Books', p:'From $14.99', u:'vault-digitals.html#windown', t:'Check out our coloring books for now. Fashion and cocktail pages for slow evenings, to print or color on a tablet. More are on the way.'},
     consult:  {n:'A free consultation', p:'Free', u:'book.html', t:'A free 30-minute call for first-time clients. We talk it through and I recommend what fits.'}
   };
   var A = {};
@@ -377,7 +378,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
       ['Outfits for an event or trip', {r:'occasion'}], ['Outfits for a group trip or event', {r:'ensemble'}],
       ['A full style overhaul', {next:'where'}], ['A few new pieces that all work together', {r:'mini'}],
       ['Declutter and organize my closet', {next:'closet'}], ['Find my colors and body shape', {r:'report'}],
-      ['I am not sure', {r:'consult'}]]},
+      ['Something fun to color', {r:'coloring'}], ['I am not sure', {r:'consult'}]]},
     where: {q:'Do you want to meet in person or virtually?', o:[
       ['In person', {set:['where','person'], next:'focus'}], ['Virtual', {set:['where','virtual'], next:'focus'}], ['Either is fine', {set:['where','either'], next:'focus'}]]},
     focus: {q:'What should we focus on?', o:[
@@ -412,7 +413,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     var r = R[k], pk = /^(unlock|vault|reveal)$/.test(k);
     box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>I would start here</h2><p class="hh-sub">A good fit for what you told me.</p>'
       + '<div class="hh-res"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + '</i><p>' + esc(r.t) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</div>'
-      + '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : 'See details') + '</a>'
+      + '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : (k === 'coloring' ? 'See the coloring books' : 'See details')) + '</a>'
       + (pk ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="book.html">Book a free call first</a>' : '')
       + '<br><button type="button" class="hh-link" data-restart>Start over</button>';
     box.querySelector('[data-restart]').addEventListener('click', function(){ A = {}; show('start'); });
