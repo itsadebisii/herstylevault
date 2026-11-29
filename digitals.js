@@ -292,7 +292,12 @@ var DIGITALS = [
         lead: 'The Wardrobe Detox Quick Card is a two-sided page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a selling plan with a write-in sell list. Use it on its own, or right alongside the Guide.',
         status: 'coming-soon',
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
-        previews: [], /* add a blurred sneak peek here later: {src:'images/digitals/…jpg', alt:'…', locked:true} */
+        coverImage: 'images/digitals/quick-card-cover.jpg',
+        previews: [
+          {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
+          {src:'images/digitals/quick-card-back-blur.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
+        ],
+        price: '$9.99', priceNote: 'one-time',
         soonNote: 'Coming soon: the printable Quick Card for a quick reset.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
