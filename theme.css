@@ -1576,11 +1576,7 @@ html[data-sessions="open"] [data-when="closed"]{display:none !important;}
 
 /* cute waitlist card */
 .wait-card{display:flex; align-items:center; gap:1.2rem; max-width:760px; margin:0 auto 1.6rem; padding:1.1rem 1.4rem; background:#F6EAE7; border:1.5px solid #8B1226; border-radius:28px;}
-.wait-dots{position:relative; flex:none; width:74px; height:60px;}
-.wait-dots i{position:absolute; border-radius:50%; border:1.5px solid #8B1226;}
-.wait-dots i:nth-child(1){left:0; top:12px; width:34px; height:34px; background:#EBD5D1;}
-.wait-dots i:nth-child(2){left:22px; top:0; width:30px; height:30px; background:#E1E6DA;}
-.wait-dots i:nth-child(3){left:38px; top:24px; width:34px; height:34px; background:#7A1321;}
+.wait-hg{flex:none; width:74px; height:auto; display:block;}
 .wait-tx{flex:1; min-width:0;}
 .wait-tag{margin:0 0 .15rem; font:600 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:var(--accent);}
 .wait-card h3{margin:0 0 .2rem; font-family:var(--font-display); font-weight:500; font-size:1.5rem; line-height:1.1;}
@@ -1631,3 +1627,11 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 .sf-card .q-alt{font-size:14px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; padding:2px 6px;}
 .sf-band .cta-row{margin-top:2.6rem;}
 @media (prefers-reduced-motion:no-preference){.sf-card{transition:transform .2s ease;} .sf-card:hover{transform:translateY(-3px);}}
+
+/* Sound familiar cards hang from the brand hanger */
+.sf-grid{gap:56px 26px;}
+.sf-card{margin-top:34px; padding-top:34px; border-radius:26px;}
+.sf-card::after{display:none;}
+.sf-hg{position:absolute; top:-40px; left:50%; width:78px; height:auto; transform:translateX(-50%); display:block;}
+.sf-ico{display:none;}
+@media (min-width:900px){.sf-card:nth-child(2){margin-top:60px;}}
