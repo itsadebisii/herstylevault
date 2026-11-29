@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=d72e5784">
+<link rel="stylesheet" href="theme.css?v=d35c1cf6">
 </head>
 <body>
 <script>
@@ -201,18 +201,15 @@
 <h2 class="heading center" id="sfT">Sound <em>familiar?</em></h2>
 <p class="sub center sf-sub">Tap the one that sounds like you.</p>
 <div class="sf-grid">
-<article class="sf-card sf-rose"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
+<article class="sf-card"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
 <blockquote>&ldquo;I don&rsquo;t even know which colors and cuts actually work on me.&rdquo;</blockquote>
-<span class="sf-tag">Instant &middot; Style Reports from $25</span>
-<div class="q-go"><a class="btn btn-primary" href="digital-signature-style-report.html">Start with a Style Report &rarr;</a><a class="q-alt" href="package-unlock.html" data-when="open">Or try The Unlock</a></div></article>
-<article class="sf-card sf-sage"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
+<div class="q-go"><button type="button" class="btn btn-primary" data-try="colors">Try these</button></div></article>
+<article class="sf-card"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
 <blockquote>&ldquo;My closet is completely full and I still have nothing to wear.&rdquo;</blockquote>
-<span class="sf-tag" data-when="closed">Instant &middot; Detox Series from $8.99</span><span class="sf-tag" data-when="open">One-off &middot; Wardrobe Detox from $225</span>
-<div class="q-go"><a class="btn btn-primary" href="digital-wardrobe-detox-bundle.html" data-when="closed">Start with the Detox Series &rarr;</a><a class="btn btn-primary" href="service-wardrobe-detox.html" data-when="open">Start with The Wardrobe Detox &rarr;</a><a class="q-alt" href="service-mini-collection.html">Or try The Mini Collection</a></div></article>
-<article class="sf-card sf-sand"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
+<div class="q-go"><button type="button" class="btn btn-primary" data-try="closet">Try these</button></div></article>
+<article class="sf-card"><img class="sf-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">
 <blockquote>&ldquo;I have an event or a new chapter coming up and I want to feel ready.&rdquo;</blockquote>
-<span class="sf-tag">One-off &middot; Occasion Edit from $55</span>
-<div class="q-go"><a class="btn btn-primary" href="service-occasion-edit.html">Start with an Occasion Edit &rarr;</a><a class="q-alt" href="package-vault-edit.html" data-when="open">Or try The Vault Edit</a></div></article>
+<div class="q-go"><button type="button" class="btn btn-primary" data-try="event">Try these</button></div></article>
 </div>
 <div class="cta-row"><a class="btn btn-secondary" href="shop.html">Explore What We Offer</a></div>
 </section>
@@ -467,6 +464,46 @@ try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches&&v){v.remov
 function cur(){return Math.round(t.scrollLeft/Math.max(1,t.clientWidth));}
 t.addEventListener('scroll',function(){var i=cur();for(var k=0;k<d.length;k++)d[k].setAttribute('aria-current',k===i?'true':'false');},{passive:true});
 for(var k=0;k<d.length;k++)(function(i){d[i].addEventListener('click',function(){t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});});})(k);
+})();
+</script>
+<script>
+/* "Sound familiar?": each card opens a little "try these" pop-up tailored to that question */
+(function(){
+  var OPEN = typeof HSV_SESSIONS_OPEN !== 'undefined' && HSV_SESSIONS_OPEN;
+  var TRY = {
+    colors: { t: 'Try these for your colors and cuts', rows: [
+      ['Style Reports', 'Your color season, body shape and outfit formulas, in a PDF made for you.', 'from $25', 'digital-signature-style-report.html'],
+      ['Style-11', 'Free outfit ideas, picked for your plans.', 'free', 'style11.html'],
+      ['Her Style Suite', 'Shop real looks piece by piece.', 'free', 'her-style-suite.html']
+    ].concat(OPEN ? [['The Unlock', 'Three one-on-one sessions to find your style.', '$225', 'package-unlock.html']] : []) },
+    closet: { t: 'Try these for a full closet', rows: [
+      ['The Quick Card', 'A one-page reset to start your closet in an afternoon.', '$9.99', 'digital-wardrobe-detox-bundle.html?opt=checklist'],
+      ['The Complete Bundle', 'Guide, Quick Card, Workbook and Planner, plus the phone app.', '$47.99', 'digital-wardrobe-detox-bundle.html?opt=complete'],
+      ['The Mini Collection', 'A handful of pieces that do the work of a full closet.', 'from $240', 'service-mini-collection.html']
+    ].concat(OPEN ? [['The Wardrobe Detox', 'A full declutter, done with me in one sitting.', 'from $225', 'service-wardrobe-detox.html']] : []) },
+    event: { t: 'Try these for what\u2019s coming up', rows: [
+      ['The Occasion Edit', 'Outfits for the moment that matters, emailed as a PDF.', 'from $55', 'service-occasion-edit.html'],
+      ['The Ensemble', 'Getting dressed together, without the group-chat chaos.', 'from $95', 'service-ensemble.html'],
+      ['Style-11', 'Free outfit ideas for your plans.', 'free', 'style11.html']
+    ].concat(OPEN ? [['The Vault Edit', 'Four sessions to build a wardrobe for your new chapter.', '$400', 'package-vault-edit.html']] : []) }
+  };
+  var last = null;
+  function close(){ var m = document.getElementById('tryPop'); if (!m) return; m.parentNode.removeChild(m); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', key); if (last) last.focus(); }
+  function key(e){ if (e.key === 'Escape') close(); }
+  function open(k, btn){
+    var d = TRY[k]; if (!d) return; last = btn; close(); last = btn;
+    var m = document.createElement('div'); m.id = 'tryPop'; m.className = 'try-pop';
+    m.innerHTML = '<div class="try-box" role="dialog" aria-modal="true" aria-labelledby="tryT"><button type="button" class="try-x" aria-label="Close">&times;</button>'
+      + '<img class="try-hg" src="images/brand/icon-header.png" width="78" height="44" alt="">'
+      + '<p class="try-k">Try these</p><h3 id="tryT">' + d.t.replace(/^Try these /, '').replace(/^./, function(c){ return c.toUpperCase(); }) + '</h3>'
+      + '<ul class="try-list">' + d.rows.map(function(r){ return '<li><a href="' + r[3] + '"><span class="try-n"><b>' + r[0] + '</b><i>' + r[1] + '</i></span><span class="try-p">' + r[2] + '</span></a></li>'; }).join('') + '</ul>'
+      + '<a class="try-more" href="shop.html">See everything in the shop &rarr;</a></div>';
+    document.body.appendChild(m); document.documentElement.style.overflow = 'hidden';
+    m.addEventListener('click', function(e){ if (e.target === m || e.target.closest('.try-x')) close(); });
+    document.addEventListener('keydown', key);
+    m.querySelector('.try-x').focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-try]'), function(b){ b.addEventListener('click', function(){ open(b.getAttribute('data-try'), b); }); });
 })();
 </script>
 <script src="arrows.js?v=ad91749e"></script>

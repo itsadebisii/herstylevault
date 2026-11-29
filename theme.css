@@ -1635,3 +1635,23 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 .sf-hg{position:absolute; top:-40px; left:50%; width:78px; height:auto; transform:translateX(-50%); display:block;}
 .sf-ico{display:none;}
 @media (min-width:900px){.sf-card:nth-child(2){margin-top:60px;}}
+
+/* Sound familiar: see-through cards + "Try these" pop-up */
+.sf-card,.sf-rose,.sf-sage,.sf-sand{background:transparent; --edge:#8B1226; border:1.5px solid #8B1226; box-shadow:none;}
+.sf-card .q-go{margin-top:6px;}
+.try-pop{position:fixed; inset:0; z-index:6000; display:flex; align-items:center; justify-content:center; padding:56px 16px 16px; background:rgba(24,23,22,.45); animation:tryFade .2s ease;}
+.try-box{position:relative; width:100%; max-width:440px; background:#FAF9F6; border:1.5px solid #8B1226; border-radius:28px; padding:44px 22px 20px; text-align:center; box-shadow:0 30px 60px -30px rgba(24,23,22,.7); animation:tryPop .28s cubic-bezier(.2,1.2,.4,1);}
+.try-hg{position:absolute; top:-30px; left:50%; width:78px; height:auto; transform:translateX(-50%);}
+.try-x{position:absolute; top:10px; right:12px; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:#181716; font-size:26px; line-height:1; cursor:pointer;}
+.try-k{margin:0 0 4px; font:600 11px var(--font-body); letter-spacing:.2em; text-transform:uppercase; color:#8B1226;}
+.try-box h3{margin:0 0 16px; font-family:var(--font-display); font-weight:500; font-size:27px; line-height:1.15;}
+.try-list{list-style:none; margin:0 0 12px; padding:2px; display:grid; gap:10px; max-height:calc(100vh - 290px); overflow:auto;}
+.try-list a{display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; padding:12px 14px; border:1.5px solid #E1D6D2; border-radius:20px; color:#181716; text-decoration:none; background:#fff; transition:border-color .15s ease, transform .15s ease;}
+.try-list a:hover,.try-list a:focus-visible{border-color:#8B1226; transform:translateY(-1px);}
+.try-n b{display:block; font-family:var(--font-display); font-weight:600; font-size:19px; line-height:1.15;}
+.try-n i{display:block; font-style:normal; font-size:13px; line-height:1.4; color:#5E5A54; margin-top:2px;}
+.try-p{flex:none; padding:4px 10px; border-radius:999px; background:#F6EAE7; color:#7A1321; font:600 12px var(--font-body); white-space:nowrap;}
+.try-more{display:inline-block; margin-top:2px; font-size:14px; color:#7A1321; text-underline-offset:3px;}
+@keyframes tryFade{from{opacity:0}to{opacity:1}}
+@keyframes tryPop{from{opacity:0; transform:translateY(14px) scale(.95)}to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){.try-pop,.try-box{animation:none;}}
