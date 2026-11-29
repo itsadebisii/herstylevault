@@ -3,7 +3,7 @@
 /* art = the line drawings on the cover picture (see offers-art.js). Add or change them freely. */
 var OFFERS = [
   {
-    slug: 'the-unlock', sessions: [['Session 1','Up to 1 hour · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want fresh outfits from your own closet, plus a targeted shopping list.', tone: 'cream', coverImage: 'images/offers/the-unlock.jpg', art: ['blazer'], kind: 'package', name: 'The Unlock', tag: 'Private Styling Package',
+    slug: 'the-unlock', sessions: [['Session 1','Up to 1 hour · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · final review &amp; approval · in person or virtual']], bestIf: ['You want fresh outfits from your own closet', 'You would like a targeted shopping list'], tone: 'cream', coverImage: 'images/offers/the-unlock.jpg', art: ['blazer'], kind: 'package', name: 'The Unlock', tag: 'Private Styling Package',
     from: '$225', fromNote: '/ package', meta: '3 sessions + free first-time consultation',
     short: '3 sessions, 5 complete outfit builds',
     headline: 'Find your style identity, <em>unlocked</em>',
@@ -25,7 +25,7 @@ var OFFERS = [
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
   {
-    slug: 'the-vault-edit', sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want a deeper refresh: 7 outfits plus the Wardrobe Detox Quick Card and Wardrobe Detox Workbook to help you clear your closet and build from what you keep.', tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
+    slug: 'the-vault-edit', sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], bestIf: ['You want a deeper refresh with 7 outfits', 'You want to clear your closet first, with the Quick Card and Workbook', 'You want to build from what you keep'], tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
     from: '$400', fromNote: '/ package', meta: '4 sessions + free first-time consultation',
     short: '4 sessions, 7 complete outfit builds',
     headline: 'Build a wardrobe with <em>purpose</em>',
@@ -46,7 +46,7 @@ var OFFERS = [
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
   {
-    slug: 'the-full-reveal', sessions: [['Session 1','Up to 2 hours · in person · the breakdown, closet audit, first 3 outfits &amp; planning'],['Sessions 2-4','Up to 2-3 hours each · in-person shopping trips'],['Session 5','Up to 1 hour · in person · The Reveal: trying on every final look together']], best: 'Best if you want a full closet overhaul with in-person shopping trips (in person only).', tone: 'wine', coverImage: 'images/offers/the-full-reveal.jpg', art: ['dressBelted','heel','bag'], kind: 'package', name: 'The Full Reveal', tag: 'Private Styling Package · Premium',
+    slug: 'the-full-reveal', sessions: [['Session 1','Up to 2 hours · in person · the breakdown, closet audit, first 3 outfits &amp; planning'],['Sessions 2-4','Up to 2-3 hours each · in-person shopping trips'],['Session 5','Up to 1 hour · in person · The Reveal: trying on every final look together']], bestIf: ['You want a full closet overhaul', 'You want shopping trips together', 'You are able to meet in person (in person only)'], tone: 'wine', coverImage: 'images/offers/the-full-reveal.jpg', art: ['dressBelted','heel','bag'], kind: 'package', name: 'The Full Reveal', tag: 'Private Styling Package · Premium',
     from: '$950', fromNote: '/ package · founding client rate', meta: '5 sessions + free first-time consultation',
     short: '5 sessions, 10 outfits, in-person shopping trips',
     headline: 'The full overhaul, <em>in person</em>',
@@ -162,11 +162,16 @@ function offerUrl(o){ return (o.kind === 'package' ? 'package-' : 'service-') + 
 
 /* The same card on the Packages, Services and Shop pages */
 var OFFER_TAG_NOTE = { 'the-unlock':'Starter', 'the-vault-edit':'Most Popular', 'the-full-reveal':'Premium' };
+/* "Best if" drop box: the short bold label opens a few easy bullets (packages only) */
+function bestBox(o){
+  if (!o.bestIf || !o.bestIf.length) return '';
+  return '<details class="best-box"><summary><b>Best if</b><span class="best-plus" aria-hidden="true"></span></summary><ul>' + o.bestIf.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></details>';
+}
 function offerCard(o){
   function plain(t){ return String(t).replace(/<[^>]*>/g, ''); }
   var url = offerUrl(o), pkg = o.kind === 'package';
   var cover = '<div class="vd-cover has-img"><img src="' + o.coverImage + '" alt="' + plain(o.name) + ' cover" loading="lazy"></div>';
-  var best = o.best ? '<p class="vd-desc"><b>' + o.best.split(' ').slice(0, 2).join(' ') + '</b> ' + o.best.split(' ').slice(2).join(' ') + '</p>' : '';
+  var best = bestBox(o);
   return '<div class="vd-card tone-' + (o.tone || 'cream') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
     '<div class="vd-toprow"><p class="vd-eyebrow">' + (pkg ? (OFFER_TAG_NOTE[o.slug] || 'Private Styling Package') : o.tag) + '</p><a class="vd-peek" href="' + url + '">See more <i aria-hidden="true">\u2192</i></a></div>' +
     '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time') + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '') + '<p class="vd-desc">' + o.short + '</p>' +

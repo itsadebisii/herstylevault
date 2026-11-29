@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=f48c542f">
+<link rel="stylesheet" href="theme.css?v=df15a1c8">
 </head>
 <body>
 <header class="site">
@@ -195,7 +195,7 @@
 <div class="pkg-card tone-cream">
 <div class="pkg-tag">Starter</div>
 <div class="pkg-name">The Unlock</div>
-<p class="pkg-best">Best if you want fresh outfits from your own closet, plus a targeted shopping list.</p>
+<details class="best-box"><summary><b>Best if</b><span class="best-plus" aria-hidden="true"></span></summary><ul><li>You want fresh outfits from your own closet</li><li>You would like a targeted shopping list</li></ul></details>
 <div class="price">$225 <span>/ package</span></div>
 <div class="pkg-sessions">3 Sessions + Free First-Time Consultation</div>
 <div class="pkg-options">
@@ -209,7 +209,7 @@
 <div class="pkg-card tone-blush featured">
 <div class="pkg-tag">Most Popular</div>
 <div class="pkg-name">The Vault Edit</div>
-<p class="pkg-best">Best if you want a deeper refresh: 7 outfits plus the Wardrobe Detox Quick Card and Workbook to help you clear your closet.</p>
+<details class="best-box"><summary><b>Best if</b><span class="best-plus" aria-hidden="true"></span></summary><ul><li>You want a deeper refresh with 7 outfits</li><li>You want to clear your closet first, with the Quick Card and Workbook</li><li>You want to build from what you keep</li></ul></details>
 <div class="price">$400 <span>/ package</span></div>
 <div class="pkg-sessions">4 Sessions + Free First-Time Consultation</div>
 <div class="pkg-options">
@@ -223,7 +223,7 @@
 <div class="pkg-card tone-wine">
 <div class="pkg-tag">Premium</div>
 <div class="pkg-name">The Full Reveal</div>
-<p class="pkg-best">Best if you want a full closet overhaul with in-person shopping trips (in person only).</p>
+<details class="best-box"><summary><b>Best if</b><span class="best-plus" aria-hidden="true"></span></summary><ul><li>You want a full closet overhaul</li><li>You want shopping trips together</li><li>You are able to meet in person (in person only)</li></ul></details>
 <div class="price">$950 <span>/ package · founding client rate</span></div>
 <div class="pkg-sessions">5 Sessions + Free First-Time Consultation</div>
 <div class="pkg-options">
@@ -370,7 +370,7 @@ function closePromoPopup(){
   try { sessionStorage.setItem('hsv_promo_dismissed','1'); } catch(e) {}
 }
 </script>
-<script src="site.js?v=13668ba9"></script>
+<script src="site.js?v=cdd63a68"></script>
 <script>
 (function(){
   var g = document.querySelector('.pkg-grid'); if (!g) return;
