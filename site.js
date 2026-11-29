@@ -226,6 +226,14 @@ document.addEventListener('click', function(e){
 /* while sessions are closed, consultation and package buttons on any page say Join the Waitlist */
 document.addEventListener('DOMContentLoaded', function(){
   if (HSV_SESSIONS_OPEN) return;
+  /* links that say Book a free consultation (not the menu) now say Join the waitlist, since they land on the waitlist page */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="book.html"]'), function(a){
+    if (a.closest('.nav-mount, header, .dropdown')) return;
+    var t = (a.textContent || '').trim();
+    if (/waitlist/i.test(t) || !/consult|book now|book your|book a/i.test(t) || a.children.length) return;
+    var low = t.charAt(0) === t.charAt(0).toLowerCase();
+    a.textContent = /book now/i.test(t) ? t.replace(/book now/i, 'Join the Waitlist') : (low ? 'join the styling waitlist' : 'Join the Styling Waitlist');
+  });
   if (HSV_WAITLIST_TALLY) Array.prototype.forEach.call(document.querySelectorAll('a[data-waitlist]'), function(a){ a.href = hsvWaitlistUrl(); });
   Array.prototype.forEach.call(document.querySelectorAll('a[data-consult]'), function(a){
     var t = (a.textContent || '').trim();
