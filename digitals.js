@@ -224,16 +224,16 @@ var DIGITALS = [
   },
   {
     slug: 'wardrobe-detox-bundle',
-    seoName: 'The Wardrobe Detox Bundle', seoTitle: 'Wardrobe Detox Bundle: Guide & Checklist | HerStyleVault', seoDesc: 'Declutter your closet with the 11-page Wardrobe Detox Guide for $28.99. A calm, zone-by-zone method you can start today. One-page Checklist coming soon.',
+    seoName: 'The Wardrobe Detox Bundle', seoTitle: 'Wardrobe Detox Bundle: Guide & Quick Card | HerStyleVault', seoDesc: 'Declutter your closet with the 11-page Wardrobe Detox Guide for $28.99. A calm, zone-by-zone method you can start today. Printable Quick Card coming soon.',
     name: 'The Wardrobe Detox Bundle',
     eyebrow: 'Wardrobe Detox Bundle',
     cardCover: 'images/digitals/detox-bundle-cover.jpg', /* the cover shown on the shop cards before someone clicks in; the details page shows each option's own cover */
     category: 'guides', status: 'live',
     buyLabel: 'Buy Now', /* the card button; it opens a small "which one?" chooser built from options below */
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wardrobe%20Detox%20Bundle%20updates%20are%20ready.' },
-    short: 'Declutter your closet your way: the 11-page Guide for the full reset, or the one-page Checklist for a quick one.',
+    short: 'Declutter your closet your way: the 11-page Guide for the full reset, or the printable Quick Card for a quick one.',
     headline: 'Reset your closet, <em>one zone at a time</em>',
-    lead: 'The Wardrobe Detox Bundle is the calm, step-by-step method I use to clear a closet without the overwhelm. Choose the 11-page Guide for the full zone-by-zone reset, or the one-page Checklist when you want the quick version.',
+    lead: 'The Wardrobe Detox Bundle is the calm, step-by-step method I use to clear a closet without the overwhelm. Choose the 11-page Guide for the full zone-by-zone reset, or the printable Quick Card when you want the quick version.',
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
     options: [
@@ -262,9 +262,9 @@ var DIGITALS = [
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
           ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
           ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
-          ['Is this included with a package?', 'The Full Reveal includes the whole Wardrobe Detox Bundle, the Guide and the Checklist. The Vault Edit includes the Checklist.'],
+          ['Is this included with a package?', 'The Full Reveal includes the whole Wardrobe Detox Bundle, the Guide and the Quick Card. The Vault Edit includes the Quick Card.'],
           ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Guide is the do-it-yourself version.'],
-          ['What is the difference between the Guide and the Checklist?', 'The Guide teaches the whole method, with the reasoning, storage picks and a selling plan. The Checklist is a single page you tick off while you work.'],
+          ['What is the difference between the Guide and the Quick Card?', 'The Guide teaches the whole method, with the reasoning, storage picks and a selling plan. The Quick Card is a two-sided page you tick off while you work.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: [
@@ -286,45 +286,45 @@ var DIGITALS = [
         meta: 'Instant PDF download · One-time payment · 11 pages'
       },
       {
-        key: 'checklist', peek: ["One printable page", "3 zones + Keep, Sell, Donate", "A scoreboard for your wins"], label: 'Checklist', badge: '1 page',
-        name: 'The Wardrobe Detox Checklist',
+        key: 'checklist', peek: ["Two printable sides", "3 zones + Keep, Sell, Donate", "A write-in sell list"], label: 'Quick Card', badge: '2 sides',
+        name: 'The Wardrobe Detox Quick Card',
         headline: 'Detox your closet, <em>in one sitting</em>',
-        lead: 'The Wardrobe Detox Checklist is one page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a scoreboard for your wins. Use it on its own, or right alongside the Guide.',
+        lead: 'The Wardrobe Detox Quick Card is a two-sided page you print and tick off while you work: three zones, the Keep, Sell, Donate check, and a selling plan with a write-in sell list. Use it on its own, or right alongside the Guide.',
         status: 'coming-soon',
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         previews: [], /* add a blurred sneak peek here later: {src:'images/digitals/…jpg', alt:'…', locked:true} */
-        soonNote: 'Coming soon: the one-page Checklist for a quick reset.',
+        soonNote: 'Coming soon: the printable Quick Card for a quick reset.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
-          ['Download and print', 'Your one-page PDF is ready the moment you pay. Print it on regular letter paper, or use it on your phone or tablet.'],
-          ['Tick it off as you go', 'Work through the three zones, use the Keep, Sell, Donate check, and fill in your scoreboard as you finish.']
+          ['Download and print', 'Your two-page PDF is ready the moment you pay. Print it double-sided on letter paper or cardstock, or use it on your phone or tablet.'],
+          ['Tick it off as you go', 'Work through the three zones, use the Keep, Sell, Donate check, and fill in your sell list as you go.']
         ],
         faqs: [
-          ['What is the Checklist?', 'One page you print and tick off while you work: three zones with the key steps for each, the Keep, Sell, Donate quick check, a scoreboard for what you keep, sell and donate, and a short list for the pieces you are missing.'],
-          ['Do I need the Guide too?', 'No. The Checklist works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
+          ['What is the Quick Card?', 'Two sides you print and tick off while you work. The front has your prep list, the Golden Rule, a quick check and the three zones with the key steps for each. The back has the selling workflow, where to sell, the bag and box labels, a write-in sell list and a few habits to keep your closet clear.'],
+          ['Do I need the Guide too?', 'No. The Quick Card works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
           ['How long does it take?', 'It is built for one sitting. Plan on about 45 minutes per zone, or a full afternoon to do all three.'],
-          ['Can I use it more than once?', 'Yes. Print as many copies as you like for yourself and reset your closet again every season.'],
+          ['Can I use it more than once?', 'Yes. Print as many copies as you like for yourself, on cardstock or in a laminating pouch if you want to reuse it, and reset your closet again every season.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
-          ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal both include the Checklist, and The Full Reveal includes the Guide too. You can also buy the Checklist on its own.'],
-          ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Checklist is the do-it-yourself version.'],
+          ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal both include the Quick Card, and The Full Reveal includes the Guide too. You can also buy the Quick Card on its own.'],
+          ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Quick Card is the do-it-yourself version.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['One printable page you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A scoreboard for what you keep, sell and donate', 'A short list for the pieces you are missing, so you only buy what completes your outfits', 'Works on its own or right alongside the Guide'],
-        cta: { label: 'Buy the Checklist', href: 'STRIPE_LINK_HERE' },
-        meta: 'Instant PDF download · One-time payment · 1 page'
+        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide'],
+        cta: { label: 'Buy the Quick Card', href: 'STRIPE_LINK_HERE' },
+        meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
     ],
     steps: [
-      ['Choose your version', 'The 11-page Guide or the one-page Checklist.'],
+      ['Choose your version', 'The 11-page Guide or the printable Quick Card.'],
       ['Check out once', 'No account and no subscription. Your PDF is ready the moment you pay.'],
       ['Work at your pace', 'Do every zone in one day, or take one zone a day. About 45 minutes per zone, or a full afternoon for everything.']
     ],
     faqs: [
-      ['What is the difference between the Guide and the Checklist?', 'The Guide is the full 11-page method with the reasoning, checklists, storage picks and a selling plan. The Checklist is the one-page quick version.'],
+      ['What is the difference between the Guide and the Quick Card?', 'The Guide is the full 11-page method with the reasoning, checklists, storage picks and a selling plan. The Quick Card is the two-sided quick version.'],
       ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
       ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
       ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
-      ['Is this included with a package?', 'The Full Reveal includes the whole Wardrobe Detox Bundle, the Guide and the Checklist. The Vault Edit includes the Checklist.'],
+      ['Is this included with a package?', 'The Full Reveal includes the whole Wardrobe Detox Bundle, the Guide and the Quick Card. The Vault Edit includes the Quick Card.'],
       ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Bundle is the do-it-yourself version.'],
       ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
     ],
