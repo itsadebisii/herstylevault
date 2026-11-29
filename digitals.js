@@ -334,7 +334,7 @@ var DIGITALS = [
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
-          ['Download and print', 'Your 3-page PDF is ready the moment you pay.'],
+          ['Download and print', 'Your PDF is ready the moment you pay. It opens with a cover and a Start Here page, then your 3 pages.'],
           ['Build your outfits', 'Fill in your Keepers, build your outfits, and list your gaps.']
         ],
         faqs: [
@@ -365,7 +365,7 @@ var DIGITALS = [
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
-          ['Download and print', 'Your 2-page PDF is ready the moment you pay.'],
+          ['Download and print', 'Your PDF is ready the moment you pay. It opens with a cover and a Start Here page, then your 2 pages.'],
           ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
         ],
         faqs: [
