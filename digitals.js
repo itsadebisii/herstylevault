@@ -319,10 +319,10 @@ var DIGITALS = [
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
       ,{
-        key: 'workbook', peek: ["Three printable pages", "Keepers, Outfit Builder, Close the Gaps", "Built from your own closet"], label: 'Workbook', badge: '3 pages',
+        key: 'workbook', peek: ["Four printable pages", "Keepers, Outfit Builder, Close the Gaps", "Built from your own closet"], label: 'Workbook', badge: '4 pages',
         name: 'The Wardrobe Detox Workbook: Closet to Outfits',
         headline: 'From closet to <em>outfits</em>',
-        lead: 'The Wardrobe Detox Workbook is three printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and decide how to close each gap so you only buy what completes your looks.',
+        lead: 'The Wardrobe Detox Workbook is four printable pages for what comes after the detox: list what you kept and your top three favorites, build outfits from them, and decide how to close each gap so you only buy what completes your looks.',
         status: 'live',
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
@@ -334,20 +334,20 @@ var DIGITALS = [
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
-          ['Download and print', 'Your PDF is ready the moment you pay. It opens with a cover and a Start Here page, then your 3 pages.'],
+          ['Download and print', 'Your PDF is ready the moment you pay. It opens with a cover and a Start Here page, then your 4 pages.'],
           ['Build your outfits', 'Fill in your Keepers, build your outfits, and close your gaps.']
         ],
         faqs: [
-          ['What is in the Workbook?', 'Three pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder: build ten outfits from what you kept. Close the Gaps: for each unfinished outfit, decide whether to use what you own, alter it, borrow, thrift or buy, with a max budget for each.'],
+          ['What is in the Workbook?', 'Four pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder (two pages): pick the occasion with a tick, then fill in each piece with room to write, for ten outfits built from what you kept. Close the Gaps: for each unfinished outfit, decide whether to use what you own, alter it, borrow, thrift or buy, with a max budget for each.'],
           ['Do I need the Guide or the Quick Card first?', 'It works best after a detox, but you can use it on its own.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal include the Workbook.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: build ten outfits one piece at a time', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need'],
+        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: ten outfits over two pages, with tick-boxes for the occasion and room to write each piece', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need'],
         cta: { label: 'Buy the Workbook', href: 'https://buy.stripe.com/00w8wQ9bTe947HS9SV7kc0b' },
-        meta: 'Instant PDF download · One-time payment · 3 pages'
+        meta: 'Instant PDF download · One-time payment · 4 pages'
       }
       ,{
         key: 'planner', peek: ["Two printable pages", "Top 5 priority pieces and a store log", "Budget tracker for every trip"], label: 'Shopping Planner', badge: '2 pages',
