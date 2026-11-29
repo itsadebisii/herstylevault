@@ -224,6 +224,7 @@ var DIGITALS = [
   },
   {
     slug: 'wardrobe-detox-bundle',
+    series: { img: 'images/digitals/detox-series-overview.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
     seoName: 'The Wardrobe Detox Bundle', seoTitle: 'Wardrobe Detox Bundle: Guide & Quick Card | HerStyleVault', seoDesc: 'Declutter your closet with the 11-page Wardrobe Detox Guide for $28.99. A calm, zone-by-zone method you can start today. Printable Quick Card coming soon.',
     name: 'The Wardrobe Detox Bundle',
     eyebrow: 'Wardrobe Detox Bundle',
@@ -369,7 +370,7 @@ var DIGITALS = [
           ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
         ],
         faqs: [
-          ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces (start with the pieces you marked Buy in the Workbook) and your stores and route. Page 2, the Store Log: a Buy, Skip or Maybe log, a budget tracker, an after-trip checklist and notes.'],
+          ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces (tick each one when you find it) and your stores and route. Page 2, the Store Log: one quick line per piece, with tick-bubbles for the store and Buy, Maybe or Skip, plus a budget tracker, an after-trip checklist and notes.'],
           ['Is this included with a package?', 'Yes. The Full Reveal includes the Shopping Planner, to use on your three guided shopping trips.'],
           ['Is this the same as a Guided Shopping Trip?', 'No. The Guided Shopping Trip is an in-person service with me. The Planner is the do-it-yourself printable.'],
           ['Works for thrifting too?', 'Yes. It has a thrift tip and room to plan for tailoring.'],
@@ -377,7 +378,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A store log with Buy, Skip or Maybe and a budget tracker'],
+        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A quick-tick store log: pick the store, tick Buy, Maybe or Skip, jot the price'],
         cta: { label: 'Buy the Planner', href: 'https://buy.stripe.com/aFa14o4VDaWSbY86GJ7kc0a' },
         meta: 'Instant PDF download · One-time payment · 2 pages'
       }

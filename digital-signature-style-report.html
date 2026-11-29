@@ -28,7 +28,7 @@
 <script src="site.js?v=13668ba9"></script>
 <script src="tiers.js"></script>
 <script>window.HSV_SLUG = "signature-style-report";</script>
-<script src="digitals.js?v=384744a7"></script>
+<script src="digitals.js?v=659fe54c"></script>
 <script>
 (function(){
   var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false;
@@ -78,6 +78,7 @@
     if (list(view.includes)) acc.push(item('What\u2019s Inside', '<ul class="dg-list">' + view.includes.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul>'));
     if (list(view.steps)) acc.push(item('How It Works', '<ol class="dg-ol">' + view.steps.map(function(s){ return '<li><b>' + s[0] + '.</b> ' + s[1] + '</li>'; }).join('') + '</ol>'));
     if (list(view.trust)) acc.push(item('Why It\u2019s Different', view.trust.map(function(t){ return '<p><b>' + t[0] + '.</b> ' + t[1] + '</p>'; }).join('')));
+    if (p.series) acc.push(item('How the Series Fits Together', '<img src="' + p.series.img + '" alt="' + p.series.alt + '" loading="lazy" style="width:100%;max-width:440px;border-radius:12px;border:1px solid rgba(0,0,0,.08);display:block;margin:.2rem 0 .9rem"><p style="margin:0"><a href="' + p.series.pdf + '" download>Download the 1-page overview (PDF)</a></p>'));
     if (list(view.faqs)) acc.push(item('FAQs', view.faqs.map(function(f){ return '<div class="dg-qa"><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
 
     /* the small label above the title and the keyword line under it can be the same words: show it once */
