@@ -22,9 +22,8 @@ const NAV_HTML = `${TICKER_HTML}
 <div class="nav-inner">
 <a class="wordmark" href="index.html" aria-label="HerStyleVault home"><img class="wm-icon" src="images/brand/icon-header.png" alt="" width="58" height="33"><span class="wm-text"><span class="wm-her">Her</span>StyleVault</span></a>
 <ul class="nav-links" id="navLinks">
-<li class="has-dropdown"><a class="dd-label" href="book.html">Work With Me</a><div class="dropdown">
-<a href="book.html">${HSV_SESSIONS_OPEN ? 'Free Consultation' : 'Styling Sessions (Opening Soon)'}</a>
-<a href="packages.html">Private Styling Packages</a>
+<li class="has-dropdown"><a class="dd-label" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'packages.html'}">Work With Me</a><div class="dropdown">
+${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">Coming soon</em>'}</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
 <li><a href="her-style-suite.html">Her Style Suite</a></li>
@@ -435,17 +434,19 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     + '#hsvHelper .hh-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;}#hsvHelper .hh-rail::-webkit-scrollbar{display:none;}'
     + '#hsvHelper .hh-card{flex:0 0 84%;scroll-snap-align:center;background:#fff;border:1.5px solid #8B1226;border-radius:26px;padding:18px 18px 16px;box-shadow:0 14px 26px -22px rgba(24,23,22,.6);animation:hhPop .35s ease both;}'
     + '#hsvHelper .hh-card.soon{background:#F6EAE7;}#hsvHelper .hh-card b{font:500 22px/1.15 var(--font-display,serif);display:block;}#hsvHelper .hh-card i{display:inline-block;margin:6px 0 4px;font-style:normal;color:#7A1321;font-weight:600;font-size:13.5px;}#hsvHelper .hh-card p{font-size:14px;line-height:1.5;margin:6px 0 0;}'
+    + '#hsvHelper .hh-not{margin:10px 0 0;}#hsvHelper .hh-not .hh-link{font-size:12.5px;}'
     + '@keyframes hhPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#hsvHelper .hh-card{animation:none;}}'
     + '#hsvHelper .hh-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 6px;}#hsvHelper .hh-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#D8D2C8;cursor:pointer;}#hsvHelper .hh-dots button.on{background:#7A1321;width:20px;border-radius:6px;}'
     + '#hsvHelper .hh-nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;}#hsvHelper .hh-nav button.hh-arrow{border:1.5px solid #7A1321;background:#fff;color:#7A1321;border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1;cursor:pointer;}#hsvHelper .hh-nav button:disabled{opacity:.3;cursor:default;}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  function lbl(){ return window.innerWidth <= 620 ? 'Help me choose' : 'Not sure where to start?'; }
+  function lbl(){ return 'Not sure where to start?'; }
   var btn = document.createElement('button'); btn.id = 'hsvHelperBtn'; btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = lbl();
   var box = document.createElement('div'); box.id = 'hsvHelper'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Help me choose');
   document.body.appendChild(box); document.body.appendChild(btn);
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   function head(h, sub){ return '<button type="button" class="hh-x" aria-label="Close">\u00d7</button><h2>' + h + '</h2><p class="hh-sub">' + sub + '</p>'; }
   function show(){
+    SHOWP = false;
     var n = NEEDS.filter(function(x){ return SEL[x.k]; }).length;
     box.className = 'hh-bub';
     box.innerHTML = head('What do you need help with?', 'Tap every bubble that sounds like you.')
@@ -455,7 +456,8 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     box.querySelector('.hh-show').addEventListener('click', results);
     wire();
   }
-  function card(k){
+  var PIECES = ['quickcard','guide','workbook','planner'], SHOWP = false;
+  function card(k, hiddenCount){
     var r = R[k], soon = isSoon(k);
     return '<div class="hh-card' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' · opening soon' : '') + '</i><p>' + esc(r.t) + '</p>'
       + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:12px">'
@@ -463,14 +465,20 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
         ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>'
         : '<a class="hh-go" href="' + r.u + '">' + (k === 'coloring' ? 'See the coloring books' : 'See details') + '</a>'
           + (r.u2 ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u2[1] + '">' + esc(r.u2[0]) + '</a>' : ''))
-      + '</p></div>';
+      + '</p>' + (k === 'complete' && hiddenCount ? '<p class="hh-not"><button type="button" class="hh-link" data-pieces>Not looking for the bundle? See the pieces one by one</button></p>' : '') + '</div>';
   }
-  function results(){
-    var list = picks(), mine = NEEDS.filter(function(x){ return SEL[x.k]; }), at = 0;
+  function results(focus){
+    var list = picks(), mine = NEEDS.filter(function(x){ return SEL[x.k]; }), at = 0, hid = 0;
+    if (list.indexOf('complete') > -1) {
+      list = ['complete'].concat(list.filter(function(k){ return k !== 'complete'; }));
+      var pcs = list.filter(function(k){ return PIECES.indexOf(k) > -1; });
+      if (pcs.length && !SHOWP) { hid = pcs.length; list = list.filter(function(k){ return PIECES.indexOf(k) < 0; }); }
+      else if (pcs.length) { list = ['complete'].concat(pcs, list.filter(function(k){ return k !== 'complete' && PIECES.indexOf(k) < 0; })); }
+    }
     box.className = '';
     box.innerHTML = head('Here is what fits you', list.length + (list.length === 1 ? ' thing' : ' things') + '. Swipe through.')
       + '<div class="hh-mine">' + mine.map(function(x){ return '<span>' + esc(x.t) + '</span>'; }).join('') + '</div>'
-      + '<div class="hh-rail" tabindex="0">' + list.map(card).join('') + '</div>'
+      + '<div class="hh-rail" tabindex="0">' + list.map(function(k){ return card(k, hid); }).join('') + '</div>'
       + '<div class="hh-nav"><button type="button" class="hh-arrow" data-prev aria-label="Previous">←</button><span class="hh-dots">' + list.map(function(k, i){ return '<button type="button" data-d="' + i + '" aria-label="Pick ' + (i + 1) + '"></button>'; }).join('') + '</span><button type="button" class="hh-arrow" data-next aria-label="Next">→</button></div>'
       + '<button type="button" class="hh-link" data-back>Change my bubbles</button> &nbsp; <button type="button" class="hh-link" data-restart>Start over</button>';
     var rail = box.querySelector('.hh-rail'), cards = rail.children, dots = box.querySelectorAll('.hh-dots button'), pv = box.querySelector('[data-prev]'), nx = box.querySelector('[data-next]');
@@ -480,6 +488,8 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     pv.addEventListener('click', function(){ go(at - 1); }); nx.addEventListener('click', function(){ go(at + 1); });
     Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ go(+d.getAttribute('data-d')); }); });
     mark();
+    var pb = box.querySelector('[data-pieces]'); if (pb) pb.addEventListener('click', function(){ SHOWP = true; results(1); });
+    if (focus) setTimeout(function(){ go(focus); }, 60);
     box.querySelector('[data-back]').addEventListener('click', show);
     box.querySelector('[data-restart]').addEventListener('click', function(){ SEL = {}; show(); });
     box.scrollTop = 0; wire();
@@ -513,3 +523,14 @@ window.hsvTapMore = function(root){
   window.addEventListener('load', again);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
 })();
+
+
+/* Horizontal shelves: swipe, or use the arrows */
+window.hsvRail = function(wrap){
+  var track = wrap.querySelector('.rail-track'), prev = wrap.querySelector('.rail-prev'), next = wrap.querySelector('.rail-next');
+  function upd(){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+  function by(d){ track.scrollBy({ left: d * track.clientWidth * .8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  prev.addEventListener('click', function(){ by(-1); }); next.addEventListener('click', function(){ by(1); });
+  track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  return { update: upd, reset: function(){ track.scrollTo({ left: 0 }); upd(); } };
+};

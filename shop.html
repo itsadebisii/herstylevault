@@ -24,61 +24,72 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=70b95c4e">
+<link rel="stylesheet" href="theme.css?v=f0900f8b">
 </head>
 <body>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
 
-<section class="band wrap" style="padding-bottom:1.4rem;">
-<h1 class="page-title center"><span class="h1-kw">Personal Styling Packages, Services &amp; Digitals</span>Shop <em>all of HerStyleVault</em></h1>
-<p class="sub center" style="margin:0 auto 1.6rem;">Three ways to work with me. Pick where you want to start, or scroll to see it all. Every section has a "Shop all" link if you want the full details.</p>
-<nav class="sh-jump" aria-label="Jump to a section">
-<a href="#packages">Private Styling Packages</a><a href="#services">À La Carte Services</a><a href="#digitals">Vault Digitals</a>
-</nav>
+<section class="band wrap shop2">
+<h1 class="page-title center"><span class="h1-kw">Style Reports, Wardrobe Detox, Coloring Books &amp; Styling Services</span>Shop <em>HerStyleVault</em></h1>
+<p class="sub center" style="margin:0 auto 1.4rem;">Digital tools you can start today, free outfit ideas, a coloring book and one-off styling services. Tap a category, then swipe.</p>
+<div class="shelf-chips" id="shChips" role="group" aria-label="Filter the shop"></div>
+<p class="shelf-count center" id="shCount" aria-live="polite"></p>
+<div class="rail" id="shRail"><button type="button" class="rail-btn rail-prev" aria-label="Previous">&larr;</button><div class="rail-track" id="shTrack"></div><button type="button" class="rail-btn rail-next" aria-label="Next">&rarr;</button></div>
+<div class="cta-row" style="margin-top:1.4rem;"><button type="button" class="btn btn-secondary" id="shHelp">Not sure where to start?</button></div>
 </section>
 
-<section class="band wrap sh-sec" id="packages" style="padding-top:2rem;">
-<div class="sh-head"><div><p class="eyebrow">01 · Work with me over several sessions</p><h2 class="heading" style="margin:0;">Private Styling <em>Packages</em></h2></div><a class="sh-all" href="packages.html">Shop all packages →</a></div>
-<p class="sub sh-intro">Your colors, your body and complete outfits, built together. Every first-time client starts with a free consultation.</p>
-<p class="soon-banner" data-when="closed"><b>Opening soon.</b> Private styling packages open soon. <a href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20styling%20sessions%20waitlist.">Join the waitlist</a> and I will email you first.</p>
-<div class="vd-grid svc-grid" id="shPackages" data-view="1"></div>
-<p class="sh-note">Want a shopping trip? You can add one Guided Shopping Trip to The Unlock or The Vault Edit for $100.</p>
+<section class="band stone wrap shop2-like" style="border-radius:4px;">
+<div class="sh-head" style="align-items:center;"><div><p class="eyebrow">Picked for you</p><h2 class="heading" style="margin:0;">You might also <em>like</em></h2></div><button type="button" class="shuffle" id="shShuffle"><span aria-hidden="true">&#8635;</span> Shuffle</button></div>
+<div class="like-row" id="shLike"></div>
 </section>
 
-<section class="band stone wrap sh-sec" id="services" style="border-radius:4px;">
-<div class="sh-head"><div><p class="eyebrow">02 · One-off help, no package needed</p><h2 class="heading" style="margin:0;">À La Carte <em>Services</em></h2></div><a class="sh-all" href="services.html">Shop all services →</a></div>
-<p class="sub sh-intro">Pick what you need, fill out a short form and pay. No consultation required.</p>
-<div class="vd-grid svc-grid" id="shServices" data-view="1"></div>
-</section>
-
-<section class="band wrap sh-sec" id="digitals">
-<div class="sh-head"><div><p class="eyebrow">03 · Start today, on your own</p><h2 class="heading" style="margin:0;">Vault <em>Digitals</em></h2></div><a class="sh-all" href="vault-digitals.html">Shop all digitals →</a></div>
-<p class="sub sh-intro">Style reports and guides you can use right away. No appointment, no waiting.</p>
-<div class="vd-grid" id="shDigitals"></div>
-</section>
-
-<section class="band stone wrap" style="border-radius:4px;">
-<p class="eyebrow center">Not Sure Where to Start?</p>
-<h2 class="heading center">Book a free <em>consultation</em></h2>
-<p class="sub center" style="margin:0 auto 1.6rem;">Tell me what you're after and I'll point you to what fits. No pressure and no payment.</p>
-<div class="cta-row" style="margin-top:0;"><a class="btn btn-primary" href="book.html" data-consult="direct">Book Your Free Consultation</a></div>
+<section class="band wrap" style="padding-top:1rem;">
+<div class="wait-card" data-when="closed"><span class="wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="wait-tx"><p class="wait-tag">Coming soon</p><h3>Be first in line</h3><p>Styling sessions are on the shelf above so you can read all about them. Join the waitlist and I will email you the moment booking opens.</p></div><a class="btn btn-primary" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20styling%20sessions%20waitlist." data-waitlist>Join the Waitlist</a></div>
 </section>
 
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=b6ece9f8"></script>
-<script src="offers.js?v=0ad5913e"></script>
+<script src="site.js?v=3456bfb6"></script>
+<script src="offers.js?v=5c712922"></script>
 <script src="tiers.js"></script>
 <script src="digitals.js?v=fb4abbe8"></script>
 <script>
 (function(){
-  function fill(id, kind){ document.getElementById(id).innerHTML = OFFERS.filter(function(o){ return o.kind === kind; }).map(offerCard).join(''); }
-  fill('shPackages', 'package'); fill('shServices', 'service'); if (window.hsvTapMore) hsvTapMore(document);
-  /* same layouts as the Packages and Services pages: one compact column on phones, 2 or 3 across on bigger screens */
-  function views(){ var w = window.innerWidth; document.getElementById('shPackages').setAttribute('data-view', w <= 767 ? '1' : (w <= 980 ? '2' : '3')); document.getElementById('shServices').setAttribute('data-view', w <= 767 ? '1' : '2'); }
-  views(); window.addEventListener('resize', views);
+  function $(i){ return document.getElementById(i); }
+  var FREE = [
+    { cat: 'free', name: 'Style-11', eyebrow: 'Free \u00b7 no sign-up', desc: 'Nothing to wear? Answer six quick questions and roll, spin or pick a shoppable outfit matched to your plans.', img: 'images/lookbook/art-burgundy-bossy.jpg', url: 'style11.html', go: 'Try it free', price: 'Free' },
+    { cat: 'free', name: 'Her Style Suite', eyebrow: 'The lookbook \u00b7 free to browse', desc: 'Shoppable outfit boards for real occasions, built around color and body shape. Tap a look to shop the pieces.', img: 'images/lookbook/art-lemon-drop.jpg', url: 'her-style-suite.html', go: 'Browse the looks', price: 'Free to browse' }
+  ];
+  function freeCard(f){ return '<div class="vd-card"><a class="vd-media" href="' + f.url + '" aria-label="' + f.name + '"><div class="vd-cover has-img"><img src="' + f.img + '" alt="' + f.name + '" loading="lazy"></div></a><div class="vd-body"><div class="vd-toprow"><p class="vd-eyebrow">' + f.eyebrow + '</p><a class="vd-peek" href="' + f.url + '">See more <i aria-hidden="true">\u2192</i></a></div><h3 class="card-title">' + f.name + '</h3><p class="vd-desc">' + f.desc + '</p><p class="vd-prices"><span class="price">' + f.price + '</span></p><div class="vd-actions"><a class="btn btn-primary vd-buy" href="' + f.url + '">' + f.go + '</a></div></div></div>'; }
+  var items = [];
+  visibleDigitals().forEach(function(p){ items.push({ cat: p.category === 'windown' ? 'coloring' : 'digital', html: digitalCard(p), name: p.name, img: p.cardCover || p.coverImage || (p.options && digitalView(p, 0).coverImage), url: digitalUrl(p), price: digitalView(p, 0).price ? (p.options ? 'From ' + ((p.slug === 'wardrobe-detox-bundle') ? '$8.99' : digitalView(p, 0).price) : digitalView(p, 0).price) : '' }); });
+  FREE.forEach(function(f){ items.push({ cat: 'free', html: freeCard(f), name: f.name, img: f.img, url: f.url, price: f.price }); });
+  OFFERS.filter(function(o){ return o.kind === 'service' && !offerClosed(o); }).forEach(function(o){ items.push({ cat: 'service', html: offerCard(o), name: o.name, img: o.coverImage, url: offerUrl(o), price: 'From ' + o.from.replace(/^From /, '') }); });
+  OFFERS.filter(function(o){ return offerClosed(o) || o.kind === 'package'; }).forEach(function(o){ items.push({ cat: 'session', html: offerCard(o), name: o.name, img: o.coverImage, url: offerUrl(o), price: o.from, soon: true }); });
+  var CATS = [['all', 'All'], ['digital', 'Digitals'], ['coloring', 'Coloring books'], ['free', 'Free'], ['service', 'Services'], ['session', 'Sessions \u00b7 soon']];
+  $('shChips').innerHTML = CATS.map(function(c, i){ return '<button type="button" class="chip-b' + (i ? '' : ' on') + '" data-c="' + c[0] + '" aria-pressed="' + !i + '">' + c[1] + '</button>'; }).join('');
+  $('shTrack').innerHTML = items.map(function(it){ return '<div class="shelf-item" data-cat="' + it.cat + '">' + it.html + '</div>'; }).join('');
+  var rail = hsvRail($('shRail'));
+  function filter(c){
+    var n = 0;
+    Array.prototype.forEach.call($('shTrack').children, function(el){ var on = c === 'all' || el.getAttribute('data-cat') === c; el.hidden = !on; if (on) n++; });
+    Array.prototype.forEach.call($('shChips').children, function(b){ var on = b.getAttribute('data-c') === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $('shCount').textContent = n + (n === 1 ? ' thing' : ' things') + (c === 'session' ? ' \u00b7 opening soon' : '');
+    rail.reset();
+  }
+  $('shChips').addEventListener('click', function(e){ var b = e.target.closest('.chip-b'); if (b) filter(b.getAttribute('data-c')); });
+  filter('all');
+  if (window.hsvTapMore) hsvTapMore($('shTrack'));
   if (window.applyBookButtons) applyBookButtons();
-  var dg = document.getElementById('shDigitals'); dg.innerHTML = visibleDigitals().map(digitalCard).join('');
-  if (window.digitalMore) { digitalMore(dg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ digitalMore(dg); }); window.addEventListener('load', function(){ digitalMore(dg); }); }
+  /* you might also like: a few picks that are available now, reshuffled on tap */
+  var pool = items.filter(function(it){ return !it.soon && it.img; });
+  function like(){
+    var a = pool.slice().sort(function(){ return Math.random() - .5; }).slice(0, 6);
+    $('shLike').innerHTML = a.map(function(it){ return '<a class="like-tile" href="' + it.url + '"><img src="' + it.img + '" alt="" loading="lazy"><b>' + it.name + '</b><span>' + it.price + '</span></a>'; }).join('');
+  }
+  like();
+  $('shShuffle').addEventListener('click', function(){ var r = $('shLike'); r.classList.add('swap'); setTimeout(function(){ like(); r.classList.remove('swap'); }, 160); });
+  $('shHelp').addEventListener('click', function(){ var b = document.getElementById('hsvHelperBtn'); if (b) { b.style.display = ''; b.click(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ rail.update(); });
 })();
 </script>
 <script src="arrows.js?v=ad91749e"></script>

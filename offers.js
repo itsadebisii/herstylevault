@@ -162,6 +162,26 @@ function offerUrl(o){ return (o.kind === 'package' ? 'package-' : 'service-') + 
 
 /* The same card on the Packages, Services and Shop pages */
 var OFFER_TAG_NOTE = { 'the-unlock':'Starter', 'the-vault-edit':'Most Popular', 'the-full-reveal':'Premium' };
+/* Session by Session: one card at a time with Back / Next, so it never turns into a long scroll */
+function sessionStepper(cards){
+  function li(t){ return '<li>' + t + '</li>'; }
+  return '<div class="ss" data-ss><div class="ss-stack">' + cards.map(function(c, i){
+    var mark = c.n ? '<span class="ss-n">' + c.n + '</span>' : '<span class="ss-n ss-ico" aria-hidden="true">' + (c.kind === 'after' ? '\u2713' : '\u2726') + '</span>';
+    return '<div class="ss-card' + (c.kind ? ' ss-' + c.kind : '') + (i ? '' : ' on') + '" data-i="' + i + '"' + (i ? ' aria-hidden="true"' : '') + '><div class="ss-top">' + mark + '<div><p class="ss-meta">' + c.meta + '</p><h3 class="ss-t">' + (c.n ? (c.label || 'Session') + ' ' + c.n + ': ' : '') + c.title + '</h3></div></div><ul class="ss-list">' + c.does.map(li).join('') + '</ul>' + (c.note ? '<p class="ss-note">' + c.note + '</p>' : '') + '</div>';
+  }).join('') + '</div><div class="ss-nav"><button type="button" class="ss-btn" data-ss-prev aria-label="Previous step">\u2190 Back</button><span class="ss-dots" role="group" aria-label="Steps">' + cards.map(function(c, i){ return '<button type="button" class="ss-dot' + (i ? '' : ' on') + '" data-ss-go="' + i + '" aria-label="Step ' + (i + 1) + ' of ' + cards.length + '"></button>'; }).join('') + '</span><button type="button" class="ss-btn ss-next" data-ss-next aria-label="Next step">Next \u2192</button></div></div>';
+}
+function initSteppers(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-ss]'), function(el){
+    var cards = el.querySelectorAll('.ss-card'), dots = el.querySelectorAll('.ss-dot'), prev = el.querySelector('[data-ss-prev]'), next = el.querySelector('[data-ss-next]'), at = 0, x0 = null;
+    function go(n){ at = Math.max(0, Math.min(cards.length - 1, n)); Array.prototype.forEach.call(cards, function(c, i){ c.classList.toggle('on', i === at); c.setAttribute('aria-hidden', i === at ? 'false' : 'true'); }); Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle('on', i === at); }); prev.disabled = at === 0; next.disabled = at === cards.length - 1; }
+    prev.addEventListener('click', function(){ go(at - 1); }); next.addEventListener('click', function(){ go(at + 1); });
+    Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ go(+d.getAttribute('data-ss-go')); }); });
+    el.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    el.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); x0 = null; });
+    go(0);
+  });
+}
+
 /* While styling sessions are closed (HSV_SESSIONS_OPEN in site.js), packages and The Wardrobe Detox service show "opening soon" and a waitlist button */
 function offerClosed(o){ return typeof HSV_SESSIONS_OPEN !== 'undefined' && !HSV_SESSIONS_OPEN && (o.kind === 'package' || o.slug === 'the-wardrobe-detox'); }
 function offerWaitlistBtn(o, cls){ return '<a class="btn ' + (cls || 'btn-secondary') + ' vd-buy" href="' + hsvWaitlistUrl(o.name) + '">Join the Waitlist</a>'; }
@@ -175,7 +195,7 @@ function offerCard(o){
   var url = offerUrl(o), pkg = o.kind === 'package';
   var cover = '<div class="vd-cover has-img"><img src="' + o.coverImage + '" alt="' + plain(o.name) + ' cover" loading="lazy"></div>';
   var best = bestBox(o);
-  return '<div class="vd-card tone-' + (o.tone || 'cream') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
+  return '<div class="vd-card tone-' + (o.tone || 'cream') + (offerClosed(o) ? ' is-soon' : '') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
     '<div class="vd-toprow"><p class="vd-eyebrow">' + (pkg ? (OFFER_TAG_NOTE[o.slug] || 'Private Styling Package') : o.tag) + '</p><a class="vd-peek" href="' + url + '">See more <i aria-hidden="true">\u2192</i></a></div>' +
     '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (offerClosed(o) ? 'Opening soon' : (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time')) + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '<p class="vd-desc">' + o.short + '</p>') +
     '<p class="vd-prices"><span class="price">' + (pkg ? o.from + ' <small>/ package</small>' : 'From ' + o.from + (o.fromNote.indexOf('per person') > -1 ? ' <small>per person</small>' : '')) + '</span></p>' +
@@ -184,4 +204,15 @@ function offerCard(o){
       ? '<a class="btn ' + (o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') + ' vd-buy" href="book.html" data-consult="choose">Book ' + o.name + '</a>'
       : '<a class="btn btn-primary vd-buy book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a>') +
     '</div></div></div>';
+}
+
+
+/* "Tap to flip" cards: a question on the front, the answer on the back */
+function flipCards(items){
+  return '<div class="flips">' + items.map(function(f){
+    return '<button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-q"><b>' + f[0] + '</b><i aria-hidden="true">+</i></span><span class="flip-a">' + f[1] + '</span></span></button>';
+  }).join('') + '</div>';
+}
+function initFlips(root){
+  Array.prototype.forEach.call(root.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
 }
