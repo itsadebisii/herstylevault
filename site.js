@@ -357,7 +357,12 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     ensemble: {n:'The Ensemble', p:'From $95 per person', u:'service-ensemble.html', t:'Everyone in your group gets their own outfits, pulled around one shared vibe.'},
     mini:     {n:'The Mini Collection', p:'From $240', u:'service-mini-collection.html', t:'A small set of new pieces that all mix and match, sourced for you with shopping links.'},
     detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston, Northern MA and Southern NH).'},
-    guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today.'},
+    guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html?opt=guide', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today. It is step 1 of the Wardrobe Detox Series.'},
+    quickcard:{n:'The Wardrobe Detox Quick Card', p:'$9.99', u:'digital-wardrobe-detox-bundle.html?opt=checklist', t:'One card to tick off while you declutter: three zones, Keep, Sell, Donate and a selling plan. Print it, or tap through it on your phone.'},
+    workbook: {n:'The Wardrobe Detox Workbook', p:'$13.99', u:'digital-wardrobe-detox-bundle.html?opt=workbook', t:'Turn what you kept into outfits: count your keepers, build 10 outfits and plan how to fill the gaps. Also opens on your phone.'},
+    planner:  {n:'The Shopping Planner', p:'$8.99', u:'digital-wardrobe-detox-bundle.html?opt=planner', t:'Shop with a plan, not on impulse: your top 5 pieces, a spending cap and a quick log you can tap through in the store.'},
+    complete: {n:'The Complete Bundle', p:'$47.99', u:'digital-wardrobe-detox-bundle.html?opt=complete', t:'The whole Wardrobe Detox Series in one purchase: the Guide, Quick Card, Workbook and Shopping Planner, plus the phone app. It costs less than buying the four one by one.', u2:['See the whole series','digital-wardrobe-detox-bundle.html']},
+    style11:  {n:'Style-11', p:'Free', u:'style11.html', t:'Answer six quick questions and get a shoppable outfit matched to your plans. No sign-up, 3 free rolls a day.', u2:['Browse Her Style Suite','her-style-suite.html']},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
     coloring: {n:'Our Coloring Books', p:'From $14.99', u:'vault-digitals.html#windown', t:'Check out our coloring books for now. Fashion and cocktail pages for slow evenings, to print or color on a tablet. More are on the way.'},
     consult:  {n:'A free consultation', p:'Free', u:'book.html', t:'A free 30-minute call for first-time clients. We talk it through and I recommend what fits.'}
@@ -375,18 +380,23 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   window.__hsvRec = recommend; window.__hsvR = R;
   var Q = {
     start: {q:'What do you need help with?', o:[
+      ['I want a stylist to help me', {next:'help'}], ['I want to do it on my own, at my pace', {next:'diy'}],
+      ['Free outfit ideas', {r:'style11'}], ['Something fun to color', {r:'coloring'}],
+      ['I am not sure', {r:'consult'}]]},
+    help: {q:'What kind of help?', o:[
       ['Outfits for an event or trip', {r:'occasion'}], ['Outfits for a group trip or event', {r:'ensemble'}],
-      ['A full style overhaul', {next:'where'}], ['A few new pieces that all work together', {r:'mini'}],
-      ['Declutter and organize my closet', {next:'closet'}], ['Find my colors and body shape', {r:'report'}],
-      ['Something fun to color', {r:'coloring'}], ['I am not sure', {r:'consult'}]]},
+      ['A few new pieces that all work together', {r:'mini'}], ['Declutter and organize my closet, in person', {r:'detox'}],
+      ['A full style overhaul', {next:'where'}], ['I am not sure', {r:'consult'}]]},
+    diy: {q:'What do you want to do?', o:[
+      ['Find my colors and body shape', {r:'report'}], ['Clear my closet, step by step', {r:'guide'}],
+      ['Declutter with a quick checklist', {r:'quickcard'}], ['Turn what I kept into outfits', {r:'workbook'}],
+      ['Shop with a plan, not on impulse', {r:'planner'}], ['Get all the closet tools together', {r:'complete'}]]},
     where: {q:'Do you want to meet in person or virtually?', o:[
       ['In person', {set:['where','person'], next:'focus'}], ['Virtual', {set:['where','virtual'], next:'focus'}], ['Either is fine', {set:['where','either'], next:'focus'}]]},
     focus: {q:'What should we focus on?', o:[
       ['Outfits from what I already own', {set:['focus','own'], next:'budget'}], ['Shopping for new pieces', {set:['focus','shop'], next:'budget'}], ['Both', {set:['focus','both'], next:'budget'}]]},
     budget: {q:'What feels right for your budget?', o:[
-      ['About $225', {set:['budget','low'], rec:true}], ['About $400', {set:['budget','mid'], rec:true}], ['$950, the full experience', {set:['budget','high'], rec:true}]]},
-    closet: {q:'How would you like to do it?', o:[
-      ['In person, with you helping', {r:'detox'}], ['On my own, with a guide', {r:'guide'}]]}
+      ['About $225', {set:['budget','low'], rec:true}], ['About $400', {set:['budget','mid'], rec:true}], ['$950, the full experience', {set:['budget','high'], rec:true}]]}
   };
   var css = '#hsvHelperBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:999px;background:#7A1321;color:#FAF9F6;font:500 14px/1 var(--font-body,sans-serif);padding:14px 20px;cursor:pointer;}'
     + '#hsvHelperBtn:hover{background:#4E0B14;}@media (max-width:620px){#hsvHelperBtn{font-size:13px;padding:11px 16px;}}#hsvHelperBtn:focus-visible,#hsvHelper button:focus-visible,#hsvHelper a:focus-visible{outline:2px solid #181716;outline-offset:2px;}'
@@ -405,7 +415,8 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   function show(key){
     var s = Q[key];
-    box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>' + esc(s.q) + '</h2><p class="hh-sub">Pick one. No wrong answers.</p>' + s.o.map(function(o, i){ return '<button type="button" class="hh-o" data-i="' + i + '">' + esc(o[0]) + '</button>'; }).join('');
+    box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>' + esc(s.q) + '</h2><p class="hh-sub">Pick one. No wrong answers.</p>' + s.o.map(function(o, i){ return '<button type="button" class="hh-o" data-i="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + (key === 'start' ? '' : '<button type="button" class="hh-link" data-restart>Start over</button>');
+    var rs = box.querySelector('[data-restart]'); if (rs) rs.addEventListener('click', function(){ A = {}; show('start'); });
     Array.prototype.forEach.call(box.querySelectorAll('.hh-o'), function(b){ b.addEventListener('click', function(){ var a = s.o[+b.getAttribute('data-i')][1]; if (a.set) A[a.set[0]] = a.set[1]; if (a.rec) { var rr = recommend(A); result(rr.k, rr.note); } else if (a.next) show(a.next); else result(a.r); }); });
     wire();
   }
@@ -415,6 +426,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
       + '<div class="hh-res"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + '</i><p>' + esc(r.t) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</div>'
       + '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : (k === 'coloring' ? 'See the coloring books' : 'See details')) + '</a>'
       + (pk ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="book.html">Book a free call first</a>' : '')
+      + (r.u2 ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u2[1] + '">' + esc(r.u2[0]) + '</a>' : '')
       + '<br><button type="button" class="hh-link" data-restart>Start over</button>';
     box.querySelector('[data-restart]').addEventListener('click', function(){ A = {}; show('start'); });
     wire();
