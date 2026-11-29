@@ -25,12 +25,12 @@ var OFFERS = [
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
   {
-    slug: 'the-vault-edit', sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want a deeper refresh: 7 outfits plus the Wardrobe Detox Quick Card and Closet-to-Outfits Workbook to help you clear your closet and build from what you keep.', tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
+    slug: 'the-vault-edit', sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want a deeper refresh: 7 outfits plus the Wardrobe Detox Quick Card and Wardrobe Detox Workbook to help you clear your closet and build from what you keep.', tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
     from: '$400', fromNote: '/ package', meta: '4 sessions + free first-time consultation',
     short: '4 sessions, 7 complete outfit builds',
     headline: 'Build a wardrobe with <em>purpose</em>',
     lead: 'Seven complete outfit builds, a personalized shopping list, and everything you need to keep your closet working for you.',
-    includes: ['7 complete outfit builds', 'The Wardrobe Detox Quick Card (printable, 2-sided)', 'The Closet-to-Outfits Workbook (printable)', 'Personalized shopping list with links', 'Your style guide PDF, delivered 1–2 weeks after your final session'],
+    includes: ['7 complete outfit builds', 'The Wardrobe Detox Quick Card (printable, 2-sided)', 'The Wardrobe Detox Workbook (printable)', 'Personalized shopping list with links', 'Your style guide PDF, delivered 1–2 weeks after your final session'],
     steps: [
       ['Free consultation (first-time clients)', 'Fill out the intake form and book your free 30-minute call on Google Meet or Zoom. No commitment.'],
       ['Four sessions', 'In person or virtual. Session 1 is up to 2 hours: your analysis and first 3 outfits. Then up to 1 hour each: revised looks plus new outfits, and a final recap and sign-off.'],
@@ -51,7 +51,7 @@ var OFFERS = [
     short: '5 sessions, 10 outfits, in-person shopping trips',
     headline: 'The full overhaul, <em>in person</em>',
     lead: 'A closet audit, three real shopping trips together, and ten complete outfit builds, ending in a try-on reveal of every final look.',
-    includes: ['10 complete outfit builds', 'Full closet audit, done in person', 'Three in-person shopping trips', 'The Wardrobe Detox Guide (11 pages), Quick Card and Closet-to-Outfits Workbook', 'Follow-up check-in call included', 'Your style guide PDF, delivered 1–2 weeks after your final session', 'Before and after photos and short video, part of this package'],
+    includes: ['10 complete outfit builds', 'Full closet audit, done in person', 'Three in-person shopping trips', 'The Wardrobe Detox Guide (11 pages), Quick Card, Workbook and Shopping Planner', 'Follow-up check-in call included', 'Your style guide PDF, delivered 1–2 weeks after your final session', 'Before and after photos and short video, part of this package'],
     steps: [
       ['Free consultation (first-time clients)', 'Fill out the intake form and book your free 30-minute call on Google Meet or Zoom. No commitment.'],
       ['Five sessions', 'Session 1 (up to 2 hours): the breakdown, closet audit, your first 3 outfits and planning. Sessions 2 to 4 (up to 2–3 hours each): in-person shopping trips. Session 5 (up to 1 hour): The Reveal, trying on every final look together.'],
@@ -150,7 +150,7 @@ var OFFERS = [
     ],
     faqs: [
       ['Where is it available?', 'In person, free of travel fees within 1 hour of Boston, Northern MA or Southern NH. A $25 travel fee applies for 1 to 2.5 hours. Farther than that, email me first.'],
-      ['Is this the same as The Wardrobe Detox Bundle?', 'No. The service is in person with me. The Wardrobe Detox Bundle (the Guide, Quick Card, Workbook and Shopping Planner) is the do-it-yourself version. The Full Reveal includes the Guide, Quick Card and Workbook, and The Vault Edit includes the Quick Card and the Workbook.'],
+      ['Is this the same as The Wardrobe Detox Bundle?', 'No. The service is in person with me. The Wardrobe Detox Bundle (the Guide, Quick Card, Workbook and Shopping Planner) is the do-it-yourself version. The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner, and The Vault Edit includes the Quick Card and the Workbook.'],
       ['How far ahead should I book?', 'At least 1 week ahead.']
     ]
   }

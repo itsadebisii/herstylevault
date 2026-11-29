@@ -352,7 +352,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   var R = {
     unlock:   {n:'The Unlock', p:'$225', u:'package-unlock.html', t:'3 sessions and 5 complete outfits. A great place to start: you learn your colors and shape and leave with a plan.'},
     vault:    {n:'The Vault Edit', p:'$400', u:'package-vault-edit.html', t:'4 sessions and 7 outfits, plus the Wardrobe Detox Quick Card and Workbook. Our most popular package.'},
-    reveal:   {n:'The Full Reveal', p:'$950', u:'package-full-reveal.html', t:'5 in-person sessions: a closet audit, three shopping trips and 10 outfits, plus the Wardrobe Detox Guide, Quick Card and Workbook, and a try-on reveal.'},
+    reveal:   {n:'The Full Reveal', p:'$950', u:'package-full-reveal.html', t:'5 in-person sessions: a closet audit, three shopping trips and 10 outfits, plus the Wardrobe Detox Guide, Quick Card, Workbook and Shopping Planner, and a try-on reveal.'},
     occasion: {n:'Occasion Edit', p:'From $55', u:'service-occasion-edit.html', t:'Outfits for one event or trip, built around your style and emailed to you as a finished PDF.'},
     ensemble: {n:'The Ensemble', p:'From $95 per person', u:'service-ensemble.html', t:'Everyone in your group gets their own outfits, pulled around one shared vibe.'},
     mini:     {n:'The Mini Collection', p:'From $240', u:'service-mini-collection.html', t:'A small set of new pieces that all mix and match, sourced for you with shopping links.'},
