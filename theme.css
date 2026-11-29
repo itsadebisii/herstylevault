@@ -1603,4 +1603,3 @@ html[data-sessions="open"] [data-when="closed"]{display:none !important;}
 .pair i{display:block; margin-top:.3rem; font-style:normal; font-weight:600; color:var(--accent); font-size:13.5px;}
 .pair-plus{align-self:center; font:300 1.8rem var(--font-display); color:var(--accent);}
 @media (prefers-reduced-motion:reduce){.pair{transition:none;}}
-.dropdown a{white-space:nowrap;}
