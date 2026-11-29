@@ -9,7 +9,7 @@
      status       'live' (default) | 'coming-soon' (card shows a badge, no link, no buy button)
                   | 'hidden' (kept in this file but not shown anywhere)
      cardCover    optional cover image used on the shop cards only (the details page keeps each option's own cover)
-     eyebrow      optional small label above the title instead of the category (e.g. 'Wardrobe Detox Bundle')
+     eyebrow      optional small label above the title instead of the category (e.g. 'Wardrobe Detox Series')
      coverImage   optional 4:5 image path. Without it, a styled editorial cover is generated.
      coverTone    optional 'stone' (Cool Stone) | 'noir' (Bordeaux Noir). Default: reports=stone, guides=noir
      coverSub     optional small line printed on the generated cover
@@ -18,6 +18,10 @@
      pick         true = the page opens with no option chosen (shows a "choose one" state). chooseOnPage: the shop card's chooser links to the page with that option picked.
      options[]    optional tiers on one product page (tiers on one page). Each can override: label, badge, price, priceNote, soonNote, includes, cta,
                   and its own cover: coverName, coverSub, coverTone, coverImage. The cover changes when the visitor picks an option.
+     chooseTitle, chooseSub   optional heading and line for the Buy Now pop-up ("Which one from the series?"). Any product with options gets the pop-up:
+                  a tab per option, a mini flip-through of its pages, price, Buy and More details. A new edition or version is just another option.
+     seriesBlock  optional section under the hero that lays the options out as cards: {eyebrow, title, intro, steps:[{opt:'option key', name, text}], numbered:false for
+                  "pick one" sets, note:{title, text, cta:{label, href}}}. Used by the Wardrobe Detox Series and the Style Reports; reuse it for the coloring book collection.
      includes[]   What's Inside bullets
      steps[]      How It Works: [title, text] pairs (2 to 4 work best)
      trust[]      Why It's Different: [title, text] pairs;  trustTitle optional heading (may use <em>)
@@ -32,6 +36,19 @@ function HSV_TIERS_MONEY(k){ return (typeof HSV_TIERS !== 'undefined') ? HSV_TIE
 var DIGITALS = [
   {
     slug: 'signature-style-report',
+    chooseTitle: 'Which report is right for you?', chooseSub: 'Flip through a sample of each one, then start your report.',
+    seriesBlock: {
+      numbered: false,
+      eyebrow: 'Three reports',
+      title: 'One for <em>every need</em>',
+      intro: 'All three start with your color season and a palette arranged around your face. The bigger ones add your body shape, a closet plan and your style persona.',
+      steps: [
+        { opt: 'starter', name: 'Starter', text: HSV_TIERS_T('starter').blurb },
+        { opt: 'blueprint', name: 'Blueprint', text: HSV_TIERS_T('blueprint').blurb },
+        { opt: 'signature', name: 'Signature', text: HSV_TIERS_T('signature').blurb }
+      ],
+      note: { title: 'Want hands-on help instead?', text: 'These reports are self-serve. If you would rather have me style you in person or on video, start with a free consultation or see the private styling packages.', cta: { label: 'See styling packages', href: 'packages.html' } }
+    },
     seoName: 'Personal Style Report', seoTitle: 'Personal Style Reports: Color, Body Shape & Style | HerStyleVault', seoDesc: 'Choose your personal style report: a 10-page color report ({$starter}), a 15-page color and body shape report with a closet plan ({$blueprint}), or the full 21-page Signature Style Report ({$signature}). Your color season, palette, outfit formulas and live shop links, built from your answers.',
     name: 'Personal Style Reports',
     eyebrow: 'Style Reports',
@@ -225,16 +242,29 @@ var DIGITALS = [
   {
     slug: 'wardrobe-detox-bundle',
     series: { img: 'images/digitals/detox-series-overview.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
-    seoName: 'The Wardrobe Detox Bundle', seoTitle: 'Wardrobe Detox Bundle: Guide & Quick Card | HerStyleVault', seoDesc: 'Declutter your closet with the 11-page Wardrobe Detox Guide for $28.99. A calm, zone-by-zone method you can start today. Printable Quick Card coming soon.',
-    name: 'The Wardrobe Detox Bundle',
-    eyebrow: 'Wardrobe Detox Bundle',
-    cardCover: 'images/digitals/detox-bundle-cover.jpg', /* the cover shown on the shop cards before someone clicks in; the details page shows each option's own cover */
+    seoName: 'The Wardrobe Detox Series', seoTitle: 'The Wardrobe Detox Series: Guide, Quick Card, Workbook & Planner | HerStyleVault', seoDesc: 'Clear your closet, then dress it better. The Wardrobe Detox series: an 11-page Guide, a Quick Card, an outfit Workbook and a Shopping Planner, plus one phone app. From $8.99, or $47.99 for all four.',
+    name: 'The Wardrobe Detox Series',
+    eyebrow: 'Wardrobe Detox Series',
+    cardCover: 'images/digitals/detox-series-cover.jpg', /* the cover shown on the shop cards before someone clicks in; the details page shows each option's own cover */
     category: 'guides', status: 'live',
     buyLabel: 'Buy Now', /* the card button; it opens a small "which one?" chooser built from options below */
-    soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wardrobe%20Detox%20Bundle%20updates%20are%20ready.' },
-    short: 'Declutter your closet your way: the 11-page Guide, a printable Quick Card, a Workbook, a Shopping Planner, or all of it in the Complete Bundle.',
+    soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wardrobe%20Detox%20Series%20updates%20are%20ready.' },
+    short: 'Clear your closet, then dress it better. Four tools that work in order: the 11-page Guide, a Quick Card, a Workbook and a Shopping Planner. Buy one, or get them all.',
+    chooseTitle: 'Which one from the series?', chooseSub: 'Start with any piece, or get the whole series in the Complete Bundle. Flip through the pages, then pick.',
     headline: 'Reset your closet, <em>one zone at a time</em>',
-    lead: 'The Wardrobe Detox Bundle is the calm, step-by-step method I use to clear a closet without the overwhelm. Choose the 11-page Guide for the full zone-by-zone reset, the Quick Card for the quick version, the Workbook and Shopping Planner for what comes next, or everything in the Complete Bundle.',
+    lead: 'The Wardrobe Detox Series is the calm, step-by-step method I use to clear a closet without the overwhelm, and then to build outfits from what you kept. Start with any piece: the 11-page Guide for the full zone-by-zone reset, the Quick Card for detox day, the Workbook for outfits, or the Shopping Planner for what comes next. Or get all four in the Complete Bundle.',
+    seriesBlock: {
+      eyebrow: 'The series, in order',
+      title: 'Four tools that <em>work together</em>',
+      intro: 'Start anywhere, or work through them in order. Each one picks up where the last one stops. The Quick Card, Workbook and Planner also open in one app on your phone.',
+      steps: [
+        { opt: 'guide', name: 'The Guide', text: 'Learn the method: how to clear your closet, zone by zone.' },
+        { opt: 'checklist', name: 'The Quick Card', text: 'Detox day, sorted. Tick the boxes as you go.' },
+        { opt: 'workbook', name: 'The Workbook', text: 'Turn what you kept into outfits you love.' },
+        { opt: 'planner', name: 'The Shopping Planner', text: 'Fill the gaps with a plan, not on impulse.' }
+      ],
+      note: { title: 'Rather not do it on your own?', text: 'I use this series with my Full Reveal clients. If you want help, or you just would rather not do it alone, we go through it together, in person, and the whole series is included.', cta: { label: 'See The Full Reveal', href: 'package-full-reveal.html' } }
+    },
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
     options: [
@@ -407,7 +437,7 @@ var DIGITALS = [
         ],
         faqs: [
           ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card, Workbook and Planner, all in one app. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
-          ['What is in the Bundle?', 'The 11-page Wardrobe Detox Guide, the 2-page Quick Card, the 3-page Wardrobe Detox Workbook and the 2-page Shopping Planner.'],
+          ['What is in the Bundle?', 'The 11-page Wardrobe Detox Guide, the 2-page Quick Card, the 4-page Wardrobe Detox Workbook and the 2-page Shopping Planner.'],
           ['Is it cheaper than buying them separately?', 'Yes. The Bundle costs less than the four bought one by one.'],
           ['Is this included with a package?', 'The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner. The Vault Edit includes the Quick Card and Workbook.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download again anytime. If you ever lose it, email me.'],
@@ -430,13 +460,15 @@ var DIGITALS = [
       ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
       ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
       ['Is this included with a package?', 'The Full Reveal includes the Guide, the Quick Card, the Workbook and the Shopping Planner. The Vault Edit includes the Quick Card and the Workbook.'],
-      ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Bundle is the do-it-yourself version.'],
+      ['Do you use the series with clients?', 'Yes. I use it in my Full Reveal sessions. If you would rather not do it on your own, I walk you through it in person, and you get the whole series with the package.'],
+      ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The series is the do-it-yourself version.'],
       ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
     ],
     meta: 'Instant PDF download · One-time payment'
   }
   ,{
     slug: 'coloring-book',
+    chooseTitle: 'Which edition would you like?', chooseSub: 'The digital PDF is ready now. Paper and hardcover are coming soon.',
     seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
     name: 'The HerStyleVault Coloring Book',
     eyebrow: 'Wind Down · Edition 001',
@@ -444,11 +476,13 @@ var DIGITALS = [
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
     coverImage: 'images/digitals/coloring-book-cover.jpg',
+    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the collection cover on shop cards; more editions get added to it */
     previews: [
       {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample coloring page: The Olive Martini scene'},
       {src:'images/digitals/cb-heels.jpg', alt:'Sample coloring page: a pair of statement heels'},
-      {src:'images/digitals/cb-margarita.jpg', alt:'Sample coloring page: The Margarita scene'},
       {src:'images/digitals/cb-handbag.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
+      {src:'images/digitals/cb-margarita.jpg', alt:'Sample coloring page: The Margarita scene'},
+      {src:'images/digitals/cb-maitai.jpg', alt:'Sample coloring page: The Mai Tai scene'},
       {src:'images/digitals/cb-b1.jpg', alt:'Blurred coloring page from the book', locked:true},
       {src:'images/digitals/cb-b2.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
@@ -598,6 +632,32 @@ function digitalView(p, i){
   if (p.options && !o.status) v.status = p.status;
   return v;
 }
+/* "Pairs well together": for each product option, two others that go with it. Keys are 'slug|option key'. */
+var DIGITAL_PAIRS = {
+  'wardrobe-detox-bundle|guide': [['wardrobe-detox-bundle','checklist'], ['wardrobe-detox-bundle','workbook']],
+  'wardrobe-detox-bundle|checklist': [['wardrobe-detox-bundle','guide'], ['wardrobe-detox-bundle','workbook']],
+  'wardrobe-detox-bundle|workbook': [['wardrobe-detox-bundle','planner'], ['wardrobe-detox-bundle','checklist']],
+  'wardrobe-detox-bundle|planner': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','guide']],
+  'wardrobe-detox-bundle|complete': [['coloring-book','digital'], ['signature-style-report','blueprint']],
+  'signature-style-report|starter': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'signature-style-report|blueprint': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'signature-style-report|signature': [['wardrobe-detox-bundle','workbook'], ['wardrobe-detox-bundle','planner']],
+  'coloring-book|digital': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|paper': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|hard': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|bundle': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']]
+};
+function digitalPairs(p, key){
+  var list = DIGITAL_PAIRS[p.slug + '|' + key] || [], out = [];
+  list.forEach(function(pr){
+    var prod = DIGITALS.filter(function(x){ return x.slug === pr[0]; })[0]; if (!prod || !prod.options) return;
+    var idx = -1; prod.options.forEach(function(o, i){ if (o.key === pr[1]) idx = i; }); if (idx < 0) return;
+    var v = digitalView(prod, idx); if (digitalSoon(v)) return;
+    out.push({ name: v.name || prod.options[idx].label, price: v.price || '', img: v.coverImage || prod.coverImage || '', url: digitalUrl(prod) + '?opt=' + pr[1], badge: v.badge || '' });
+  });
+  return out;
+}
+
 /* everything that should appear on the site (live + coming soon); legacy live:false and status:'hidden' are skipped */
 function visibleDigitals(){ return DIGITALS.filter(function(d){ return d.live !== false && d.status !== 'hidden'; }); }
 var liveDigitals = visibleDigitals; /* older name, kept so nothing breaks */
@@ -619,11 +679,6 @@ function digitalCover(p, first){
 function digitalLiveLinks(except){
   return visibleDigitals().filter(function(d){ return d !== except && (d.chooseOnPage || !(d.options ? digitalSoon(digitalView(d, 0)) && digitalSoon(digitalView(d, 1)) : digitalSoon(d))); }).map(function(d){ return '<a href="' + digitalUrl(d) + '">' + digitalAttr(d.name.replace(/^The /, '')) + '</a>'; }).join(' &middot; ');
 }
-/* a small "what you are getting" peek for a version: its cover, what kind of file it is, and the first three things inside */
-function digitalPeek(v){
-  var inc = (v.peek || v.includes || []).slice(0, 3).map(function(t){ return '<li>' + digitalAttr(t) + '</li>'; }).join('');
-  return '<span class="vd-peekbox"><span class="vd-thumb">' + digitalCover(v) + '</span><span class="vd-peektx">' + (v.badge ? '<em>' + digitalAttr(v.badge) + '</em>' : '') + (inc ? '<ul>' + inc + '</ul>' : '') + '</span></span>';
-}
 function digitalCard(p){
   var url = digitalUrl(p), opts = p.options, v0 = digitalView(p, 0);
   var allSoon = !!opts && !p.chooseOnPage && opts.every(function(o, i){ return digitalSoon(digitalView(p, i)); });
@@ -632,18 +687,7 @@ function digitalCard(p){
   if (allSoon) {
     buy = '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span>' + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '');
   } else if (opts) {
-    buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose aria-expanded="false">' + (allSoon ? (p.soonLabel || 'Get notified') : (p.buyLabel || 'Buy Now')) + '</button>' +
-      '<div class="vd-choose" hidden><p class="vd-choose-lab">' + (allSoon ? 'Coming soon' : 'Which one?') + '</p>' + opts.map(function(o, i){
-        var v = digitalView(p, i), nm = digitalAttr(v.name || o.label);
-        var tiny = (p.chooseOnPage && o.blurb) ? '<small>' + digitalAttr(o.blurb) + '</small>' : '';
-        return (p.chooseOnPage
-            ? '<div class="vd-opt vd-opt-row"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny + digitalPeek(v) +
-              '<span class="vd-opt-acts">' + ((window.HSV_TIERS && HSV_TIERS.valid(o.key) && !HSV_TIERS.live(o.key)) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Opens soon</span>' : '<a class="btn btn-primary" href="color-style-analysis.html?tier=' + o.key + '">Start my report</a>') +
-              '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>'
-            : '<div class="vd-opt vd-opt-row' + (digitalSoon(v) ? ' is-soon' : '') + '"><b>' + nm + '</b><i>' + (v.price || '') + '</i>' + tiny + digitalPeek(v) +
-              '<span class="vd-opt-acts">' + (digitalSoon(v) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming soon</span>' : '<a class="btn btn-primary" href="' + v.cta.href + '">Buy now</a>') +
-              '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">What\u2019s inside</a></span></div>');
-      }).join('') + (allSoon ? '<div class="vd-notify">' + (p.soonCta ? '<a class="btn btn-primary" href="' + p.soonCta.href + '">' + p.soonCta.label + '</a>' : '') + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '') + '</div>' : '') + '</div>';
+    buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose="' + digitalAttr(p.slug) + '" aria-haspopup="dialog">' + (p.buyLabel || 'Buy Now') + '</button>';
   } else {
     var soon = digitalSoon(p);
     prices = p.price ? '<p class="vd-prices"><span class="price">' + p.price + (p.priceNote ? ' <small>' + p.priceNote + '</small>' : '') + '</span></p>' : '';
@@ -654,11 +698,80 @@ function digitalCard(p){
     '<h3 class="card-title">' + p.name + '</h3><p class="vd-desc">' + (p.short || '') + '</p>' + prices +
     '<div class="vd-actions">' + buy + '</div></div></div>';
 }
+/* "Which one?" pop-up: opens from a card's Buy Now. One tab per version, a mini flip-through of its pages, the price, Buy and More details. */
+var vdm = null, vdmFrom = null;
+function vdmBuild(){
+  var d = document.createElement('div'); d.className = 'vdm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'vdmT');
+  d.innerHTML = '<div class="vdm-back" data-vdm-close></div><div class="vdm-box" tabindex="-1"><button type="button" class="vdm-x" data-vdm-close aria-label="Close">&times;</button>' +
+    '<p class="vdm-eye" id="vdmE"></p><h2 class="vdm-t" id="vdmT"></h2><p class="vdm-sub" id="vdmS"></p>' +
+    '<div class="vdm-tabs" id="vdmTabs" role="group"></div>' +
+    '<div class="vdm-pane"><div class="vdm-media"><div class="vdm-stage" id="vdmStage"></div><div class="vdm-nav"><button type="button" id="vdmPrev" aria-label="Previous page">&larr;</button><span id="vdmCount"></span><button type="button" id="vdmNext" aria-label="Next page">&rarr;</button></div></div>' +
+    '<div class="vdm-info" id="vdmInfo"></div></div></div>';
+  document.body.appendChild(d); return d;
+}
+function vdmOpen(p, from){
+  if (!vdm) vdm = vdmBuild();
+  vdmFrom = from; var opts = p.options || [], cur = -1, slides = [], at = 0;
+  var url = digitalUrl(p), q = function(i){ return vdm.querySelector(i); };
+  q('#vdmE').textContent = p.chooseEyebrow || p.eyebrow || '';
+  q('#vdmT').textContent = p.chooseTitle || 'Which one would you like?';
+  q('#vdmS').textContent = p.chooseSub || 'Flip through the pages, then pick the one for you.';
+  function slide(n){
+    at = Math.max(0, Math.min(slides.length - 1, n));
+    Array.prototype.forEach.call(q('#vdmStage').children, function(w, k){ w.hidden = k !== at; });
+    q('#vdmCount').textContent = slides.length > 1 ? (at + 1) + ' / ' + slides.length : '';
+    q('#vdmPrev').disabled = at === 0; q('#vdmNext').disabled = at >= slides.length - 1;
+    q('#vdmPrev').parentNode.style.visibility = slides.length > 1 ? 'visible' : 'hidden';
+  }
+  function pick(i){
+    cur = i; var o = opts[i], v = digitalView(p, i), soon = digitalSoon(v);
+    Array.prototype.forEach.call(q('#vdmTabs').children, function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+    slides = [{ html: digitalCover(v) }].concat((v.previews || []).map(function(x){ return { img: x.src, alt: x.alt || '', locked: !!x.locked }; }));
+    q('#vdmStage').innerHTML = slides.map(function(sl, k){
+      return '<div class="vdm-slide"' + (k ? ' hidden' : '') + '>' + (sl.html || ('<img src="' + digitalAttr(sl.img) + '" alt="' + digitalAttr(sl.alt) + '" loading="lazy">')) + (sl.locked ? '<span class="vdm-lock">The full page unlocks after you buy</span>' : '') + '</div>';
+    }).join('');
+    var bullets = (v.peek || v.includes || []).slice(0, 4).map(function(t){ return '<li>' + digitalAttr(t) + '</li>'; }).join('');
+    var buy;
+    if (soon) buy = '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming soon</span>';
+    else if (p.chooseOnPage) buy = (window.HSV_TIERS && HSV_TIERS.valid(o.key) && !HSV_TIERS.live(o.key)) ? '<span class="btn btn-primary is-disabled" aria-disabled="true">Opens soon</span>' : '<a class="btn btn-primary" href="color-style-analysis.html?tier=' + o.key + '">Start my report</a>';
+    else buy = '<a class="btn btn-primary" href="' + v.cta.href + '">Buy now</a>';
+    q('#vdmInfo').innerHTML = (v.badge ? '<em class="vdm-badge">' + digitalAttr(v.badge) + '</em>' : '') + '<h3 class="vdm-name">' + (v.name || o.label) + '</h3>' +
+      (v.price ? '<p class="vdm-price">' + v.price + (v.priceNote ? ' <small>' + v.priceNote + '</small>' : '') + '</p>' : '') +
+      (o.blurb ? '<p class="vdm-blurb">' + digitalAttr(o.blurb) + '</p>' : '') + (bullets ? '<ul class="vdm-list">' + bullets + '</ul>' : '') +
+      '<div class="vdm-acts">' + buy + '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">More details</a></div>';
+    slide(0);
+  }
+  q('#vdmTabs').setAttribute('aria-label', p.chooseTitle || 'Choose a version');
+  q('#vdmTabs').innerHTML = opts.map(function(o, i){ var v = digitalView(p, i); return '<button type="button" class="vdm-tab" data-i="' + i + '" aria-pressed="false"><b>' + digitalAttr(o.label) + '</b>' + (v.price ? '<i>' + v.price + '</i>' : '') + '</button>'; }).join('');
+  q('#vdmTabs').onclick = function(e){ var b = e.target.closest('.vdm-tab'); if (b) pick(+b.getAttribute('data-i')); };
+  q('#vdmPrev').onclick = function(){ slide(at - 1); }; q('#vdmNext').onclick = function(){ slide(at + 1); };
+  var x0 = null, st = q('#vdmStage');
+  st.ontouchstart = function(e){ x0 = e.touches[0].clientX; };
+  st.ontouchend = function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) slide(at + (dx < 0 ? 1 : -1)); x0 = null; };
+  var first = 0;
+  vdm.hidden = false; document.documentElement.classList.add('vdm-open');
+  pick(first); vdm.querySelector('.vdm-box').scrollTop = 0; vdm.querySelector('.vdm-x').focus();
+}
+function vdmClose(){
+  if (!vdm || vdm.hidden) return; vdm.hidden = true; document.documentElement.classList.remove('vdm-open');
+  if (vdmFrom && vdmFrom.focus) { try { vdmFrom.focus(); } catch (e) {} }
+}
 document.addEventListener('click', function(e){
-  var b = e.target.closest && e.target.closest('[data-vd-choose]'); if (!b) return;
-  var panel = b.parentNode.querySelector('.vd-choose'); if (!panel) return;
-  var open = panel.hasAttribute('hidden'); if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
-  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var t = e.target; if (!t.closest) return;
+  var b = t.closest('[data-vd-choose]');
+  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0]; if (p) { e.preventDefault(); vdmOpen(p, b); } return; }
+  if (t.closest('[data-vdm-close]')) vdmClose();
+});
+document.addEventListener('keydown', function(e){
+  if (!vdm || vdm.hidden) return;
+  if (e.key === 'Escape') { vdmClose(); return; }
+  if (e.key === 'ArrowRight') { var n = vdm.querySelector('#vdmNext'); if (n && !n.disabled) n.click(); }
+  else if (e.key === 'ArrowLeft') { var pv = vdm.querySelector('#vdmPrev'); if (pv && !pv.disabled) pv.click(); }
+  else if (e.key === 'Tab') { /* keep focus inside the pop-up */
+    var f = Array.prototype.filter.call(vdm.querySelectorAll('button, a[href]'), function(x){ return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) return; var i0 = f.indexOf(document.activeElement);
+    if (e.shiftKey && i0 <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i0 === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
 });
 
 /* compact card for "More From Vault Digitals": small cover, title, price, hover "Discover" */

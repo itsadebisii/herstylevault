@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Her Style Suite: Personal Styling Looks | HerStyleVault</title>
-<meta name="description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Boston, Northern MA and Southern NH stylist.">
+<meta name="description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Greater Boston and Southern NH stylist.">
 <meta name="author" content="HerStyleVault">
 <meta property="og:title" content="Her Style Suite: Personal Styling Looks | HerStyleVault">
-<meta property="og:description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Boston, Northern MA and Southern NH stylist.">
+<meta property="og:description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Greater Boston and Southern NH stylist.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://herstylevault.com/her-style-suite.html">
 <meta property="og:image" content="https://herstylevault.com/images/share/her-style-suite.jpg">
@@ -17,14 +17,14 @@
 <meta property="og:site_name" content="HerStyleVault">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Her Style Suite: Personal Styling Looks | HerStyleVault">
-<meta name="twitter:description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Boston, Northern MA and Southern NH stylist.">
+<meta name="twitter:description" content="Step into Her Style Suite: shoppable outfit boards for real occasions, built around color and body shape by a Greater Boston and Southern NH stylist.">
 <meta name="twitter:image" content="https://herstylevault.com/images/share/her-style-suite.jpg">
 <link rel="canonical" href="https://herstylevault.com/her-style-suite.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=d5a21036">
+<link rel="stylesheet" href="theme.css?v=e9146161">
 </head>
 <body class="lbk-page">
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -57,8 +57,9 @@
 <p class="lbk-note">Sample style boards. Client photos and videos are only shared with written permission.</p>
 </section>
 
+<p class="aff-note">Some links may be affiliate links, marked with an asterisk (*). If you buy through one, I may earn a small commission at no extra cost to you. <a href="policies.html#affiliate-disclosure">Learn more</a>.</p>
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=13668ba9"></script>
+<script src="site.js?v=1447e07c"></script>
 <script src="lookbook.js?v=caa228ef"></script>
 <script>
 (function(){
@@ -124,8 +125,8 @@
       '<h3 class="lbk-h3">The colors</h3><div class="lbk-pal">' + ripple(i.colors) + '<ul class="lbk-cols">' + i.colors.map(function(c){ return '<li><b style="background:' + c[1] + '"></b>' + esc(c[0]) + '</li>'; }).join('') + '</ul></div>' +
       '<h3 class="lbk-h3">The pieces</h3><ul class="lbk-pieces' + (i.shop ? ' shoppable' : '') + '">' + (i.pieces || []).map(function(p){
         var hit = (i.shop || []).filter(function(x){ return x.name === p; })[0];
-        return '<li><span>' + esc(p) + '</span>' + (hit ? '<a class="lbk-hang" href="' + esc(hit.url) + '" target="_blank" rel="noopener noreferrer' + (hit.affiliate ? ' sponsored' : '') + '" aria-label="Get this piece: ' + esc(p) + ', opens in a new tab">' + HANGER + '</a>' : '') + '</li>'; }).join('') + '</ul>' +
-      (i.shop && i.shop.length ? '<p class="lbk-hangnote">' + HANGER + ' Tap a hanger to get that piece.</p>' : '') +
+        return '<li>' + (hit ? '<a class="lbk-piece" href="' + esc(hit.url) + '" target="_blank" rel="noopener noreferrer' + (hit.affiliate ? ' sponsored' : '') + '" aria-label="Get this piece: ' + esc(p) + ', opens in a new tab"><span>' + esc(p) + '</span><i aria-hidden="true">\u2192</i></a>' : '<span>' + esc(p) + '</span>') + '</li>'; }).join('') + '</ul>' +
+      (i.shop && i.shop.length ? '<p class="lbk-hangnote">Tap any piece to shop it.</p>' : '') +
       '<p class="lbk-stock">I rotate looks often, so a piece can sell out while a look is up. If one you love is gone, I can pull similar pieces for you in an <a href="service-occasion-edit.html">Occasion Edit</a>, or <a href="style11.html" data-style11>roll Style-11</a> for another look.</p>' +
       (i.why ? '<h3 class="lbk-h3">Why it works</h3><p class="lbk-why">' + esc(i.why) + '</p>' : '') +
       (i.wear ? '<h3 class="lbk-h3">Wear it to</h3><ul class="lbk-wear">' + i.wear.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
@@ -152,7 +153,7 @@
     var aff = i.shop.some(function(p){ return p.affiliate; });
     var m = document.createElement('div'); m.id = 'lbkShop'; m.className = 'lbk-shop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'lbkShopT');
     m.innerHTML = '<div class="lbk-shop-panel"><button type="button" class="lbk-shop-x" aria-label="Close">\u00d7</button><p class="lbk-shop-k">Shop the look</p><h2 id="lbkShopT" tabindex="-1">' + esc(i.title) + '</h2>' +
-      '<ul class="lbk-shop-list">' + i.shop.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a class="lbk-shop-get" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">' + HANGER + 'Get this piece' + (p.affiliate ? '*' : '') + '</a></li>'; }).join('') + '</ul>' +
+      '<ul class="lbk-shop-list">' + i.shop.map(function(p){ return '<li><span>' + esc(p.name) + '</span><a class="lbk-shop-get" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer' + (p.affiliate ? ' sponsored' : '') + '">Get this piece' + (p.affiliate ? '*' : '') + '</a></li>'; }).join('') + '</ul>' +
       '<p class="lbk-shop-note">I rotate looks often, so a piece can sell out while a look is up. If one is gone, I can pull similar pieces in an <a href="service-occasion-edit.html">Occasion Edit</a>.' + (aff ? ' *Affiliate link.' : '') + '</p></div>';
     function close(){ m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); if (opener && opener.focus) opener.focus(); }
     function onKey(e){ if (e.key === 'Escape') close(); }
@@ -188,6 +189,6 @@
   route();
 })();
 </script>
-<script src="arrows.js?v=ad91749e"></script>
+<script src="arrows.js?v=f147d8af"></script>
 </body>
 </html>

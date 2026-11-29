@@ -4,7 +4,14 @@ var HSV_ICONS = {
   bag: '<path d="M5.2 9h13.6l1 11.5H4.2L5.2 9Z"/><path d="M8.6 9V7.2a3.4 3.4 0 0 1 6.8 0V9"/>'
 };
 function hsvIcon(name, size){ return HSV_ICON_BASE.replace(/SIZE/g, size || 14) + HSV_ICONS[name] + '</svg>'; }
-var TICKER_ITEMS = ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping','Now Booking'];
+/* Styling sessions switch. false = the free consultation, the three packages and The Wardrobe Detox service show "opening soon" and send people to the waitlist.
+   true = booking works as before. Flip it when sessions open. (book.html and the report page's call-to-action also carry the closed wording.) */
+var HSV_SESSIONS_OPEN = false;
+/* Optional: paste your Tally form ID here (the part after tally.so/r/) and every waitlist button opens that form instead of the contact page. */
+var HSV_WAITLIST_TALLY = '';
+function hsvWaitlistUrl(what){ if (HSV_WAITLIST_TALLY) return 'https://tally.so/r/' + HSV_WAITLIST_TALLY; return 'contact.html?topic=Booking%20or%20packages&note=' + encodeURIComponent('Please add me to the styling sessions waitlist' + (what ? ' (' + what + ')' : '') + '.'); }
+document.documentElement.setAttribute('data-sessions', HSV_SESSIONS_OPEN ? 'open' : 'closed');
+var TICKER_ITEMS = HSV_SESSIONS_OPEN ? ['Color Analysis','Wardrobe Detox','Wardrobe Consulting','Personal Shopping','Now Booking'] : ['Style Reports','Wardrobe Detox Series','Coloring Books','Free Outfit Ideas','Her Style Suite Lookbook'];
 var TICKER_MARKS = ['hanger','bag','hanger','bag','hanger'];
 function tickerSet(hidden){
   return '<div class="ticker-set"' + (hidden ? ' aria-hidden="true"' : '') + '>' + TICKER_ITEMS.map(function(t,i){ return '<span class="ticker-item">' + t + '</span><span class="ticker-sep">' + hsvIcon(TICKER_MARKS[i], 15) + '</span>'; }).join('') + '</div>';
@@ -15,15 +22,14 @@ const NAV_HTML = `${TICKER_HTML}
 <div class="nav-inner">
 <a class="wordmark" href="index.html" aria-label="HerStyleVault home"><img class="wm-icon" src="images/brand/icon-header.png" alt="" width="58" height="33"><span class="wm-text"><span class="wm-her">Her</span>StyleVault</span></a>
 <ul class="nav-links" id="navLinks">
-<li class="has-dropdown"><a class="dd-label" href="book.html">Book</a><div class="dropdown">
-<a href="book.html">Book a Consultation</a>
-<a href="packages.html">Private Styling Packages</a>
+<li class="has-dropdown"><a class="dd-label" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'packages.html'}">Work With Me</a><div class="dropdown">
+${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">coming soon</em>'}</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
-<li><a href="her-style-suite.html">Her Style Suite</a></li>
+<li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
 <li><a href="locations.html">Locations</a></li>
-<li><a href="about.html">About</a></li>
+<li><a href="about.html">Meet your <em class="nav-script">Stylist</em></a></li>
 <li><a href="contact.html">Contact</a></li>
 <li class="has-dropdown"><a class="dd-label" href="faq.html">FAQ</a><div class="dropdown">
 <a href="faq.html">FAQ</a>
@@ -32,7 +38,7 @@ const NAV_HTML = `${TICKER_HTML}
 </ul>
 <div class="nav-right">
 <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-<a class="btn btn-primary" href="book.html">Book Now</a>
+<a class="btn btn-primary" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'shop.html'}">${HSV_SESSIONS_OPEN ? 'Book Now' : 'Shop Now'}</a>
 </div>
 </div>`;
 
@@ -50,7 +56,7 @@ const FOOTER_HTML = `<div class="wrap">
 <li><a href="packages.html">Private Styling Packages</a></li>
 <li><a href="services.html">À La Carte Services</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
-<li><a href="her-style-suite.html">Her Style Suite</a></li>
+<li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -68,7 +74,7 @@ const FOOTER_HTML = `<div class="wrap">
 <div class="footer-connect"><a href="mailto:hello@herstylevault.com">hello@herstylevault.com</a><a href="https://instagram.com/herstylevault.official" target="_blank" rel="noopener">Instagram</a><a href="https://tally.so/r/Np8azj" target="_blank" rel="noopener">Leave a Testimonial</a></div>
 <p class="footer-privacy"><strong>Your privacy matters.</strong> Your session details, personal information, and photos are never shared publicly without your explicit written permission.</p>
 <div class="footer-bottom">
-<div class="footer-locs"><span>Greater Boston</span><span>Northern MA</span><span>Southern NH</span><span>Virtual Nationwide</span></div>
+<div class="footer-locs"><span>Greater Boston</span><span>Southern NH</span><span>Virtual Nationwide</span></div>
 <span class="footer-copy">© 2026 HerStyleVault</span>
 </div>
 </div>`;
@@ -212,9 +218,28 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('a[data-consult]');
   if (!b || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
   e.preventDefault(); e.stopImmediatePropagation();
+  if (!HSV_SESSIONS_OPEN) { if (HSV_WAITLIST_TALLY) hsvOpenForm(HSV_WAITLIST_TALLY, { source: (b.textContent || '').trim().slice(0, 60) }); else location.href = hsvWaitlistUrl(); return; }
   if (b.getAttribute('data-consult') === 'choose') hsvChooser();
   else hsvOpenForm('yPeEjp', { source: (b.textContent || '').trim().slice(0, 60) });
 }, true);
+
+/* while sessions are closed, consultation and package buttons on any page say Join the Waitlist */
+document.addEventListener('DOMContentLoaded', function(){
+  if (HSV_SESSIONS_OPEN) return;
+  /* links that say Book a free consultation (not the menu) now say Join the waitlist, since they land on the waitlist page */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="book.html"]'), function(a){
+    if (a.closest('.nav-mount, header, .dropdown')) return;
+    var t = (a.textContent || '').trim();
+    if (/waitlist/i.test(t) || !/consult|book now|book your|book a/i.test(t) || a.children.length) return;
+    var low = t.charAt(0) === t.charAt(0).toLowerCase();
+    a.textContent = /book now/i.test(t) ? t.replace(/book now/i, 'Join the Waitlist') : (low ? 'join the styling waitlist' : 'Join the Styling Waitlist');
+  });
+  if (HSV_WAITLIST_TALLY) Array.prototype.forEach.call(document.querySelectorAll('a[data-waitlist]'), function(a){ a.href = hsvWaitlistUrl(); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-consult]'), function(a){
+    var t = (a.textContent || '').trim();
+    if (!/waitlist/i.test(t)) a.textContent = a.getAttribute('data-consult') === 'direct' ? 'Join the Styling Waitlist' : 'Join the Waitlist';
+  });
+});
 
 /* ===== Style report chooser =====
    Any link to the style report (its page or its quiz) first asks which of the three reports she wants, with a tiny description of each.
@@ -313,7 +338,7 @@ document.addEventListener('DOMContentLoaded', function(){
     + '#s11Toast .t-main:focus-visible,#s11Toast .t-x:focus-visible{outline:2px solid #8B1226;outline-offset:2px;}'
     + '@media (max-width:620px){#s11Toast{bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 68px));}}'
     + '@media (prefers-reduced-motion:reduce){#s11Toast{transition:opacity .2s;transform:none;}#s11Toast.out{transform:none;}}';
-  function busy(){ return !!document.querySelector('#hsvChooser,#hsvFormModal,#s11Modal,#lookBox') || (document.getElementById('hsvHelper') && !document.getElementById('hsvHelper').hidden); }
+  function busy(){ return document.documentElement.classList.contains('intro-on') || !!document.querySelector('#hsvChooser,#hsvFormModal,#s11Modal,#lookBox') || (document.getElementById('hsvHelper') && !document.getElementById('hsvHelper').hidden); }
   function show(){
     if (document.getElementById('s11Toast')) return;
     if (busy()) { setTimeout(show, 4000); return; }
@@ -345,7 +370,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function hsvScrollTop(){ var h = location.hash.replace('#',''); if (!h || !document.getElementById(h)) window.scrollTo(0, 0); }
 window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScrollTop, 120); });
 
-/* ===== "Not sure where to start?" helper: a short pick-one guide that recommends a package, service or digital ===== */
+/* ===== "Not sure where to start?" helper: pick everything that applies and see all the packages, services and digitals that fit ===== */
 (function(){
   var skip = /(analysis-results|color-style-analysis|guide-download|coloring-book-download)/.test(location.pathname);
   if (skip || window.__hsvHelper) return; window.__hsvHelper = true;
@@ -356,37 +381,44 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     occasion: {n:'Occasion Edit', p:'From $55', u:'service-occasion-edit.html', t:'Outfits for one event or trip, built around your style and emailed to you as a finished PDF.'},
     ensemble: {n:'The Ensemble', p:'From $95 per person', u:'service-ensemble.html', t:'Everyone in your group gets their own outfits, pulled around one shared vibe.'},
     mini:     {n:'The Mini Collection', p:'From $240', u:'service-mini-collection.html', t:'A small set of new pieces that all mix and match, sourced for you with shopping links.'},
-    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston, Northern MA and Southern NH).'},
-    guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today.'},
+    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Greater Boston and Southern NH).'},
+    guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html?opt=guide', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today. It is step 1 of the Wardrobe Detox Series.'},
+    quickcard:{n:'The Wardrobe Detox Quick Card', p:'$9.99', u:'digital-wardrobe-detox-bundle.html?opt=checklist', t:'One card to tick off while you declutter: three zones, Keep, Sell, Donate and a selling plan. Print it, or tap through it on your phone.'},
+    workbook: {n:'The Wardrobe Detox Workbook', p:'$13.99', u:'digital-wardrobe-detox-bundle.html?opt=workbook', t:'Turn what you kept into outfits: count your keepers, build 10 outfits and plan how to fill the gaps. Also opens on your phone.'},
+    planner:  {n:'The Shopping Planner', p:'$8.99', u:'digital-wardrobe-detox-bundle.html?opt=planner', t:'Shop with a plan, not on impulse: your top 5 pieces, a spending cap and a quick log you can tap through in the store.'},
+    complete: {n:'The Complete Bundle', p:'$47.99', u:'digital-wardrobe-detox-bundle.html?opt=complete', t:'The whole Wardrobe Detox Series in one purchase: the Guide, Quick Card, Workbook and Shopping Planner, plus the phone app. It costs less than buying the four one by one.', u2:['See the whole series','digital-wardrobe-detox-bundle.html']},
+    suite:    {n:'Her Style Suite', p:'Free to browse', u:'her-style-suite.html', t:'Shoppable outfit boards for real occasions, built around color and body shape. Tap a look to shop the pieces.'},
+    style11:  {n:'Style-11', p:'Free', u:'style11.html', t:'Answer six quick questions and get a shoppable outfit matched to your plans. No sign-up, 3 free rolls a day.', u2:['Browse Her Style Suite','her-style-suite.html']},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
+    coloring: {n:'Our Coloring Books', p:'From $14.99', u:'vault-digitals.html#windown', t:'Check out our coloring books for now. Fashion and cocktail pages for slow evenings, to print or color on a tablet. More are on the way.'},
     consult:  {n:'A free consultation', p:'Free', u:'book.html', t:'A free 30-minute call for first-time clients. We talk it through and I recommend what fits.'}
   };
-  var A = {};
-  function recommend(a){
-    var k = a.budget === 'low' ? 'unlock' : a.budget === 'mid' ? 'vault' : 'reveal', note = '';
-    if (k === 'reveal' && a.where === 'virtual') { k = 'vault'; note = 'The Full Reveal is in person only, so The Vault Edit is the best fit for virtual sessions.'; }
-    else if (k === 'reveal') note = 'The Full Reveal is in person (near Boston, Northern MA and Southern NH) and includes three shopping trips with you.';
-    else if (k === 'unlock' && a.focus === 'own') note = 'The Unlock builds your 5 outfits from the pieces you already own.';
-    else if (k === 'vault' && a.focus === 'own') note = 'The Vault Edit includes the Wardrobe Detox Quick Card and Workbook to help you clear your closet.';
-    if (k !== 'reveal' && a.where !== 'virtual' && a.focus !== 'own') note = (note ? note + ' ' : '') + 'Want a shopping trip with me? You can add one in person for $100.';
-    return {k: k, note: note};
+  /* what people can pick (as many as they like). Each bubble lists what we offer for it, in order.
+     Styling sessions only appear when someone picks the stylist bubbles (a stylist one on one, or decluttering in person). */
+  var NEEDS = [
+    {k:'event',    t:'Outfits for an event or trip', r:['occasion'], c:'rose'},
+    {k:'group',    t:'Outfits for a group', r:['ensemble'], c:'sage'},
+    {k:'pieces',   t:'New pieces that mix and match', r:['mini'], c:'sand'},
+    {k:'colors',   t:'My colors and body shape', r:['report'], c:'blush'},
+    {k:'declutter',t:'Declutter my closet', r:['quickcard','guide'], c:'mist'},
+    {k:'outfits',  t:'Closet to outfits', r:['workbook'], c:'stone'},
+    {k:'shopplan', t:'Shop with a plan', r:['planner'], c:'rose'},
+    {k:'free',     t:'Free outfit ideas', r:['style11'], c:'sage'},
+    {k:'lookbook', t:'Lookbook inspo', r:['suite'], c:'blush'},
+    {k:'color',    t:'Something fun to color', r:['coloring'], c:'sand'},
+    {k:'stylist',  t:'A stylist, one on one', r:['unlock','vault','reveal'], c:'mist'},
+    {k:'inperson', t:'Declutter with me there, in person', r:['detox'], c:'stone'},
+    {k:'unsure',   t:'Not sure yet', r:['style11','report'], c:'blush'}
+  ];
+  var SERIES = {declutter:1, outfits:1, shopplan:1}, SEL = {};
+  function isSoon(k){ return !HSV_SESSIONS_OPEN && /^(unlock|vault|reveal|detox|consult)$/.test(k); }
+  function picks(){
+    var out = [], seen = {}, last = -1;
+    function add(k){ if (!seen[k]) { seen[k] = 1; out.push(k); } }
+    NEEDS.forEach(function(x, i){ if (SEL[x.k] && SERIES[x.k]) last = i; });
+    NEEDS.forEach(function(x, i){ if (!SEL[x.k]) return; x.r.forEach(add); if (i === last) add('complete'); });
+    return out.filter(function(k){ return !isSoon(k); }).concat(out.filter(isSoon));
   }
-  window.__hsvRec = recommend; window.__hsvR = R;
-  var Q = {
-    start: {q:'What do you need help with?', o:[
-      ['Outfits for an event or trip', {r:'occasion'}], ['Outfits for a group trip or event', {r:'ensemble'}],
-      ['A full style overhaul', {next:'where'}], ['A few new pieces that all work together', {r:'mini'}],
-      ['Declutter and organize my closet', {next:'closet'}], ['Find my colors and body shape', {r:'report'}],
-      ['I am not sure', {r:'consult'}]]},
-    where: {q:'Do you want to meet in person or virtually?', o:[
-      ['In person', {set:['where','person'], next:'focus'}], ['Virtual', {set:['where','virtual'], next:'focus'}], ['Either is fine', {set:['where','either'], next:'focus'}]]},
-    focus: {q:'What should we focus on?', o:[
-      ['Outfits from what I already own', {set:['focus','own'], next:'budget'}], ['Shopping for new pieces', {set:['focus','shop'], next:'budget'}], ['Both', {set:['focus','both'], next:'budget'}]]},
-    budget: {q:'What feels right for your budget?', o:[
-      ['About $225', {set:['budget','low'], rec:true}], ['About $400', {set:['budget','mid'], rec:true}], ['$950, the full experience', {set:['budget','high'], rec:true}]]},
-    closet: {q:'How would you like to do it?', o:[
-      ['In person, with you helping', {r:'detox'}], ['On my own, with a guide', {r:'guide'}]]}
-  };
   var css = '#hsvHelperBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:999px;background:#7A1321;color:#FAF9F6;font:500 14px/1 var(--font-body,sans-serif);padding:14px 20px;cursor:pointer;}'
     + '#hsvHelperBtn:hover{background:#4E0B14;}@media (max-width:620px){#hsvHelperBtn{font-size:13px;padding:11px 16px;}}#hsvHelperBtn:focus-visible,#hsvHelper button:focus-visible,#hsvHelper a:focus-visible{outline:2px solid #181716;outline-offset:2px;}'
     + '#hsvHelper{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(72px,calc(env(safe-area-inset-bottom,0px) + 72px));z-index:901;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:#FAF9F6;color:#181716;border:1px solid #DCD8D0;border-radius:8px;padding:20px 20px 18px;font-family:var(--font-body,sans-serif);}'
@@ -396,30 +428,82 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     + '#hsvHelper .hh-o:hover{border-color:#7A1321;background:#F7F0EE;}#hsvHelper .hh-res{background:#EFECE6;border-radius:6px;padding:14px;margin:0 0 12px;}'
     + '#hsvHelper .hh-res b{font:500 22px/1.2 var(--font-display,serif);display:block;}#hsvHelper .hh-res i{font-style:normal;color:#7A1321;font-weight:600;font-size:14px;}#hsvHelper .hh-res p{font-size:14px;line-height:1.5;margin:6px 0 0;}'
     + '#hsvHelper .hh-go{display:inline-block;background:#7A1321;color:#FAF9F6;text-decoration:none;border-radius:4px;padding:11px 16px;font-size:14px;font-weight:500;margin:0 8px 8px 0;}#hsvHelper .hh-link{font-size:13px;color:#6B6862;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 0;font-family:inherit;}';
+  css += '#hsvHelper.hh-bub{width:min(420px,calc(100vw - 32px));}'
+    + '#hsvHelper .hh-bubs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;padding:6px 0 4px;}'
+    + '#hsvHelper .hh-b{--bg:#F6EAE7;position:relative;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid #8B1226;border-radius:50%;background:var(--bg);color:#181716;font:500 12.5px/1.2 var(--font-body,sans-serif);padding:10px;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease;animation:hhFloat 5s ease-in-out infinite;}'
+    + '#hsvHelper .hh-b:nth-child(4n+1){width:112px;height:112px;}#hsvHelper .hh-b:nth-child(4n+2){width:94px;height:94px;margin-top:14px;animation-delay:-1.2s;}#hsvHelper .hh-b:nth-child(4n+3){width:104px;height:104px;margin-bottom:8px;animation-delay:-2.4s;}#hsvHelper .hh-b:nth-child(4n){width:88px;height:88px;margin-top:-6px;animation-delay:-3.6s;}'
+    + '#hsvHelper .hh-b[data-c="rose"]{--bg:#EBD5D1;}#hsvHelper .hh-b[data-c="sage"]{--bg:#E1E6DA;}#hsvHelper .hh-b[data-c="sand"]{--bg:#EFE6D8;}#hsvHelper .hh-b[data-c="mist"]{--bg:#E4E8EA;}#hsvHelper .hh-b[data-c="stone"]{--bg:#E8E4DD;}'
+    + '#hsvHelper .hh-b:hover{transform:scale(1.06);}#hsvHelper .hh-b[aria-pressed="true"]{background:#7A1321;color:#FAF9F6;border-color:#7A1321;transform:scale(1.04);animation:none;box-shadow:0 8px 18px -10px rgba(122,19,33,.7);}'
+    + '#hsvHelper .hh-b[aria-pressed="true"]::after{content:"";position:absolute;top:5px;right:9px;width:7px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(.8);}'
+    + '@keyframes hhFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}@media (prefers-reduced-motion:reduce){#hsvHelper .hh-b{animation:none;transition:none;}}'
+    + '#hsvHelper .hh-bar{position:sticky;bottom:-18px;margin:6px -20px -18px;padding:12px 20px 16px;background:linear-gradient(rgba(250,249,246,0),#FAF9F6 28%);}'
+    + '#hsvHelper .hh-show{display:block;width:100%;border:0;border-radius:999px;background:#7A1321;color:#FAF9F6;font:500 15px var(--font-body,sans-serif);padding:14px;cursor:pointer;}#hsvHelper .hh-show:disabled{background:#C9C4BA;cursor:default;}'
+    + '#hsvHelper .hh-mine{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}#hsvHelper .hh-mine span{padding:4px 10px;border-radius:999px;background:#F6EAE7;border:1px solid #EBD5D1;font-size:12px;color:#7A1321;}'
+    + '#hsvHelper .hh-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;}#hsvHelper .hh-rail::-webkit-scrollbar{display:none;}'
+    + '#hsvHelper .hh-card{flex:0 0 84%;scroll-snap-align:center;background:#fff;border:1.5px solid #8B1226;border-radius:26px;padding:18px 18px 16px;box-shadow:0 14px 26px -22px rgba(24,23,22,.6);animation:hhPop .35s ease both;}'
+    + '#hsvHelper .hh-card.soon{background:#F6EAE7;}#hsvHelper .hh-card b{font:500 22px/1.15 var(--font-display,serif);display:block;}#hsvHelper .hh-card i{display:inline-block;margin:6px 0 4px;font-style:normal;color:#7A1321;font-weight:600;font-size:13.5px;}#hsvHelper .hh-card p{font-size:14px;line-height:1.5;margin:6px 0 0;}'
+    + '#hsvHelper .hh-not{margin:10px 0 0;}#hsvHelper .hh-not .hh-link{font-size:12.5px;}'
+    + '@keyframes hhPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#hsvHelper .hh-card{animation:none;}}'
+    + '#hsvHelper .hh-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 6px;}#hsvHelper .hh-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#D8D2C8;cursor:pointer;}#hsvHelper .hh-dots button.on{background:#7A1321;width:20px;border-radius:6px;}'
+    + '#hsvHelper .hh-nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;}#hsvHelper .hh-nav button.hh-arrow{border:1.5px solid #7A1321;background:#fff;color:#7A1321;border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1;cursor:pointer;}#hsvHelper .hh-nav button:disabled{opacity:.3;cursor:default;}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  function lbl(){ return window.innerWidth <= 620 ? 'Help me choose' : 'Not sure where to start?'; }
+  function lbl(){ return 'Not sure where to start?'; }
   var btn = document.createElement('button'); btn.id = 'hsvHelperBtn'; btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = lbl();
   var box = document.createElement('div'); box.id = 'hsvHelper'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Help me choose');
   document.body.appendChild(box); document.body.appendChild(btn);
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function show(key){
-    var s = Q[key];
-    box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>' + esc(s.q) + '</h2><p class="hh-sub">Pick one. No wrong answers.</p>' + s.o.map(function(o, i){ return '<button type="button" class="hh-o" data-i="' + i + '">' + esc(o[0]) + '</button>'; }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('.hh-o'), function(b){ b.addEventListener('click', function(){ var a = s.o[+b.getAttribute('data-i')][1]; if (a.set) A[a.set[0]] = a.set[1]; if (a.rec) { var rr = recommend(A); result(rr.k, rr.note); } else if (a.next) show(a.next); else result(a.r); }); });
+  function head(h, sub){ return '<button type="button" class="hh-x" aria-label="Close">\u00d7</button><h2>' + h + '</h2><p class="hh-sub">' + sub + '</p>'; }
+  function show(){
+    SHOWP = false;
+    var n = NEEDS.filter(function(x){ return SEL[x.k]; }).length;
+    box.className = 'hh-bub';
+    box.innerHTML = head('What do you need help with?', 'Tap every bubble that sounds like you.')
+      + '<div class="hh-bubs">' + NEEDS.map(function(x){ return '<button type="button" class="hh-b" data-k="' + x.k + '" data-c="' + x.c + '" aria-pressed="' + !!SEL[x.k] + '">' + esc(x.t) + '</button>'; }).join('') + '</div>'
+      + '<div class="hh-bar"><button type="button" class="hh-show"' + (n ? '' : ' disabled') + '>' + (n ? 'Show me what fits (' + n + ')' : 'Pick a bubble or two') + '</button></div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.hh-b'), function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-k'); SEL[k] = !SEL[k]; b.setAttribute('aria-pressed', !!SEL[k]); var c = NEEDS.filter(function(x){ return SEL[x.k]; }).length, sb = box.querySelector('.hh-show'); sb.disabled = !c; sb.textContent = c ? 'Show me what fits (' + c + ')' : 'Pick a bubble or two'; }); });
+    box.querySelector('.hh-show').addEventListener('click', results);
     wire();
   }
-  function result(k, note){
-    var r = R[k], pk = /^(unlock|vault|reveal)$/.test(k);
-    box.innerHTML = '<button type="button" class="hh-x" aria-label="Close">×</button><h2>I would start here</h2><p class="hh-sub">A good fit for what you told me.</p>'
-      + '<div class="hh-res"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + '</i><p>' + esc(r.t) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</div>'
-      + '<a class="hh-go" href="' + r.u + '">' + (k === 'consult' ? 'Book a free call' : 'See details') + '</a>'
-      + (pk ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="book.html">Book a free call first</a>' : '')
-      + '<br><button type="button" class="hh-link" data-restart>Start over</button>';
-    box.querySelector('[data-restart]').addEventListener('click', function(){ A = {}; show('start'); });
-    wire();
+  var PIECES = ['quickcard','guide','workbook','planner'], SHOWP = false;
+  function card(k, hiddenCount){
+    var r = R[k], soon = isSoon(k);
+    return '<div class="hh-card' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' · opening soon' : '') + '</i><p>' + esc(r.t) + '</p>'
+      + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:12px">'
+      + (soon
+        ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>'
+        : '<a class="hh-go" href="' + r.u + '">' + (k === 'coloring' ? 'See the coloring books' : 'See details') + '</a>'
+          + (r.u2 ? '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u2[1] + '">' + esc(r.u2[0]) + '</a>' : ''))
+      + '</p>' + (k === 'complete' && hiddenCount ? '<p class="hh-not"><button type="button" class="hh-link" data-pieces>Not looking for the bundle? See the pieces one by one</button></p>' : '') + '</div>';
+  }
+  function results(focus){
+    var list = picks(), mine = NEEDS.filter(function(x){ return SEL[x.k]; }), at = 0, hid = 0;
+    if (list.indexOf('complete') > -1) {
+      list = ['complete'].concat(list.filter(function(k){ return k !== 'complete'; }));
+      var pcs = list.filter(function(k){ return PIECES.indexOf(k) > -1; });
+      if (pcs.length && !SHOWP) { hid = pcs.length; list = list.filter(function(k){ return PIECES.indexOf(k) < 0; }); }
+      else if (pcs.length) { list = ['complete'].concat(pcs, list.filter(function(k){ return k !== 'complete' && PIECES.indexOf(k) < 0; })); }
+    }
+    box.className = '';
+    box.innerHTML = head('Here is what fits you', list.length + (list.length === 1 ? ' thing' : ' things') + '. Swipe through.')
+      + '<div class="hh-mine">' + mine.map(function(x){ return '<span>' + esc(x.t) + '</span>'; }).join('') + '</div>'
+      + '<div class="hh-rail" tabindex="0">' + list.map(function(k){ return card(k, hid); }).join('') + '</div>'
+      + '<div class="hh-nav"><button type="button" class="hh-arrow" data-prev aria-label="Previous">←</button><span class="hh-dots">' + list.map(function(k, i){ return '<button type="button" data-d="' + i + '" aria-label="Pick ' + (i + 1) + '"></button>'; }).join('') + '</span><button type="button" class="hh-arrow" data-next aria-label="Next">→</button></div>'
+      + '<button type="button" class="hh-link" data-back>Change my bubbles</button> &nbsp; <button type="button" class="hh-link" data-restart>Start over</button>';
+    var rail = box.querySelector('.hh-rail'), cards = rail.children, dots = box.querySelectorAll('.hh-dots button'), pv = box.querySelector('[data-prev]'), nx = box.querySelector('[data-next]');
+    function mark(){ var w = cards[0].getBoundingClientRect().width + 12; at = Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / w))); Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle('on', i === at); }); pv.disabled = at === 0; nx.disabled = at === cards.length - 1; }
+    function go(i){ i = Math.max(0, Math.min(cards.length - 1, i)); rail.scrollTo({left: cards[i].offsetLeft - rail.offsetLeft - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    rail.addEventListener('scroll', function(){ clearTimeout(rail._t); rail._t = setTimeout(mark, 60); }, {passive:true});
+    pv.addEventListener('click', function(){ go(at - 1); }); nx.addEventListener('click', function(){ go(at + 1); });
+    Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ go(+d.getAttribute('data-d')); }); });
+    mark();
+    var pb = box.querySelector('[data-pieces]'); if (pb) pb.addEventListener('click', function(){ SHOWP = true; results(1); });
+    if (focus) setTimeout(function(){ go(focus); }, 60);
+    box.querySelector('[data-back]').addEventListener('click', show);
+    box.querySelector('[data-restart]').addEventListener('click', function(){ SEL = {}; show(); });
+    box.scrollTop = 0; wire();
   }
   function wire(){ box.querySelector('.hh-x').addEventListener('click', close); }
-  function open(){ A = {}; show('start'); box.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Close'; }
+  function open(){ SEL = {}; show(); box.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Close'; }
   function close(){ box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.textContent = lbl(); }
   btn.addEventListener('click', function(){ if (box.hidden) open(); else close(); });
   /* keep the first screen calm: the button appears once the visitor has scrolled a little */
@@ -447,3 +531,14 @@ window.hsvTapMore = function(root){
   window.addEventListener('load', again);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
 })();
+
+
+/* Horizontal shelves: swipe, or use the arrows */
+window.hsvRail = function(wrap){
+  var track = wrap.querySelector('.rail-track'), prev = wrap.querySelector('.rail-prev'), next = wrap.querySelector('.rail-next');
+  function upd(){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+  function by(d){ track.scrollBy({ left: d * track.clientWidth * .8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  prev.addEventListener('click', function(){ by(-1); }); next.addEventListener('click', function(){ by(1); });
+  track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  return { update: upd, reset: function(){ track.scrollTo({ left: 0 }); upd(); } };
+};

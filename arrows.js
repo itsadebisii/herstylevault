@@ -8,7 +8,8 @@
   var st = document.createElement('style');
   st.textContent = ".hsv-ar{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;margin:-.2em 0;background:currentColor;" +
     "-webkit-mask:" + url + " center/contain no-repeat;mask:" + url + " center/contain no-repeat;transition:transform .2s;}" +
-    ".hsv-ar.l{transform:scaleX(-1);}";
+    ".hsv-ar.l{transform:scaleX(-1);}" +
+    "button.hsv-ar-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;}button.hsv-ar-btn>.hsv-ar{margin:0;vertical-align:0;flex:none;}";
   document.head.appendChild(st);
 
   var RE = /[→←]/, SKIP = /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE|NOSCRIPT|CODE|PRE|SVG)$/;
@@ -19,7 +20,10 @@
       if (p === '→' || p === '←') { var i = document.createElement('span'); i.className = 'hsv-ar' + (p === '←' ? ' l' : ''); i.setAttribute('aria-hidden', 'true'); frag.appendChild(i); }
       else if (p) frag.appendChild(document.createTextNode(p));
     });
-    node.parentNode.replaceChild(frag, node);
+    var host = node.parentNode;
+    host.replaceChild(frag, node);
+    /* a button that holds only an arrow gets the arrow centred exactly, whatever the page's own button styles are */
+    if (host.nodeName === 'BUTTON' && !host.textContent.trim()) host.classList.add('hsv-ar-btn');
   }
   function run(root){
     var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null), hit = [], n;

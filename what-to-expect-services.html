@@ -24,54 +24,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=d5a21036">
+<link rel="stylesheet" href="theme.css?v=e9146161">
 </head>
 <body>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
 
-<section class="band wrap">
-<h1 class="page-title center"><span class="h1-kw">What to Expect: À La Carte Services</span>Book it, send it, <em>done.</em></h1>
-<p class="sub center" style="margin:0 auto 2.2rem;">Services are one-off help for a specific moment. No consultation, no package, no login. Here's exactly how each one works from the moment you book.</p>
+<section class="band wrap wte">
+<h1 class="page-title center"><span class="h1-kw">What to Expect: À La Carte Services</span>Book it, send it, <em>done</em></h1>
+<p class="sub center" style="margin:0 auto 1.6rem;">One-off help for a specific moment. No consultation, no package, no login. Tap a service to see exactly how it works.</p>
+<div class="wait-card" data-when="closed"><img class="wait-hg" src="images/brand/icon-header.png" width="74" height="42" alt=""><div class="wait-tx"><p class="wait-tag">Coming soon</p><h3>The Wardrobe Detox opens soon</h3><p>The in-person service is opening soon. Join the waitlist and I will email you first. Every other service below is available now.</p></div><a class="btn btn-primary" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20waitlist%20for%20The%20Wardrobe%20Detox." data-waitlist>Join the Waitlist</a></div>
 
-<div class="kim-box">
-<div class="kim-label">Please Keep In Mind</div>
-<div class="kim-title">"Good styling takes time, so book with your date in mind."</div>
-<div class="kim-text">Full payment is due before work begins, and your lead time starts once I have both your form and your payment. Each service shows its lead time below. All sales are final, so please read the <a href="policies.html">Terms &amp; Privacy</a> before you book.</div>
-</div>
+<div class="wte-tiles wte-three" id="wteTiles" role="tablist" aria-label="How a service flows"></div>
+<div class="wte-panel" id="wteJourney" aria-live="polite"></div>
 
-<div class="journey" style="grid-template-columns:repeat(3,minmax(0,1fr));" aria-label="How a service flows">
-<div><span>01</span><b>Pick your service</b><p>Choose a service and the tier that fits.</p></div>
-<div><span>02</span><b>Form and payment</b><p>Share the details and your inspo, and pay upfront.</p></div>
-<div><span>03</span><b>Your finished result</b><p>Your outfits arrive by email as a PDF. The Wardrobe Detox is done in person.</p></div>
-</div>
+<h2 class="heading center wte-h">Pick a <em>service</em></h2>
+<div class="wte-tabs" id="wteTabs" role="group" aria-label="Choose a service"></div>
+<div id="wtePkg"></div>
 
-<div id="weList"></div>
+<h2 class="heading center wte-h">Good to <em>know</em></h2>
+<p class="sub center" style="margin:-.6rem auto 1.4rem;font-size:14px;">Tap a card to flip it.</p>
+<div id="wteFlips"></div>
 
-<div class="cta-row" style="margin-top:2rem;"><a class="btn btn-primary" href="services.html">See All Services</a> <a class="btn btn-secondary" href="book.html">Not Sure? Book a Free Consultation</a></div>
+<div class="kim-box" style="max-width:860px;margin:2.4rem auto 0;"><div class="kim-label">Please keep in mind</div><div class="kim-text">Full payment is due before work begins, and your lead time starts once I have both your form and your payment. All sales are final, so please read the <a href="policies.html">Terms &amp; Privacy</a> before you book.</div></div>
+
+<div class="cta-row" style="margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;"><a class="btn btn-primary" href="services.html">See All Services</a><a class="btn btn-secondary" href="vault-digitals.html">Browse the Digitals</a></div>
 </section>
 
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=13668ba9"></script>
-<script src="offers.js?v=245cc2a0"></script>
+<script src="site.js?v=1447e07c"></script>
+<script src="offers.js?v=02091602"></script>
 <script>
 (function(){
-  function plain(t){ return String(t).replace(/<[^>]*>/g,''); }
-  function card(o){
-    var tiers = o.tiers && o.tiers.length ? '<div class="prep-box" style="margin-top:0;margin-bottom:1rem;"><strong>Your options</strong><ul>' + o.tiers.map(function(t){ return '<li><b>' + t[0] + ' \u00b7 ' + t[1] + (o.slug === 'the-ensemble' ? ' per person' : '') + '</b>: ' + t[2] + '. ' + t[3] + '</li>'; }).join('') + '</ul></div>' : '';
-    var steps = o.steps.map(function(s, i){ return '<div class="expect-session"><div class="expect-num">0' + (i + 1) + '</div><div><div class="expect-s-title">' + s[0] + '</div><div class="expect-s-text">' + s[1] + '</div></div></div>'; }).join('');
-    var good = '<div class="prep-box"><strong>Good to know</strong><ul>' + o.faqs.map(function(f){ return '<li><b>' + f[0] + '</b> ' + f[1] + '</li>'; }).join('') + '</ul></div>';
-    var firstTier = o.tiers && o.tiers[0];
-    return '<div class="expect-card"><div class="expect-head" data-acc-toggle><div class="expect-head-left"><img class="expect-thumb" src="' + o.coverImage + '" alt="' + plain(o.name) + '"><div class="expect-head-main"><h3 class="card-title">' + o.name + '</h3><div class="expect-head-meta">From ' + o.from + ' \u00b7 ' + o.meta + '</div></div></div><span class="acc-icon">+</span></div>' +
-      '<div class="expect-body"><p class="sub" style="margin-bottom:1rem;">' + plain(o.lead) + '</p>' + tiers + steps + good +
-      '<div class="cta-row" style="margin-top:1.2rem;justify-content:flex-start;"><a class="btn btn-primary book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a><a class="btn btn-ghost" href="' + offerUrl(o) + '">Full details</a></div></div></div>';
+  var JOURNEY = [
+    ['01', 'Pick your service', 'Choose a service and the tier that fits. Each one lists what you get and how long it takes.'],
+    ['02', 'Form and payment', 'Fill out a short form with your details and inspo, and pay upfront. Your lead time starts when I have both.'],
+    ['03', 'Your finished result', 'Your outfits arrive by email as a finished PDF. The Wardrobe Detox is done in person.']
+  ];
+  var sv = OFFERS.filter(function(o){ return o.kind === 'service'; }), cur = 0;
+  function $(i){ return document.getElementById(i); }
+  function plain(t){ return String(t).replace(/<[^>]*>/g, ''); }
+  $('wteTiles').innerHTML = JOURNEY.map(function(j, i){ return '<button type="button" class="wte-tile' + (i ? '' : ' on') + '" role="tab" aria-selected="' + !i + '" data-i="' + i + '"><span>' + j[0] + '</span><b>' + j[1] + '</b></button>'; }).join('');
+  function journey(i){ $('wteJourney').innerHTML = '<span class="wte-n">' + JOURNEY[i][0] + '</span><div><b>' + JOURNEY[i][1] + '</b><p>' + JOURNEY[i][2] + '</p></div>'; Array.prototype.forEach.call($('wteTiles').children, function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); }
+  $('wteTiles').addEventListener('click', function(e){ var b = e.target.closest('.wte-tile'); if (b) journey(+b.getAttribute('data-i')); });
+  journey(0);
+  $('wteTabs').innerHTML = sv.map(function(o, i){ return '<button type="button" class="wte-tab' + (i ? '' : ' on') + '" data-i="' + i + '" aria-pressed="' + !i + '"><b>' + o.name + '</b><span>From ' + o.from.replace(/^From /, '') + (offerClosed(o) ? ' &middot; opening soon' : '') + '</span></button>'; }).join('');
+  function svc(i){
+    cur = i; var o = sv[i];
+    Array.prototype.forEach.call($('wteTabs').children, function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-pressed', k === i); });
+    var tiers = (o.tiers && o.tiers.length) ? '<p class="wte-lab">Your options</p><ul class="wte-opts">' + o.tiers.map(function(t){ return '<li><b>' + t[0] + '</b><i>' + t[1] + (o.slug === 'the-ensemble' ? ' per person' : '') + '</i><span>' + t[2] + '</span></li>'; }).join('') + '</ul>' : '';
+    var cards = o.steps.map(function(s, k){ return { n: k + 1, label: 'Step', title: s[0], meta: 'Step ' + (k + 1) + ' of ' + o.steps.length, does: [s[1]] }; });
+    var go = offerClosed(o) ? offerWaitlistBtn(o, 'btn-primary').replace(' vd-buy', '') : '<a class="btn btn-primary book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a>';
+    $('wtePkg').innerHTML = '<div class="wte-pkg"><div class="wte-pkg-top"><img src="' + o.coverImage + '" alt="' + o.name + ' cover" width="120" height="155"><div><p class="eyebrow" style="margin:0 0 .2rem;">From ' + o.from.replace(/^From /, '') + ' &middot; ' + o.meta + '</p><h3 class="card-title" style="margin:0 0 .4rem;">' + o.name + '</h3><p class="sub" style="margin:0;font-size:15px;">' + plain(o.lead) + '</p></div></div>' + tiers
+      + '<p class="wte-lab">How it works</p>' + sessionStepper(cards)
+      + '<div class="cta-row" style="margin-top:1.2rem;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.6rem;">' + go + '<a class="btn btn-secondary" href="' + offerUrl(o) + '">Full details</a></div></div>';
+    initSteppers($('wtePkg')); if (window.applyBookButtons) applyBookButtons();
+    $('wteFlips').innerHTML = flipCards(o.faqs.map(function(f){ return [f[0], f[1]]; })); initFlips($('wteFlips'));
   }
-  document.getElementById('weList').innerHTML = OFFERS.filter(function(o){ return o.kind === 'service'; }).map(card).join('');
-  if (window.initAccordions) initAccordions('.expect-card');
-  if (window.applyBookButtons) applyBookButtons();
-  var h = (location.hash || '').replace('#','');
+  $('wteTabs').addEventListener('click', function(e){ var b = e.target.closest('.wte-tab'); if (b) svc(+b.getAttribute('data-i')); });
+  var h = (location.hash || '').replace('#', ''); sv.forEach(function(o, i){ if (h === o.slug) cur = i; });
+  svc(cur);
 })();
 </script>
 <script src="https://tally.so/widgets/embed.js"></script>
-<script src="arrows.js?v=ad91749e"></script>
+<script src="arrows.js?v=f147d8af"></script>
 </body>
 </html>

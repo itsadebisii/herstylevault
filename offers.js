@@ -3,7 +3,7 @@
 /* art = the line drawings on the cover picture (see offers-art.js). Add or change them freely. */
 var OFFERS = [
   {
-    slug: 'the-unlock', sessions: [['Session 1','Up to 1 hour · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want fresh outfits from your own closet, plus a targeted shopping list.', tone: 'cream', coverImage: 'images/offers/the-unlock.jpg', art: ['blazer'], kind: 'package', name: 'The Unlock', tag: 'Private Styling Package',
+    slug: 'the-unlock', sessionCards: [{"kind": "before", "title": "Before we start", "meta": "Your prep", "does": ["Send photos of 10 to 15 pieces you love or want worked into your looks.", "Share your inspo. A Pinterest board is perfect.", "I review your pieces and prepare your basic color and body analysis plus three starter outfit boards."]}, {"n": 1, "title": "The Style ID", "meta": "Up to 1 hour · in person or virtual", "does": ["We go through your color and body styling analysis.", "I present outfits 1 to 3 and explain why each one works for you.", "You mark each look Approved, Revise or Replace.", "We note your shopping gaps, then book Session 2."]}, {"n": 2, "title": "The Review & Build", "meta": "Up to 1 hour · in person or virtual", "does": ["We go over your changes to outfits 1 to 3 and confirm what is approved.", "I show you outfits 4 and 5, with the reasoning and price for each piece.", "You tell me what you love and what to swap."]}, {"n": 3, "title": "The Final Look", "meta": "Up to 1 hour · in person or virtual", "does": ["All 5 outfits get your final approval.", "Your shopping list is finalized and sorted by priority.", "We cover next steps and how to remix each look."], "note": "Full payment is due before this session."}, {"kind": "after", "title": "Your Style Guide", "meta": "1 to 2 weeks after Session 3", "does": ["Your color and body analysis.", "A gallery of your 5 looks: the full outfit, the occasion, why it works, what you own and where to buy the rest.", "A shopping checklist sorted by priority, 3 styling swaps and outfit care tips.", "Delivered as a PDF in your private Style Hub."]}], sessions: [['Session 1','Up to 1 hour · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · final review &amp; approval · in person or virtual']], bestIf: ['You want fresh outfits from your own closet', 'You would like a targeted shopping list'], tone: 'cream', coverImage: 'images/offers/the-unlock.jpg', art: ['blazer'], kind: 'package', name: 'The Unlock', tag: 'Private Styling Package',
     from: '$225', fromNote: '/ package', meta: '3 sessions + free first-time consultation',
     short: '3 sessions, 5 complete outfit builds',
     headline: 'Find your style identity, <em>unlocked</em>',
@@ -15,7 +15,7 @@ var OFFERS = [
       ['Your style guide', 'Delivered 1–2 weeks after your final session.']
     ],
     faqs: [
-      ['Is it virtual or in person?', 'Either. Virtual sessions use Google Meet or Zoom. In person means we meet face to face and I can work with the pieces you own to build your outfits. A full closet audit and three shopping trips are part of The Full Reveal, and one guided shopping trip can be added to The Unlock or The Vault Edit. Travel is free within 1 hour of Boston, Northern MA or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
+      ['Is it virtual or in person?', 'Either. Virtual sessions use Google Meet or Zoom. In person means we meet face to face and I can work with the pieces you own to build your outfits. A full closet audit and three shopping trips are part of The Full Reveal, and one guided shopping trip can be added to The Unlock or The Vault Edit. Travel is free within 1 hour of Greater Boston or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
       ['Do I need a lot of clothes?', 'Not at all. Whether you have a full closet or just a few pieces, I work with what you have and identify exactly what is missing.'],
       ['Can you include pieces I already own?', 'Yes. Before your first outfit session, send photos of 10 to 15 pieces you love or want worked into your outfits. I build with them wherever they fit and tell you what is missing. A full closet audit is part of The Full Reveal, and The Wardrobe Detox is available as a separate in-person service.'],
       ['How long does it take?', 'Your first session sits at least 1 week after you book, sessions are at least 1 week apart, and everything wraps within 60 days of your deposit.'],
@@ -25,7 +25,7 @@ var OFFERS = [
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
   {
-    slug: 'the-vault-edit', sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], best: 'Best if you want a deeper refresh: 7 outfits plus the Wardrobe Detox Quick Card and Wardrobe Detox Workbook to help you clear your closet and build from what you keep.', tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
+    slug: 'the-vault-edit', sessionCards: [{"kind": "before", "title": "Before we start", "meta": "Your prep", "does": ["We send you the Wardrobe Detox Quick Card and Workbook when you book.", "Fill in \"Your Keepers\" before Session 1.", "Optional: send photos of 10 to 15 pieces to work into your looks."]}, {"n": 1, "title": "Deep Dive", "meta": "Up to 2 hours · in person or virtual", "does": ["We go through your color and body analysis and your style goals.", "I present outfits 1 to 3 with the reason behind every piece.", "You mark each look Approved, Revise or Replace.", "We note what is missing for your shopping list."]}, {"n": 2, "title": "The Review", "meta": "Up to 1 hour · in person or virtual", "does": ["We revise outfits 1 to 3 together.", "I preview outfits 4 and 5.", "Your shopping list gets updated."]}, {"n": 3, "title": "The Build", "meta": "Up to 1 hour · in person or virtual", "does": ["We review outfits 4 and 5.", "I introduce outfits 6 and 7.", "We check fit, price and store for the new pieces."]}, {"n": 4, "title": "The Final Look", "meta": "Up to 1 hour · in person or virtual", "does": ["All 7 outfits get your final approval.", "Your final shopping list and next steps."], "note": "Full payment is due before this session."}, {"kind": "after", "title": "Your Style Guide", "meta": "1 to 2 weeks after Session 4", "does": ["Your color and body analysis.", "7 outfit spreads: the complete look, the occasion, the reasoning, what you own and links to the rest.", "A shopping checklist, 3 to 5 remix recipes and a one-page wardrobe action plan.", "The Wardrobe Detox Quick Card is included.", "Delivered as a PDF in your private Style Hub."]}], sessions: [['Session 1','Up to 2 hours · main styling session · in person or virtual'],['Session 2','Up to 1 hour · check-in &amp; adjustments · in person or virtual'],['Session 3','Up to 1 hour · mid review · in person or virtual'],['Session 4','Up to 1 hour · final review &amp; approval · in person or virtual']], bestIf: ['You want a deeper refresh with 7 outfits', 'You want to clear your closet first, with the Quick Card and Workbook', 'You want to build from what you keep'], tone: 'blush', coverImage: 'images/offers/the-vault-edit.jpg', art: ['blazer','trousers'], kind: 'package', name: 'The Vault Edit', tag: 'Private Styling Package · Most Popular',
     from: '$400', fromNote: '/ package', meta: '4 sessions + free first-time consultation',
     short: '4 sessions, 7 complete outfit builds',
     headline: 'Build a wardrobe with <em>purpose</em>',
@@ -37,7 +37,7 @@ var OFFERS = [
       ['Your style guide', 'Delivered 1–2 weeks after your final session.']
     ],
     faqs: [
-      ['Is it virtual or in person?', 'Either. Virtual sessions use Google Meet or Zoom. In person means we meet face to face and I can work with the pieces you own to build your outfits. A full closet audit and three shopping trips are part of The Full Reveal, and one guided shopping trip can be added to The Unlock or The Vault Edit. Travel is free within 1 hour of Boston, Northern MA or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
+      ['Is it virtual or in person?', 'Either. Virtual sessions use Google Meet or Zoom. In person means we meet face to face and I can work with the pieces you own to build your outfits. A full closet audit and three shopping trips are part of The Full Reveal, and one guided shopping trip can be added to The Unlock or The Vault Edit. Travel is free within 1 hour of Greater Boston or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
       ['Can you include pieces I already own?', 'Yes. Before your first outfit session, send photos of 10 to 15 pieces you love or want worked into your outfits. I build with them wherever they fit and tell you what is missing. A full closet audit is part of The Full Reveal, and The Wardrobe Detox is available as a separate in-person service.'],
       ['Can I add a shopping trip?', 'Yes, in person only. One Guided Shopping Trip is available as an add-on for $100 (up to 2 hours). Shop retail, thrift or a mix, tied to your shopping list and budget. Travel fees apply. Three shopping trips are included in The Full Reveal.'],
       ['Do I buy the pieces myself?', 'Yes. You get a shopping list with links and you purchase the pieces yourself.'],
@@ -46,12 +46,12 @@ var OFFERS = [
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
   {
-    slug: 'the-full-reveal', sessions: [['Session 1','Up to 2 hours · in person · the breakdown, closet audit, first 3 outfits &amp; planning'],['Sessions 2-4','Up to 2-3 hours each · in-person shopping trips'],['Session 5','Up to 1 hour · in person · The Reveal: trying on every final look together']], best: 'Best if you want a full closet overhaul with in-person shopping trips (in person only).', tone: 'wine', coverImage: 'images/offers/the-full-reveal.jpg', art: ['dressBelted','heel','bag'], kind: 'package', name: 'The Full Reveal', tag: 'Private Styling Package · Premium',
+    slug: 'the-full-reveal', sessionCards: [{"kind": "before", "title": "Before we start", "meta": "Your prep", "does": ["We send you the Wardrobe Detox Guide, Quick Card, Workbook and Shopping Planner when you book.", "Work through them before Session 1 so we hit the ground running.", "Send your inspo and tell me your budget for the shopping trips."]}, {"n": 1, "title": "The Breakdown", "meta": "Up to 2 hours · in person, at your home", "does": ["We start with your wardrobe goals and boundaries.", "Your complete color, body and style analysis.", "A full closet audit, together. You stay in charge of every Keep, Sell and Donate.", "We agree on your first three outfit directions and your shopping priorities.", "We plan your first trip: budget, stores and where we meet."]}, {"n": 2, "title": "Shopping Trip 1", "meta": "Up to 2 to 3 hours · in person", "does": ["We review outfits 1 to 3 and your feedback.", "We visit your prioritized stores, try things on and compare prices.", "You tap Buy or Skip as we go and pay the store yourself.", "We shop for outfits 4 to 7."]}, {"n": 3, "title": "Shopping Trip 2", "meta": "Up to 2 to 3 hours · in person", "does": ["We review outfits 4 to 7 with your feedback.", "We shop the next set of gaps from your list.", "I show you inspiration for outfits 8 to 10."]}, {"n": 4, "title": "Shopping Trip 3", "meta": "Up to 2 to 3 hours · in person", "does": ["We finish your shopping list and fill the last gaps.", "We shop for outfits 8 to 10.", "Your final fit, size and price check."], "note": "Full payment is due before the final session."}, {"n": 5, "title": "The Reveal", "meta": "Up to 1 hour · in person", "does": ["You try on all 10 final looks, with every piece you bought.", "We check fit, comfort and styling, and mark each look Approved or Adjust.", "Before and after photos and a short video. They stay private unless you say yes in writing.", "We go over your shopping list, your check-in call and your PDF."]}, {"kind": "after", "title": "Your Style Guide", "meta": "1 to 2 weeks after The Reveal", "does": ["Your full color, body and style analysis.", "10 approved outfit spreads with links and swaps.", "A prioritized shopping list, your closet action plan and a remix grid.", "The full Wardrobe Detox Guide and Quick Card.", "Plus a follow-up check-in call, included."]}], sessions: [['Session 1','Up to 2 hours · in person · the breakdown, closet audit, first 3 outfits &amp; planning'],['Sessions 2-4','Up to 2-3 hours each · in-person shopping trips'],['Session 5','Up to 1 hour · in person · The Reveal: trying on every final look together']], bestIf: ['You want a full closet overhaul', 'You want shopping trips together', 'You are able to meet in person (in person only)'], tone: 'wine', coverImage: 'images/offers/the-full-reveal.jpg', art: ['dressBelted','heel','bag'], kind: 'package', name: 'The Full Reveal', tag: 'Private Styling Package · Premium',
     from: '$950', fromNote: '/ package · founding client rate', meta: '5 sessions + free first-time consultation',
     short: '5 sessions, 10 outfits, in-person shopping trips',
     headline: 'The full overhaul, <em>in person</em>',
     lead: 'A closet audit, three real shopping trips together, and ten complete outfit builds, ending in a try-on reveal of every final look.',
-    includes: ['10 complete outfit builds', 'Full closet audit, done in person', 'Three in-person shopping trips', 'The Wardrobe Detox Guide (11 pages), Quick Card, Workbook and Shopping Planner', 'Follow-up check-in call included', 'Your style guide PDF, delivered 1–2 weeks after your final session', 'Before and after photos and short video, part of this package'],
+    includes: ['10 complete outfit builds', 'Full closet audit, done in person', 'Three in-person shopping trips', 'The whole Wardrobe Detox Series: Guide (11 pages), Quick Card, Workbook and Shopping Planner, plus the phone app. I use it with you in your sessions if you want the help', 'Follow-up check-in call included', 'Your style guide PDF, delivered 1–2 weeks after your final session', 'Before and after photos and short video, part of this package'],
     steps: [
       ['Free consultation (first-time clients)', 'Fill out the intake form and book your free 30-minute call on Google Meet or Zoom. No commitment.'],
       ['Five sessions', 'Session 1 (up to 2 hours): the breakdown, closet audit, your first 3 outfits and planning. Sessions 2 to 4 (up to 2–3 hours each): in-person shopping trips. Session 5 (up to 1 hour): The Reveal, trying on every final look together.'],
@@ -60,7 +60,7 @@ var OFFERS = [
     faqs: [
       ['Who pays for the clothes?', 'You do. You pay each retailer directly at checkout. I never charge or hold payment on your behalf.'],
       ['Why are photos and video required?', 'Before and after photos and short video document your progress and help build your style guide. Using them for marketing is always optional and separate.'],
-      ['Is it in person?', 'Yes, every session is in person: the closet audit, the shopping trips and The Reveal. Travel is free within 1 hour of Boston, Northern MA or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
+      ['Is it in person?', 'Yes, every session is in person: the closet audit, the shopping trips and The Reveal. Travel is free within 1 hour of Greater Boston or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
       ['How long does it take?', 'Your first session sits at least 1 week after you book, sessions are at least 1 week apart, and everything wraps within 90 days of your deposit.']
     ],
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
@@ -149,8 +149,8 @@ var OFFERS = [
       ['We detox your closet', 'I come to you and we work through it together.']
     ],
     faqs: [
-      ['Where is it available?', 'In person, free of travel fees within 1 hour of Boston, Northern MA or Southern NH. A $25 travel fee applies for 1 to 2.5 hours. Farther than that, email me first.'],
-      ['Is this the same as The Wardrobe Detox Bundle?', 'No. The service is in person with me. The Wardrobe Detox Bundle (the Guide, Quick Card, Workbook and Shopping Planner) is the do-it-yourself version. The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner, and The Vault Edit includes the Quick Card and the Workbook.'],
+      ['Where is it available?', 'In person, free of travel fees within 1 hour of Greater Boston or Southern NH. A $25 travel fee applies for 1 to 2.5 hours. Farther than that, email me first.'],
+      ['Is this the same as The Wardrobe Detox Series?', 'No. The service is in person with me. The Wardrobe Detox Series (the Guide, Quick Card, Workbook and Shopping Planner) is the do-it-yourself version. The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner, and The Vault Edit includes the Quick Card and the Workbook.'],
       ['How far ahead should I book?', 'At least 1 week ahead.']
     ]
   }
@@ -162,18 +162,57 @@ function offerUrl(o){ return (o.kind === 'package' ? 'package-' : 'service-') + 
 
 /* The same card on the Packages, Services and Shop pages */
 var OFFER_TAG_NOTE = { 'the-unlock':'Starter', 'the-vault-edit':'Most Popular', 'the-full-reveal':'Premium' };
+/* Session by Session: one card at a time with Back / Next, so it never turns into a long scroll */
+function sessionStepper(cards){
+  function li(t){ return '<li>' + t + '</li>'; }
+  return '<div class="ss" data-ss><div class="ss-stack">' + cards.map(function(c, i){
+    var mark = c.n ? '<span class="ss-n">' + c.n + '</span>' : '<span class="ss-n ss-ico" aria-hidden="true">' + (c.kind === 'after' ? '\u2713' : '\u2726') + '</span>';
+    return '<div class="ss-card' + (c.kind ? ' ss-' + c.kind : '') + (i ? '' : ' on') + '" data-i="' + i + '"' + (i ? ' aria-hidden="true"' : '') + '><div class="ss-top">' + mark + '<div><p class="ss-meta">' + c.meta + '</p><h3 class="ss-t">' + (c.n ? (c.label || 'Session') + ' ' + c.n + ': ' : '') + c.title + '</h3></div></div><ul class="ss-list">' + c.does.map(li).join('') + '</ul>' + (c.note ? '<p class="ss-note">' + c.note + '</p>' : '') + '</div>';
+  }).join('') + '</div><div class="ss-nav"><button type="button" class="ss-btn" data-ss-prev aria-label="Previous step">\u2190 Back</button><span class="ss-dots" role="group" aria-label="Steps">' + cards.map(function(c, i){ return '<button type="button" class="ss-dot' + (i ? '' : ' on') + '" data-ss-go="' + i + '" aria-label="Step ' + (i + 1) + ' of ' + cards.length + '"></button>'; }).join('') + '</span><button type="button" class="ss-btn ss-next" data-ss-next aria-label="Next step">Next \u2192</button></div></div>';
+}
+function initSteppers(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-ss]'), function(el){
+    var cards = el.querySelectorAll('.ss-card'), dots = el.querySelectorAll('.ss-dot'), prev = el.querySelector('[data-ss-prev]'), next = el.querySelector('[data-ss-next]'), at = 0, x0 = null;
+    function go(n){ at = Math.max(0, Math.min(cards.length - 1, n)); Array.prototype.forEach.call(cards, function(c, i){ c.classList.toggle('on', i === at); c.setAttribute('aria-hidden', i === at ? 'false' : 'true'); }); Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle('on', i === at); }); prev.disabled = at === 0; next.disabled = at === cards.length - 1; }
+    prev.addEventListener('click', function(){ go(at - 1); }); next.addEventListener('click', function(){ go(at + 1); });
+    Array.prototype.forEach.call(dots, function(d){ d.addEventListener('click', function(){ go(+d.getAttribute('data-ss-go')); }); });
+    el.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    el.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); x0 = null; });
+    go(0);
+  });
+}
+
+/* While styling sessions are closed (HSV_SESSIONS_OPEN in site.js), packages and The Wardrobe Detox service show "opening soon" and a waitlist button */
+function offerClosed(o){ return typeof HSV_SESSIONS_OPEN !== 'undefined' && !HSV_SESSIONS_OPEN && (o.kind === 'package' || o.slug === 'the-wardrobe-detox'); }
+function offerWaitlistBtn(o, cls){ return '<a class="btn ' + (cls || 'btn-secondary') + ' vd-buy" href="' + hsvWaitlistUrl(o.name) + '">Join the Waitlist</a>'; }
+/* "Best if" drop box: the short bold label opens a few easy bullets (packages only) */
+function bestBox(o){
+  if (!o.bestIf || !o.bestIf.length) return '';
+  return '<details class="best-box"><summary><b>Best if</b><span class="best-plus" aria-hidden="true"></span></summary><ul>' + o.bestIf.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></details>';
+}
 function offerCard(o){
   function plain(t){ return String(t).replace(/<[^>]*>/g, ''); }
   var url = offerUrl(o), pkg = o.kind === 'package';
   var cover = '<div class="vd-cover has-img"><img src="' + o.coverImage + '" alt="' + plain(o.name) + ' cover" loading="lazy"></div>';
-  var best = o.best ? '<p class="vd-desc"><b>' + o.best.split(' ').slice(0, 2).join(' ') + '</b> ' + o.best.split(' ').slice(2).join(' ') + '</p>' : '';
-  return '<div class="vd-card tone-' + (o.tone || 'cream') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
+  var best = bestBox(o);
+  return '<div class="vd-card tone-' + (o.tone || 'cream') + (offerClosed(o) ? ' is-soon' : '') + '"><a class="vd-media" href="' + url + '" aria-label="Details: ' + plain(o.name) + '">' + cover + '</a><div class="vd-body">' +
     '<div class="vd-toprow"><p class="vd-eyebrow">' + (pkg ? (OFFER_TAG_NOTE[o.slug] || 'Private Styling Package') : o.tag) + '</p><a class="vd-peek" href="' + url + '">See more <i aria-hidden="true">\u2192</i></a></div>' +
-    '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time') + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '') + '<p class="vd-desc">' + o.short + '</p>' +
+    '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (offerClosed(o) ? 'Opening soon' : (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time')) + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '<p class="vd-desc">' + o.short + '</p>') +
     '<p class="vd-prices"><span class="price">' + (pkg ? o.from + ' <small>/ package</small>' : 'From ' + o.from + (o.fromNote.indexOf('per person') > -1 ? ' <small>per person</small>' : '')) + '</span></p>' +
-    (pkg ? '<p class="vd-desc">' + o.meta + '</p>' : '') +
-    '<div class="vd-actions">' + (pkg
+    (pkg ? '<p class="vd-desc">Free first-time consultation included</p>' : '') +
+    '<div class="vd-actions">' + (offerClosed(o) ? offerWaitlistBtn(o, o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') : pkg
       ? '<a class="btn ' + (o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') + ' vd-buy" href="book.html" data-consult="choose">Book ' + o.name + '</a>'
       : '<a class="btn btn-primary vd-buy book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a>') +
     '</div></div></div>';
+}
+
+
+/* "Tap to flip" cards: a question on the front, the answer on the back */
+function flipCards(items){
+  return '<div class="flips">' + items.map(function(f){
+    return '<button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-q"><b>' + f[0] + '</b><i aria-hidden="true">+</i></span><span class="flip-a">' + f[1] + '</span></span></button>';
+  }).join('') + '</div>';
+}
+function initFlips(root){
+  Array.prototype.forEach.call(root.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
 }
