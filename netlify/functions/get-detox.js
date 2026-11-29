@@ -4,7 +4,7 @@
 // GET ?session_id=cs_...&item=guide&part=0..N-1      -> that slice of that file
 // Env vars: STRIPE_SECRET_KEY (already set), GUIDE_KEY (guide.enc), QUICKCARD_KEY (quick-card.enc), DETOX_KEY (workbook.enc, planner.enc).
 // The price on the order says which product it was. These must equal the Stripe Payment Link prices:
-//   Workbook $12.99, Shopping Planner $7.99, Complete Bundle $39.99 (change with the env vars below if you change the price).
+//   Workbook $13.99, Shopping Planner $8.99, Complete Bundle $47.99 (change with the env vars below if you change the price).
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -18,9 +18,9 @@ const FILES = {
 };
 function products() {
   const p = {};
-  p[cents('DETOX_WORKBOOK_CENTS', '1299')] = { key: 'workbook', name: 'The Wardrobe Detox Workbook: Closet to Outfits', items: ['workbook'] };
-  p[cents('DETOX_PLANNER_CENTS', '799')] = { key: 'planner', name: 'The Wardrobe Detox Shopping Planner', items: ['planner'] };
-  p[cents('DETOX_BUNDLE_CENTS', '3999')] = { key: 'bundle', name: 'The Complete Wardrobe Detox Bundle', items: ['guide', 'quickcard', 'workbook', 'planner'] };
+  p[cents('DETOX_WORKBOOK_CENTS', '1399')] = { key: 'workbook', name: 'The Wardrobe Detox Workbook: Closet to Outfits', items: ['workbook'] };
+  p[cents('DETOX_PLANNER_CENTS', '899')] = { key: 'planner', name: 'The Wardrobe Detox Shopping Planner', items: ['planner'] };
+  p[cents('DETOX_BUNDLE_CENTS', '4799')] = { key: 'bundle', name: 'The Complete Wardrobe Detox Bundle', items: ['guide', 'quickcard', 'workbook', 'planner'] };
   return p;
 }
 const PART_BYTES = 3 * 1024 * 1024;

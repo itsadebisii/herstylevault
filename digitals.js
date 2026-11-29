@@ -330,7 +330,7 @@ var DIGITALS = [
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
           {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: the Gap Builder and session prep list', locked:true}
         ],
-        price: '$12.99', priceNote: 'one-time',
+        price: '$13.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
@@ -361,7 +361,7 @@ var DIGITALS = [
           {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
           {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
-        price: '$7.99', priceNote: 'one-time',
+        price: '$8.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
@@ -393,7 +393,7 @@ var DIGITALS = [
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
         ],
-        price: '$39.99', priceNote: 'one-time',
+        price: '$47.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
         steps: [
           ['Check out once', 'No account and no subscription.'],
