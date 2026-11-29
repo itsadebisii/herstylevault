@@ -1655,3 +1655,14 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 @keyframes tryFade{from{opacity:0}to{opacity:1}}
 @keyframes tryPop{from{opacity:0; transform:translateY(14px) scale(.95)}to{opacity:1; transform:none}}
 @media (prefers-reduced-motion:reduce){.try-pop,.try-box{animation:none;}}
+
+/* Phone: a sticky strip to switch versions, so you never scroll down to a picker and back up to the pictures */
+.dg-tabs{display:none;}
+@media (max-width:860px){
+  .dg-tabs{display:flex; gap:8px; position:sticky; top:61px; z-index:40; margin:0 -16px 12px; padding:8px 16px; overflow-x:auto; scrollbar-width:none; background:rgba(250,249,246,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .dg-tabs::-webkit-scrollbar{display:none;}
+  .dg-tab{flex:none; display:flex; align-items:baseline; gap:6px; padding:8px 14px; border:1.5px solid #D9D2C8; border-radius:999px; background:#fff; color:#181716; font:600 13px var(--font-body); white-space:nowrap; cursor:pointer;}
+  .dg-tab i{font-style:normal; font-weight:500; color:#7A1321;}
+  .dg-tab.on{border-color:#7A1321; background:#7A1321; color:#FAF9F6;} .dg-tab.on i{color:#F6EAE7;}
+  .dg-tabs ~ .dg-hero .dg-opts{display:none;}
+}
