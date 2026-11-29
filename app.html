@@ -13,12 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF9F6;color:#181716;font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
-.b{font:600 28px "Cormorant Garamond",serif}.b i{color:#7A1321;font-style:normal}
+.b{font:600 28px "Cormorant Garamond",serif}.b .h{color:#7A1321}
 p{color:#5E5A54;margin:10px 0 0}a{color:#7A1321}
 </style>
 </head>
 <body>
-<div id="msg"><div class="b">Her<i>Style</i>Vault</div><p id="t">Opening your app&hellip;</p></div>
+<div id="msg"><div class="b"><span class="h">Her</span>StyleVault</div><p id="t">Opening your app&hellip;</p></div>
 <script>
 /* Opens the phone Shopping Planner for a verified purchase. The Planner's code is not on this page: it is
    delivered by the same secure function as your downloads, only after Stripe confirms the order. */
@@ -36,6 +36,8 @@ p{color:#5E5A54;margin:10px 0 0}a{color:#7A1321}
       if (i >= it.parts) {
         var all = new Uint8Array(total), o = 0; got.forEach(function(g){ all.set(g, o); o += g.length; });
         var html = new TextDecoder('utf-8').decode(all);
+        var fn = String((res.j.summary && res.j.summary.firstName) || '').replace(/[^A-Za-z\u00C0-\u017F' -]/g, '').trim().slice(0, 14);
+        window.HSV_NAME_HINT = fn ? fn.charAt(0).toUpperCase() + fn.slice(1).toLowerCase() : '';
         document.open(); document.write(html); document.close();
         return;
       }
