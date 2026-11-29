@@ -476,6 +476,7 @@ var DIGITALS = [
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
     coverImage: 'images/digitals/coloring-book-cover.jpg',
+    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the collection cover on shop cards; more editions get added to it */
     previews: [
       {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample coloring page: The Olive Martini scene'},
       {src:'images/digitals/cb-heels.jpg', alt:'Sample coloring page: a pair of statement heels'},
