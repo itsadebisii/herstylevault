@@ -1774,3 +1774,47 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 .hi-photo{padding-top:44px;}
 .hi-photo::before{inset:58px 14px 0 0;}
 .hi-photo>img.hi-hg{position:absolute; z-index:2; top:0; left:calc(50% + 7px); width:78px; height:auto; transform:translateX(-50%); aspect-ratio:auto; border:0; border-radius:0; background:none; object-fit:contain;}
+
+/* ===== Cohesion pass: the inner pages join the new look ===== */
+.btn,.btn-primary,.btn-secondary,.vd-peek{border-radius:999px;}
+.nav-links a .nav-script{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:1.42em; line-height:1; letter-spacing:0; color:var(--accent);}
+.loc-card,.pkg-card,.why-item,.kim-box,.policy-highlight{background:transparent; border:1.5px solid #8B1226; border-radius:26px;}
+.loc-card{padding:1.2rem 1.2rem 1.4rem;}
+.loc-swatch{border-radius:18px; border:0;}
+.loc-title{font-size:1.5rem;}
+.band.stone{border-radius:26px !important;}
+.acc-item,.policy-item{border:1.5px solid #8B1226; border-radius:22px; margin-bottom:10px; background:transparent; overflow:hidden;}
+.acc-grid{gap:0;}
+.acc-q,.policy-head{padding-left:18px; padding-right:18px;}
+.acc-a,.policy-body{padding-left:18px; padding-right:18px;}
+.why-item h4{font-size:1.25rem;}
+.ct-form input,.ct-form select,.ct-form textarea{border-radius:18px;}
+.ct-form .btn{border-radius:999px;}
+[data-page="how"] .pkg-tag{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#7A1321; color:#FAF9F6; font:600 13px var(--font-body); letter-spacing:0; margin-bottom:.8rem;}
+.bk-soon{text-align:center; align-items:center;}
+.bk-soon .bk-hg{width:74px; height:auto; display:block; margin:0 auto .4rem;}
+.bk-soon .bk-steps{text-align:left;}
+.bk-soon .btn{align-self:center !important;}
+.bk-grid{display:flex !important; justify-content:center; flex-wrap:wrap;}
+.bk-grid>.pkg-card{flex:1 1 300px; max-width:460px;}
+
+/* ===== Phones and iPads: text is centered, like on the big screen sections ===== */
+@media (max-width:1024px){
+  .hero-grid>div:first-child{text-align:center;}
+  .hero-sub{margin-left:auto; margin-right:auto;}
+  .hero .badges,.hero-actions,.hero-links{justify-content:center;}
+  .hero-actions .btn{width:100%; max-width:420px;}
+  .dg-info{text-align:center;}
+  .dg-info .dg-price,.dg-info .dg-assure,.dg-info .dg-cta,.dg-info .sub{justify-content:center;}
+  .dg-info .sub,.dg-info .dg-soon{margin-left:auto; margin-right:auto;}
+  .dg-info .dg-soon{border-left:0; padding-left:0;}
+  .dg-info .dg-acc,.dg-info .acc-item,.dg-info .acc-q,.dg-info .acc-a,.dg-info .best-box,.dg-info .ss,.dg-info ul,.dg-info ol{text-align:left;}
+  .dg-info .dg-assure{text-align:center;}
+  .wait-card{text-align:center; align-items:center;}
+  .wait-card .wait-tx{text-align:center;}
+  .vd-card .vd-body,.vd-card .vd-title,.vd-card .card-title,.vd-card .vd-blurb,.vd-card p,.vd-card .vd-price,.vd-card .vd-from{text-align:center;}
+  .sf-card blockquote,.try-box{text-align:center;}
+  .offer-hero .crumb{text-align:center;}
+}
+@media (max-width:1024px){ .crumb{text-align:center;} .vd-toprow{justify-content:center; gap:.8rem;} }
+@media (max-width:1024px){ .crumb{display:block; width:100%;} }

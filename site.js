@@ -29,7 +29,7 @@ ${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="
 <li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
 <li><a href="locations.html">Locations</a></li>
-<li><a href="about.html">About</a></li>
+<li><a href="about.html">Meet your <em class="nav-script">Stylist</em></a></li>
 <li><a href="contact.html">Contact</a></li>
 <li class="has-dropdown"><a class="dd-label" href="faq.html">FAQ</a><div class="dropdown">
 <a href="faq.html">FAQ</a>
@@ -74,7 +74,7 @@ const FOOTER_HTML = `<div class="wrap">
 <div class="footer-connect"><a href="mailto:hello@herstylevault.com">hello@herstylevault.com</a><a href="https://instagram.com/herstylevault.official" target="_blank" rel="noopener">Instagram</a><a href="https://tally.so/r/Np8azj" target="_blank" rel="noopener">Leave a Testimonial</a></div>
 <p class="footer-privacy"><strong>Your privacy matters.</strong> Your session details, personal information, and photos are never shared publicly without your explicit written permission.</p>
 <div class="footer-bottom">
-<div class="footer-locs"><span>Greater Boston</span><span>Northern MA</span><span>Southern NH</span><span>Virtual Nationwide</span></div>
+<div class="footer-locs"><span>Greater Boston</span><span>Southern NH</span><span>Virtual Nationwide</span></div>
 <span class="footer-copy">© 2026 HerStyleVault</span>
 </div>
 </div>`;
@@ -381,7 +381,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     occasion: {n:'Occasion Edit', p:'From $55', u:'service-occasion-edit.html', t:'Outfits for one event or trip, built around your style and emailed to you as a finished PDF.'},
     ensemble: {n:'The Ensemble', p:'From $95 per person', u:'service-ensemble.html', t:'Everyone in your group gets their own outfits, pulled around one shared vibe.'},
     mini:     {n:'The Mini Collection', p:'From $240', u:'service-mini-collection.html', t:'A small set of new pieces that all mix and match, sourced for you with shopping links.'},
-    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Boston, Northern MA and Southern NH).'},
+    detox:    {n:'The Wardrobe Detox', p:'From $225', u:'service-wardrobe-detox.html', t:'I come to you and we declutter and reorganize your closet in one visit (near Greater Boston and Southern NH).'},
     guide:    {n:'The Wardrobe Detox Guide', p:'$28.99', u:'digital-wardrobe-detox-bundle.html?opt=guide', t:'An 11-page PDF with the step-by-step method to reset your closet on your own, today. It is step 1 of the Wardrobe Detox Series.'},
     quickcard:{n:'The Wardrobe Detox Quick Card', p:'$9.99', u:'digital-wardrobe-detox-bundle.html?opt=checklist', t:'One card to tick off while you declutter: three zones, Keep, Sell, Donate and a selling plan. Print it, or tap through it on your phone.'},
     workbook: {n:'The Wardrobe Detox Workbook', p:'$13.99', u:'digital-wardrobe-detox-bundle.html?opt=workbook', t:'Turn what you kept into outfits: count your keepers, build 10 outfits and plan how to fill the gaps. Also opens on your phone.'},

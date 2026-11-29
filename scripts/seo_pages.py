@@ -4,7 +4,7 @@ import re, json, html, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 META = {
- 'index.html': (None, "Personal stylist serving Boston, Northern MA, Southern NH and virtually nationwide. Color analysis, closet edits and outfit building. Book a free call."),
+ 'index.html': (None, "Personal stylist serving Greater Boston, Southern NH and virtually nationwide. Color analysis, closet edits and outfit building. Book a free call."),
  'about.html': (None, "Meet Adebisi, the Boston-area personal stylist behind HerStyleVault. Learn her approach to color, body shape and building outfits that fit your real life."),
  'book.html': ("Book a Personal Stylist | HerStyleVault", "Book a free personal styling consultation or a returning-client session with HerStyleVault. In person near Boston and Southern NH, or virtual anywhere."),
  'faq.html': ("Personal Styling FAQ: Pricing & Sessions | HerStyleVault", "Answers about personal styling packages, pricing, virtual and in-person sessions, travel, deposits and what is included with HerStyleVault. Read first."),
@@ -18,7 +18,7 @@ META = {
  'services.html': (None, "À la carte personal styling: Occasion Edit, The Ensemble, Mini Collection and Wardrobe Detox. Pay upfront, send your inspo and get your outfits by email."),
  'shop.html': (None, "Shop HerStyleVault: private styling packages from $225, à la carte services, and Vault Digitals like the Signature Style Report. Start where it suits you."),
  'contact.html': ("Contact HerStyleVault | Ask a Styling Question", "Send HerStyleVault a message with a question about styling, booking or your report. We reply within 2 to 3 business days."),
- 'locations.html': (None, "Personal stylist in Boston, Northern MA and Southern NH, plus virtual styling nationwide. See travel areas and fees and how to book a free consultation."),
+ 'locations.html': (None, "Personal stylist in Greater Boston and Southern NH, plus virtual styling nationwide. See travel areas and fees and how to book a free consultation."),
  'offer.html': (None, "Personal styling packages and services from HerStyleVault: what is included, how it works and pricing for each. In person near Boston or virtual."),
  'color-style-analysis.html': ("Start Your Signature Style Report Quiz | HerStyleVault", "Answer 26 quick questions about your coloring and body to get your personalized Signature Style Report with your color season and body shape."),
 }
@@ -47,7 +47,7 @@ BUSINESS = {
  "@type": ["ProfessionalService", "LocalBusiness"],
  "@id": SITE + "/#business",
  "name": "HerStyleVault",
- "description": "Personal stylist and wardrobe consultant for women in Boston, Northern MA and Southern NH, with virtual styling nationwide. Color analysis, body shape styling, outfit building and closet edits.",
+ "description": "Personal stylist and wardrobe consultant for women in Greater Boston and Southern NH, with virtual styling nationwide. Color analysis, body shape styling, outfit building and closet edits.",
  "url": SITE, "email": "hello@herstylevault.com",
  "image": SITE + "/images/Hero_Closet.jpg",
  "priceRange": "$28.99-$725",
@@ -99,7 +99,7 @@ for f in sorted(os.listdir('.')):
     if f in ('index.html', 'locations.html'):
         ld = dict(BUSINESS)
         if f == 'locations.html':
-            ld['description'] = "Personal stylist serving Greater Boston, Northern Massachusetts and Southern New Hampshire in person, and clients anywhere in the US virtually. Free first consultation."
+            ld['description'] = "Personal stylist serving Greater Boston and Southern New Hampshire in person, and clients anywhere in the US virtually. Free first consultation."
         h = put_ld(h, ld)
     if f in ('digital.html', 'offer.html') and 'name="robots"' not in h:
         h = h.replace('</title>', '</title>\n<meta name="robots" content="noindex, follow">', 1)
