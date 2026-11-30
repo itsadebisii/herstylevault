@@ -77,11 +77,11 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, and outfit ideas to start with',
         lead: "A 10-page color report built from 12 quick questions and an optional photo. You get your color season and a palette arranged around your face, the shades to avoid, how to wear your colors, hair, makeup and nail tones, and outfit formulas for the occasions you choose. It is the report that is included with The Unlock package.",
         previews: [
-          {src:'images/digitals/preview-starter-1-w.jpg', alt:'Sample report page: your palette of power neutrals, signature colors and accents, with your metal tone'},
-          {src:'images/digitals/preview-starter-2-w.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-starter-3-w.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-starter-4-locked-w.jpg', alt:'Blurred report page: hair, makeup and nail shades for your coloring', locked:true},
-          {src:'images/digitals/preview-starter-5-locked-w.jpg', alt:'Blurred report page: outfit formulas for the occasions you choose', locked:true}
+          {src:'images/digitals/preview-starter-1-c.jpg', alt:'Sample report page: your palette of power neutrals, signature colors and accents, with your metal tone'},
+          {src:'images/digitals/preview-starter-2-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-starter-3-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-starter-4-locked-c.jpg', alt:'Blurred report page: hair, makeup and nail shades for your coloring', locked:true},
+          {src:'images/digitals/preview-starter-5-locked-c.jpg', alt:'Blurred report page: outfit formulas for the occasions you choose', locked:true}
         ],
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -121,13 +121,13 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, your <em>shape</em> and a plan for your closet',
         lead: "A 15-page report built from 20 quick questions and an optional photo. You get your color season and palette, your body shape and what to wear for it, outfit formulas, a 12-piece starter capsule with shop links, and a closet audit checklist so you know what to keep, tailor and replace. It is the report that is included with The Vault Edit package.",
         previews: [
-          {src:'images/digitals/preview-blueprint-1-w.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-blueprint-2-w.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-blueprint-3-w.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
-          {src:'images/digitals/preview-blueprint-4-w.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
-          {src:'images/digitals/preview-blueprint-5-locked-w.jpg', alt:'Blurred report page: outfit formulas for the occasions you chose', locked:true},
-          {src:'images/digitals/preview-blueprint-6-locked-w.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
-          {src:'images/digitals/preview-blueprint-7-locked-w.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
+          {src:'images/digitals/preview-blueprint-1-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-blueprint-2-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-blueprint-3-c.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
+          {src:'images/digitals/preview-blueprint-4-c.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
+          {src:'images/digitals/preview-blueprint-5-locked-c.jpg', alt:'Blurred report page: outfit formulas for the occasions you chose', locked:true},
+          {src:'images/digitals/preview-blueprint-6-locked-c.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
+          {src:'images/digitals/preview-blueprint-7-locked-c.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
         ],
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -172,18 +172,18 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, your <em>shape</em> and exactly what to wear, all in one detailed report',
         lead: "A 21-page personal style report built from your answers and your photo, using the same method I use with real clients. You get your color season and a palette arranged around your face, your body shape and what to wear for it, your style persona, outfit formulas, a 12-piece starter capsule with live shop links, six complete outfit recipes, fabrics and patterns picked for you, and a closet audit. It is the report that is included with The Full Reveal package.",
         previews: [
-          {src:'images/digitals/preview-signature-1-w.jpg', alt:'Sample report page: your style at a glance, with your color season, body shape and style persona'},
-          {src:'images/digitals/preview-signature-2-w.jpg', alt:'Sample report page: your style persona, 3-piece formula and full color palette'},
-          {src:'images/digitals/preview-signature-3-w.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-signature-4-w.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-signature-5-w.jpg', alt:'Sample report page: put your colors to work, with the 60-30-10 rule and color stories'},
-          {src:'images/digitals/preview-signature-6-w.jpg', alt:'Sample report page: hair, makeup and nail shades for your coloring'},
-          {src:'images/digitals/preview-signature-7-w.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
-          {src:'images/digitals/preview-signature-8-w.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
-          {src:'images/digitals/preview-signature-9-w.jpg', alt:'Sample report page: patterns you can wear, picked from your colors and your style'},
-          {src:'images/digitals/preview-signature-10-locked-w.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
-          {src:'images/digitals/preview-signature-11-locked-w.jpg', alt:'Blurred report page: six complete outfit recipes', locked:true},
-          {src:'images/digitals/preview-signature-12-locked-w.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
+          {src:'images/digitals/preview-signature-1-c.jpg', alt:'Sample report page: your style at a glance, with your color season, body shape and style persona'},
+          {src:'images/digitals/preview-signature-2-c.jpg', alt:'Sample report page: your style persona, 3-piece formula and full color palette'},
+          {src:'images/digitals/preview-signature-3-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-signature-4-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-signature-5-c.jpg', alt:'Sample report page: put your colors to work, with the 60-30-10 rule and color stories'},
+          {src:'images/digitals/preview-signature-6-c.jpg', alt:'Sample report page: hair, makeup and nail shades for your coloring'},
+          {src:'images/digitals/preview-signature-7-c.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
+          {src:'images/digitals/preview-signature-8-c.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
+          {src:'images/digitals/preview-signature-9-c.jpg', alt:'Sample report page: patterns you can wear, picked from your colors and your style'},
+          {src:'images/digitals/preview-signature-10-locked-c.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
+          {src:'images/digitals/preview-signature-11-locked-c.jpg', alt:'Blurred report page: six complete outfit recipes', locked:true},
+          {src:'images/digitals/preview-signature-12-locked-c.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
         ], /* sneak peek pages (portrait, sample client). Slide 1 is always the cover. */
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -293,11 +293,11 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-guide-cover.jpg',
         previews: [
           {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-guide-p5-w.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
-          {src:'images/digitals/detox-guide-p4-w.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
-          {src:'images/digitals/detox-guide-p9-w.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
-          {src:'images/digitals/detox-guide-b8-w.jpg', alt:'Blurred guide page: the Selling Workflow and platform cheat sheet', locked:true},
-          {src:'images/digitals/detox-guide-b2-w.jpg', alt:'Blurred guide page: How It Works', locked:true}
+          {src:'images/digitals/detox-guide-p5-c.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
+          {src:'images/digitals/detox-guide-p4-c.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
+          {src:'images/digitals/detox-guide-p9-c.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
+          {src:'images/digitals/detox-guide-b8-c.jpg', alt:'Blurred guide page: the Selling Workflow and platform cheat sheet', locked:true},
+          {src:'images/digitals/detox-guide-b2-c.jpg', alt:'Blurred guide page: How It Works', locked:true}
         ], /* sneak peek pages; slide 1 is always the cover */
         price: '$28.99', priceNote: 'one-time',
         steps: [
@@ -347,8 +347,8 @@ var DIGITALS = [
           {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
           {src:'images/digitals/detox-app-score-v2.jpg', alt:'The Wardrobe Detox on a phone: the Detox scoreboard counting Keep, Sell and Donate'},
-          {src:'images/digitals/quick-card-front-w.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
-          {src:'images/digitals/quick-card-back-blur-w.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
+          {src:'images/digitals/quick-card-front-c.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
+          {src:'images/digitals/quick-card-back-blur-c.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
         ],
         price: '$9.99', priceNote: 'one-time',
         soonNote: 'Coming soon: the printable Quick Card for a quick reset.',
@@ -386,8 +386,8 @@ var DIGITALS = [
           {src:'images/digitals/detox-app-keepers-v2.jpg', alt:'The Wardrobe Detox on a phone: counting kept pieces in each category with top 3 favorites'},
           {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
           {src:'images/digitals/detox-app-gaps-v2.jpg', alt:'The Wardrobe Detox on a phone: closing the gaps by owning, altering, borrowing, thrifting or buying'},
-          {src:'images/digitals/detox-workbook-builder-w.jpg', alt:'Workbook page: the Outfit Builder'},
-          {src:'images/digitals/detox-workbook-gap-blur-w.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
+          {src:'images/digitals/detox-workbook-builder-c.jpg', alt:'Workbook page: the Outfit Builder'},
+          {src:'images/digitals/detox-workbook-gap-blur-c.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
         price: '$13.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -422,8 +422,8 @@ var DIGITALS = [
           {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
           {src:'images/digitals/detox-app-shoplog-v2.jpg', alt:'The Wardrobe Detox on a phone: the shopping log marking each try-on Buy, Maybe or Skip'},
-          {src:'images/digitals/detox-planner-front-w.jpg', alt:'Planner page: Before You Shop'},
-          {src:'images/digitals/detox-planner-log-blur-w.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
+          {src:'images/digitals/detox-planner-front-c.jpg', alt:'Planner page: Before You Shop'},
+          {src:'images/digitals/detox-planner-log-blur-c.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
         price: '$8.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -461,9 +461,9 @@ var DIGITALS = [
           {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
           {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
           {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
-          {src:'images/digitals/quick-card-front-w.jpg', alt:'Quick Card front'},
-          {src:'images/digitals/detox-workbook-builder-w.jpg', alt:'Workbook: the Outfit Builder'},
-          {src:'images/digitals/detox-planner-front-w.jpg', alt:'Shopping Planner: Before You Shop'}
+          {src:'images/digitals/quick-card-front-c.jpg', alt:'Quick Card front'},
+          {src:'images/digitals/detox-workbook-builder-c.jpg', alt:'Workbook: the Outfit Builder'},
+          {src:'images/digitals/detox-planner-front-c.jpg', alt:'Shopping Planner: Before You Shop'}
         ],
         price: '$47.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -516,13 +516,13 @@ var DIGITALS = [
     coverImage: 'images/digitals/coloring-book-cover-v2.jpg',
     cardCover: 'images/digitals/coloring-book-cover-v2.jpg',
     previews: [
-      {src:'images/digitals/cb-olive-martini-w.jpg', alt:'Sample coloring page: The Olive Martini scene'},
-      {src:'images/digitals/cb-heels-w.jpg', alt:'Sample coloring page: a pair of statement heels'},
-      {src:'images/digitals/cb-handbag-w.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
-      {src:'images/digitals/cb-margarita-w.jpg', alt:'Sample coloring page: The Margarita scene'},
-      {src:'images/digitals/cb-maitai-w.jpg', alt:'Sample coloring page: The Mai Tai scene'},
-      {src:'images/digitals/cb-b1-w.jpg', alt:'Blurred coloring page from the book', locked:true},
-      {src:'images/digitals/cb-b2-w.jpg', alt:'Blurred coloring page from the book', locked:true}
+      {src:'images/digitals/cb-olive-martini-c.jpg', alt:'Sample coloring page: The Olive Martini scene'},
+      {src:'images/digitals/cb-heels-c.jpg', alt:'Sample coloring page: a pair of statement heels'},
+      {src:'images/digitals/cb-handbag-c.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
+      {src:'images/digitals/cb-margarita-c.jpg', alt:'Sample coloring page: The Margarita scene'},
+      {src:'images/digitals/cb-maitai-c.jpg', alt:'Sample coloring page: The Mai Tai scene'},
+      {src:'images/digitals/cb-b1-c.jpg', alt:'Blurred coloring page from the book', locked:true},
+      {src:'images/digitals/cb-b2-c.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
     short: 'A cocktail and fashion coloring book for slow evenings: seven classic drinks, style illustrations and fun cocktail lore.',
     headline: 'Pour a drink, grab your markers, <em>romanticize your night in</em>',
@@ -653,11 +653,11 @@ var DIGITALS = [
     coverImage: 'images/digitals/coloring-edition-002-cover-v2.jpg',
     cardCover: 'images/digitals/coloring-edition-002-cover-v2.jpg',
     previews: [
-      {src:'images/digitals/cb2-burgundy-bossy-w.jpg', alt:'Sample coloring page: three women in the same zip-front top and pleated Bermuda shorts'},
-      {src:'images/digitals/cb2-merlot-dinner-w.jpg', alt:'Sample coloring page: three women in fur-collar coats over ruched dresses'},
-      {src:'images/digitals/cb2-powder-blue-w.jpg', alt:'Sample coloring page: three women in zip tops and wide-leg jeans'},
-      {src:'images/digitals/cb2-b1-w.jpg', alt:'Blurred coloring page from the book', locked:true},
-      {src:'images/digitals/cb2-b2-w.jpg', alt:'Blurred coloring page from the book', locked:true}
+      {src:'images/digitals/cb2-burgundy-bossy-c.jpg', alt:'Sample coloring page: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb2-merlot-dinner-c.jpg', alt:'Sample coloring page: three women in fur-collar coats over ruched dresses'},
+      {src:'images/digitals/cb2-powder-blue-c.jpg', alt:'Sample coloring page: three women in zip tops and wide-leg jeans'},
+      {src:'images/digitals/cb2-b1-c.jpg', alt:'Blurred coloring page from the book', locked:true},
+      {src:'images/digitals/cb2-b2-c.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
     short: 'A fashion coloring book where every look is worn by three women, so you can color it your way.',
     headline: 'Wherever she\u2019s going, <em>color the look</em>',
@@ -768,10 +768,10 @@ var DIGITALS = [
     coverImage: 'images/digitals/coloring-both-cover-v3.jpg',
     cardCover: 'images/digitals/coloring-series-cover-v3.jpg', /* the Locker Room collection cover, with room for new editions */
     previews: [
-      {src:'images/digitals/cb-olive-martini-w.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: The Olive Martini scene'},
-      {src:'images/digitals/cb2-burgundy-bossy-w.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in the same zip-front top and pleated Bermuda shorts'},
-      {src:'images/digitals/cb-heels-w.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: a pair of statement heels'},
-      {src:'images/digitals/cb2-merlot-dinner-w.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in fur-collar coats over ruched dresses'}
+      {src:'images/digitals/cb-olive-martini-c.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: The Olive Martini scene'},
+      {src:'images/digitals/cb2-burgundy-bossy-c.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb-heels-c.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: a pair of statement heels'},
+      {src:'images/digitals/cb2-merlot-dinner-c.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in fur-collar coats over ruched dresses'}
     ],
     short: 'The Locker Room collection: Fashion & Cocktails (Edition 001) and Wherever She\u2019s Going (Edition 002). Wind down with color.',
     headline: 'Wind down with color, <em>two editions</em>',
