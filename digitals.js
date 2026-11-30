@@ -872,6 +872,26 @@ function digitalCard(p){
     '<h3 class="card-title">' + p.name + '</h3><p class="vd-desc">' + (p.short || '') + '</p>' + prices +
     '<div class="vd-actions">' + buy + '</div></div></div>';
 }
+/* Pop-ups that are not a product page of their own. The home page uses this one so a shopper can choose between the coloring books in one place:
+   each tab is an option borrowed from a real product, so prices, previews and Buy links always match the shop. */
+function digitalBorrow(slug, optKey, key, label){
+  var p = DIGITALS.filter(function(x){ return x.slug === slug; })[0]; if (!p) return null;
+  var i = 0; (p.options || []).forEach(function(o, k){ if (o.key === optKey) i = k; });
+  var v = digitalView(p, i), o = { key: key, label: label, url: digitalUrl(p) + '?opt=' + optKey };
+  Object.keys(v).forEach(function(k){ if (k !== 'options' && k !== 'key' && k !== 'label') o[k] = v[k]; });
+  return o;
+}
+var DIGITAL_CHOOSERS = {
+  'coloring-collection': {
+    slug: 'coloring-collection', name: 'The Coloring Book Collection', eyebrow: 'Locker Room \u00b7 Coloring Books', category: 'windown',
+    chooseEyebrow: 'Digital Coloring Books', chooseTitle: 'Which coloring book?', chooseSub: 'Pick an edition, or get both. Flip through a few pages first.',
+    options: [
+      digitalBorrow('coloring-book', 'digital', 'e001', 'Edition 001'),
+      digitalBorrow('coloring-book-edition-002', 'digital', 'e002', 'Edition 002'),
+      digitalBorrow('coloring-book-both-editions', 'digital', 'both', 'Both Editions')
+    ].filter(Boolean)
+  }
+};
 /* "Which one?" pop-up: opens from a card's Buy Now. One tab per version, a mini flip-through of its pages, the price, Buy and More details. */
 var vdm = null, vdmFrom = null;
 function vdmBuild(){
@@ -912,7 +932,7 @@ function vdmOpen(p, from, optKey){
     q('#vdmInfo').innerHTML = (v.badge ? '<em class="vdm-badge">' + digitalAttr(v.badge) + '</em>' : '') + '<h3 class="vdm-name">' + (v.name || o.label) + '</h3>' +
       (v.price ? '<p class="vdm-price">' + v.price + (v.priceNote ? ' <small>' + v.priceNote + '</small>' : '') + '</p>' : '') +
       (o.blurb ? '<p class="vdm-blurb">' + digitalAttr(o.blurb) + '</p>' : '') + (bullets ? '<ul class="vdm-list">' + bullets + '</ul>' : '') +
-      '<div class="vdm-acts">' + buy + '<a class="btn btn-secondary" href="' + url + '?opt=' + o.key + '">More details</a></div>';
+      '<div class="vdm-acts">' + buy + '<a class="btn btn-secondary" href="' + (o.url || (url + '?opt=' + o.key)) + '">More details</a></div>';
     slide(0);
   }
   q('#vdmTabs').setAttribute('aria-label', p.chooseTitle || 'Choose a version');
@@ -933,7 +953,7 @@ function vdmClose(){
 document.addEventListener('click', function(e){
   var t = e.target; if (!t.closest) return;
   var b = t.closest('[data-vd-choose]');
-  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0]; if (p) { e.preventDefault(); vdmOpen(p, b, b.getAttribute('data-vd-opt')); } return; }
+  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0] || DIGITAL_CHOOSERS[b.getAttribute('data-vd-choose')]; if (p) { e.preventDefault(); vdmOpen(p, b, b.getAttribute('data-vd-opt')); } return; }
   if (t.closest('[data-vdm-close]')) vdmClose();
 });
 document.addEventListener('keydown', function(e){
