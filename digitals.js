@@ -269,6 +269,19 @@ var DIGITALS = [
       closing: 'Start at 1. Go in order. You can do it!',
       note: { title: 'Rather not do it on your own?', text: 'I use this series with my Full Reveal clients. If you want help, or you just would rather not do it alone, we go through it together, in person, and the whole series is included.', cta: { label: 'See The Full Reveal', href: 'package-full-reveal.html' } }
     },
+    phoneBlock: {
+      opts: ['checklist', 'workbook', 'planner', 'complete'], /* the Guide has no app */
+      eyebrow: 'On your phone',
+      title: 'Your pages, <em>in your pocket</em>',
+      intro: 'Your order includes the Wardrobe Detox app. Tick boxes, build outfits and plan your shopping right on your phone, with a tiny task each day to keep you going. Everything saves on your phone, and no account is needed.',
+      shots: [
+        { src: 'images/digitals/app-phone-daily.webp', name: 'Daily Dose', cap: 'One tiny task a day and a streak', alt: 'The Wardrobe Detox app on a phone: the Daily Dose card with today\u2019s tiny task and a 5 day streak' },
+        { src: 'images/digitals/app-phone-detox.webp', name: 'Detox Day', cap: 'Tick it off as you go', alt: 'The Wardrobe Detox app on a phone: the Detox Day checklist with boxes ticked' },
+        { src: 'images/digitals/app-phone-outfits.webp', name: 'Closet to Outfits', cap: 'Build looks from what you kept', alt: 'The Wardrobe Detox app on a phone: building an outfit by occasion, piece by piece' },
+        { src: 'images/digitals/app-phone-shop.webp', name: 'Shop with a plan', cap: 'Your cap, your top 5, what is left', alt: 'The Wardrobe Detox app on a phone: the Shopping Planner with a spending cap and top 5 list' }
+      ],
+      note: 'Save it to your Home Screen once and it opens like any app.'
+    },
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
     options: [

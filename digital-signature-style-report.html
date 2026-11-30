@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=5e39d0b9">
+<link rel="stylesheet" href="theme.css?v=2d9fc682">
 <link rel="preload" as="image" href="images/digitals/report-cover-choose.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Personal Style Report","description":"Pick the report that fits what you need. All three start with your color season and a palette arranged around your face. The bigger ones add your body shape, a closet plan and your style persona. Choose one below to see what is inside, the sample pages and the price.","image":["https://herstylevault.com/images/digitals/report-cover-choose.jpg"],"brand":{"@type":"Brand","name":"HerStyleVault"},"url":"https://herstylevault.com/digital-signature-style-report.html","category":"reports","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"25.00","highPrice":"55.00","offerCount":3,"offers":[{"@type":"Offer","name":"Starter Style Report","price":"25","priceCurrency":"USD","url":"https://herstylevault.com/digital-signature-style-report.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Blueprint Style Report","price":"35","priceCurrency":"USD","url":"https://herstylevault.com/digital-signature-style-report.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Signature Style Report","price":"55","priceCurrency":"USD","url":"https://herstylevault.com/digital-signature-style-report.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}}]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://herstylevault.com/"},{"@type":"ListItem","position":2,"name":"Vault Digitals","item":"https://herstylevault.com/vault-digitals.html"},{"@type":"ListItem","position":3,"name":"Personal Style Report","item":"https://herstylevault.com/digital-signature-style-report.html"}]}</script>
@@ -28,7 +28,7 @@
 <script src="site.js?v=1447e07c"></script>
 <script src="tiers.js"></script>
 <script>window.HSV_SLUG = "signature-style-report";</script>
-<script src="digitals.js?v=38dd3eb0"></script>
+<script src="digitals.js?v=2ea36311"></script>
 <script>
 (function(){
   var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false, toPics = false;
@@ -99,6 +99,12 @@
         var ox = byKey[st.opt] || {};
         return '<li class="sr-step"><a href="' + digitalUrl(p) + '?opt=' + st.opt + '">' + (sb.howto && k === 0 && sb.start ? '<span class="sr-start">' + sb.start + '</span>' : '') + (sb.numbered === false ? '' : '<span class="sr-n" aria-hidden="true">' + (k + 1) + '</span>') + (st.verb ? '<i class="sr-v">' + st.verb + '</i>' : '') + '<b>' + st.name + '</b>' + (ox.price ? '<span class="sr-p">' + ox.price + (sb.numbered === false && ox.badge ? ' &middot; ' + ox.badge : '') + '</span>' : '') + '<small>' + st.text + '</small></a></li>';
       }).join('') + '</ol>' + (sb.shortcut ? '<a class="sr-short" href="' + digitalUrl(p) + '?opt=' + sb.shortcut.opt + '"><span><i>' + sb.shortcut.label + '</i><b>' + sb.shortcut.name + '</b><small>' + sb.shortcut.text + '</small></span>' + ((byKey[sb.shortcut.opt] || {}).price ? '<em>' + byKey[sb.shortcut.opt].price + '</em>' : '') + '</a>' : '') + (sb.closing ? '<p class="sr-close">' + sb.closing + '</p>' : '') + (sb.note ? '<div class="sr-note"><div><h3>' + sb.note.title + '</h3><p>' + sb.note.text + '</p></div><a class="btn btn-secondary" href="' + sb.note.cta.href + '">' + sb.note.cta.label + '</a></div>' : '') + '</section>';
+    }
+    if (p.phoneBlock && (!p.phoneBlock.opts || (o && p.phoneBlock.opts.indexOf(o.key) > -1))) { /* the phone app, shown without clicking through the preview pop-up */
+      var pb = p.phoneBlock;
+      h += '<section class="band wrap ph-block" aria-labelledby="phT"><div class="sr-head"><p class="eyebrow center">' + pb.eyebrow + '</p><h2 class="heading center" id="phT">' + pb.title + '</h2><p>' + pb.intro + '</p></div><div class="ph-row">' + pb.shots.map(function(x){
+        return '<figure class="ph-shot"><img src="' + x.src + '" alt="' + digitalAttr(x.alt) + '" loading="lazy" width="322" height="672"><figcaption><b>' + x.name + '</b>' + x.cap + '</figcaption></figure>';
+      }).join('') + '</div>' + (pb.note ? '<p class="ph-note">' + pb.note + '</p>' : '') + '</section>';
     }
     var pr = (opts && oi > -1) ? digitalPairs(p, o.key) : [];
     if (pr.length) h += '<section class="band wrap pairs-band" aria-labelledby="pairT"><div class="pairs-head"><p class="eyebrow center">Build your set</p><h2 class="heading center" id="pairT">Pairs well <em>together</em></h2><p>Add one of these to go with it.</p></div><div class="pairs">' + pr.map(function(x){ return '<a class="pair" href="' + x.url + '">' + (x.img ? '<img src="' + digitalAttr(x.img) + '" alt="" loading="lazy">' : '') + '<span class="pair-tx"><b>' + x.name + '</b>' + (x.badge ? '<span>' + digitalAttr(x.badge) + '</span>' : '') + (x.price ? '<i>' + x.price + '</i>' : '') + '</span></a>'; }).join('') + '</div></section>';
