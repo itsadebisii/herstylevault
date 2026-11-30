@@ -241,7 +241,7 @@ var DIGITALS = [
   },
   {
     slug: 'wardrobe-detox-bundle',
-    series: { img: 'images/digitals/detox-how-to-buy.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
+    series: { img: 'images/digitals/detox-how-to-buy-v2.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
     seoName: 'The Wardrobe Detox Series', seoTitle: 'The Wardrobe Detox Series: Guide, Quick Card, Workbook & Planner | HerStyleVault', seoDesc: 'Clear your closet, then dress it better. The Wardrobe Detox series: an 11-page Guide, a Quick Card, an outfit Workbook and a Shopping Planner, plus the phone version. From $8.99, or $47.99 for all four.',
     name: 'The Wardrobe Detox Series',
     eyebrow: 'Wardrobe Detox Series',
@@ -292,7 +292,7 @@ var DIGITALS = [
         lead: 'The Wardrobe Detox Guide is the calm, step-by-step method I use to clear a closet without the overwhelm. Work through your closet, drawers, shoes and purses one zone at a time, with checklists to tick off as you go.',
         coverImage: 'images/digitals/detox-guide-cover.jpg',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/detox-guide-p5.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
           {src:'images/digitals/detox-guide-p4.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
           {src:'images/digitals/detox-guide-p9.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
@@ -343,10 +343,10 @@ var DIGITALS = [
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
-          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
-          {src:'images/digitals/detox-app-score.jpg', alt:'The Wardrobe Detox on a phone: the Detox scoreboard counting Keep, Sell and Donate'},
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-score-v2.jpg', alt:'The Wardrobe Detox on a phone: the Detox scoreboard counting Keep, Sell and Donate'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
           {src:'images/digitals/quick-card-back-blur.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
         ],
@@ -381,11 +381,11 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
-          {src:'images/digitals/detox-app-keepers.jpg', alt:'The Wardrobe Detox on a phone: counting kept pieces in each category with top 3 favorites'},
-          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
-          {src:'images/digitals/detox-app-gaps.jpg', alt:'The Wardrobe Detox on a phone: closing the gaps by owning, altering, borrowing, thrifting or buying'},
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-keepers-v2.jpg', alt:'The Wardrobe Detox on a phone: counting kept pieces in each category with top 3 favorites'},
+          {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-gaps-v2.jpg', alt:'The Wardrobe Detox on a phone: closing the gaps by owning, altering, borrowing, thrifting or buying'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
           {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
@@ -418,10 +418,10 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-planner-cover.jpg',
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
-          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
-          {src:'images/digitals/detox-app-shoplog.jpg', alt:'The Wardrobe Detox on a phone: the shopping log marking each try-on Buy, Maybe or Skip'},
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
+          {src:'images/digitals/detox-app-shoplog-v2.jpg', alt:'The Wardrobe Detox on a phone: the shopping log marking each try-on Buy, Maybe or Skip'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
           {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
@@ -455,12 +455,12 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-bundle-complete-cover.jpg',
         coverSub: 'The whole series', coverTone: 'stone',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-trio.jpg', alt:'The Wardrobe Detox on a phone: the Detox, Outfits and Shop screens in one place'},
-          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
-          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
-          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
-          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-trio-v2.jpg', alt:'The Wardrobe Detox on a phone: the Detox, Outfits and Shop screens in one place'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
@@ -513,8 +513,8 @@ var DIGITALS = [
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
-    coverImage: 'images/digitals/coloring-book-cover.jpg',
-    cardCover: 'images/digitals/coloring-book-cover.jpg',
+    coverImage: 'images/digitals/coloring-book-cover-v2.jpg',
+    cardCover: 'images/digitals/coloring-book-cover-v2.jpg',
     previews: [
       {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample coloring page: The Olive Martini scene'},
       {src:'images/digitals/cb-heels.jpg', alt:'Sample coloring page: a pair of statement heels'},
@@ -558,7 +558,7 @@ var DIGITALS = [
       },
       {
         key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Fashion & Cocktails, Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
+        coverImage: 'images/digitals/coloring-book-paperback-v2.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and hold it in your hands</em>',
         lead: 'The same cocktail and fashion coloring book as a softcover paper copy, printed and shipped to your door. A cozy treat for yourself, or a gift for a friend who loves a slow evening.',
@@ -585,7 +585,7 @@ var DIGITALS = [
       },
       {
         key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Fashion & Cocktails, Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-hardback.jpg', coverName: 'Hard copy mockup',
+        coverImage: 'images/digitals/coloring-book-hardback-v2.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and keep it forever</em>',
         lead: 'The same cocktail and fashion coloring book as a sturdy hardcover, printed and shipped to your door. A keepsake to color, display and give as a gift.',
@@ -612,7 +612,7 @@ var DIGITALS = [
       },
       {
         key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Fashion & Cocktails, Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-bundle.jpg', coverName: 'Digital PDF and softcover',
+        coverImage: 'images/digitals/coloring-book-bundle-v2.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
         lead: 'Get the digital PDF to start coloring right away, plus the softcover paper copy shipped to your door. You save $10 compared with buying both.',
@@ -765,8 +765,8 @@ var DIGITALS = [
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20both%20coloring%20book%20editions%20are%20ready.' },
-    coverImage: 'images/digitals/coloring-both-cover.jpg',
-    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the Locker Room collection cover, with room for new editions */
+    coverImage: 'images/digitals/coloring-both-cover-v2.jpg',
+    cardCover: 'images/digitals/coloring-series-cover-v2.jpg', /* the Locker Room collection cover, with room for new editions */
     previews: [
       {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: The Olive Martini scene'},
       {src:'images/digitals/cb2-burgundy-bossy.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in the same zip-front top and pleated Bermuda shorts'},
@@ -790,7 +790,7 @@ var DIGITALS = [
     options: [
       {
         key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
-        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Editions 001 and 002',
+        coverImage: 'images/digitals/coloring-both-cover-v2.jpg', coverName: 'Editions 001 and 002',
         status: 'live',
         headline: 'Wind down with color, <em>two editions</em>',
         lead: 'The Locker Room is the HerStyleVault coloring book collection. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. Edition 002, Wherever She\u2019s Going, puts every look on three women. Both arrive as instant PDF downloads you can print or color on a tablet.',
@@ -804,7 +804,7 @@ var DIGITALS = [
       },
       {
         key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
-        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Both hardcovers',
+        coverImage: 'images/digitals/coloring-both-cover-v2.jpg', coverName: 'Both hardcovers',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Both books, <em>hardcover</em>',
         lead: 'Both coloring books as sturdy hardcovers, printed to order and shipped to you.',
@@ -925,9 +925,9 @@ var DIGITAL_CHOOSERS = {
   'coloring-book-both-editions': {
     chooseEyebrow: 'The Locker Room \u00b7 Digital Coloring Books', chooseTitle: 'Which coloring book?', chooseSub: 'Pick a book, then choose your copy.',
     groups: [
-      { slug: 'coloring-book', label: 'Edition 001', title: 'Fashion & Cocktails', blurb: 'Classic drinks, fashion illustrations and cocktail lore.', cover: 'images/digitals/coloring-book-cover.jpg' },
+      { slug: 'coloring-book', label: 'Edition 001', title: 'Fashion & Cocktails', blurb: 'Classic drinks, fashion illustrations and cocktail lore.', cover: 'images/digitals/coloring-book-cover-v2.jpg' },
       { slug: 'coloring-book-edition-002', label: 'Edition 002', title: 'Wherever She\u2019s Going', blurb: 'Every look worn by three women.', cover: 'images/digitals/coloring-edition-002-cover.jpg' },
-      { slug: 'coloring-book-both-editions', label: 'Both Editions', title: 'The Locker Room', blurb: 'Get both books in one order.', cover: 'images/digitals/coloring-both-cover.jpg' }
+      { slug: 'coloring-book-both-editions', label: 'Both Editions', title: 'The Locker Room', blurb: 'Get both books in one order.', cover: 'images/digitals/coloring-both-cover-v2.jpg' }
     ]
   }
 };
