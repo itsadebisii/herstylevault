@@ -1840,10 +1840,3 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 .sr-short:hover,.sr-short:focus-visible{outline:2px solid #8B1226;outline-offset:2px;}
 .sr-close{margin:1.2rem 0 0;text-align:center;font:700 1.05rem var(--font-body);color:#8B1226;}
 @media (max-width:480px){.sr-short{flex-direction:column;align-items:flex-start;}}
-
-/* Home deck: hover (or see on touch) a pill that opens the pop-up */
-.rep-hint{position:absolute;left:50%;bottom:-4px;z-index:5;transform:translate(-50%,6px);padding:.5rem 1.05rem;border:1.5px solid #8B1226;border-radius:99px;background:#fff;color:#8B1226;font:700 11.5px var(--font-body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;box-shadow:0 8px 18px -10px rgba(24,23,22,.5);}
-.rep-visual:hover .rep-hint,.rep-visual:focus-visible .rep-hint{opacity:1;transform:translate(-50%,0);}
-@media (hover:none){.rep-visual[data-vd-choose] .rep-hint{opacity:1;transform:translate(-50%,0);}}
-[data-vd-choose].rep-visual{cursor:pointer;}
-@media (prefers-reduced-motion:reduce){.rep-hint{transition:none;}}
