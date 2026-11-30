@@ -503,7 +503,7 @@ async function renderReport(r){
   if(r.__shared)return;
   eb.classList.add('nudge');setTimeout(()=>eb.classList.remove('nudge'),9000);
   fetch('/.netlify/functions/send-report?health=1').then(r=>r.json()).then(j=>{if(!(j&&j.ok))useDownload();}).catch(()=>useDownload());
-  function useDownload(){if(eb2){eb2.textContent='Get my PDF';eb2.onclick=()=>downloadPdf(eb2);}eb.textContent='Get my PDF';eb.onclick=()=>downloadPdf(eb);const rh=document.getElementById('report-hint');if(rh)rh.innerHTML='Your report is ready, and it is yours to keep. '+(REPORT_SAVED?'For your own copy, tap ':'We do not store it, so tap ')+'<b>Get my PDF</b> in the top right corner now to save a copy. Thinking of booking a session? Keep this PDF so you can share it at your consultation.';}
+  function useDownload(){if(eb2){eb2.textContent='Get my PDF';eb2.onclick=()=>downloadPdf(eb2);}eb.textContent='Get my PDF';eb.onclick=()=>downloadPdf(eb);const rh=document.getElementById('report-hint');if(rh)rh.innerHTML='Your report is ready, and it is yours to keep. '+(REPORT_SAVED?'For your own copy, tap ':'We do not store it, so tap ')+'<b>Get my PDF</b> in the top right corner now to save a copy.'+((REPORT&&REPORT.__pkg)?'':' Thinking of booking a session? Keep this PDF so you can share it at your consultation.');}
 }
 /* opt.scale and opt.q make a smaller copy (used for the emailed PDF, which has to stay under the server's upload limit) */
 async function buildPdf(opt){
