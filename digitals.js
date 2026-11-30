@@ -331,6 +331,7 @@ var DIGITALS = [
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox app: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
           {src:'images/digitals/detox-app-score.jpg', alt:'The Wardrobe Detox app: the Detox scoreboard counting Keep, Sell and Donate'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
@@ -344,7 +345,7 @@ var DIGITALS = [
           ['Tick it off as you go', 'Work through the three zones, use the Keep, Sell, Donate check, and fill in your sell list as you go.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is the Quick Card?', 'Two sides you print and tick off while you work. The front has your prep list, the Golden Rule, a quick check and the three zones with the key steps for each. The back has the selling workflow, where to sell, the bag and box labels, a write-in sell list and a few habits to keep your closet clear.'],
           ['Do I need the Guide too?', 'No. The Quick Card is the Guide’s checklists on one card, so it works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
           ['How long does it take?', 'It is built for one sitting. Plan on about 45 minutes per zone, or a full afternoon to do all three.'],
@@ -354,7 +355,7 @@ var DIGITALS = [
           ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Quick Card is the do-it-yourself version.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide', 'The Wardrobe Detox app for your phone: tick through your checklist and keep score (saves on your phone)'],
+        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide', 'The Wardrobe Detox app for your phone, with a Daily Dose (one tiny task a day and a streak): tick through your checklist and keep score (saves on your phone)'],
         cta: { label: 'Buy the Quick Card', href: 'https://buy.stripe.com/4gMeVeco5fd86DOaWZ7kc0c' },
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
@@ -368,6 +369,7 @@ var DIGITALS = [
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox app: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-keepers.jpg', alt:'The Wardrobe Detox app: counting kept pieces in each category with top 3 favorites'},
           {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
           {src:'images/digitals/detox-app-gaps.jpg', alt:'The Wardrobe Detox app: closing the gaps by owning, altering, borrowing, thrifting or buying'},
@@ -382,7 +384,7 @@ var DIGITALS = [
           ['Build your outfits', 'Fill in your Keepers, build your outfits, and close your gaps.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Workbook. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Workbook. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Workbook?', 'Four pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder (two pages): pick the occasion with a tick, then fill in each piece with room to write, for ten outfits built from what you kept. Close the Gaps: for each unfinished outfit, decide whether to use what you own, alter it, borrow, thrift or buy, with a max budget for each.'],
           ['Do I need the Guide or the Quick Card first?', 'It works best after a detox, but you can use it on its own.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal include the Workbook.'],
@@ -390,7 +392,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: ten outfits over two pages, with tick-boxes for the occasion and room to write each piece', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need', 'The Wardrobe Detox app for your phone: count keepers, build outfits and close the gaps by tapping'],
+        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: ten outfits over two pages, with tick-boxes for the occasion and room to write each piece', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need', 'The Wardrobe Detox app for your phone, with a Daily Dose (one tiny task a day and a streak): count keepers, build outfits and close the gaps by tapping'],
         cta: { label: 'Buy the Workbook', href: 'https://buy.stripe.com/00w8wQ9bTe947HS9SV7kc0b' },
         meta: 'Instant PDF download · One-time payment · 4 pages'
       }
@@ -404,6 +406,7 @@ var DIGITALS = [
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox app: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
           {src:'images/digitals/detox-app-shoplog.jpg', alt:'The Wardrobe Detox app: the shopping log marking each try-on Buy, Maybe or Skip'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
@@ -417,7 +420,7 @@ var DIGITALS = [
           ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Planner. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Planner. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces (tick each one when you find it) and your stores and route. Page 2, the Store Log: one quick line per piece, with tick-bubbles for the store and Buy, Maybe or Skip, plus a budget tracker, an after-trip checklist and notes. The phone version opens from your order page and works like the Store Log: tap Buy, Maybe or Skip, and your budget bar updates as you go.'],
           ['Is this included with a package?', 'Yes. The Full Reveal includes the Shopping Planner, to use on your three guided shopping trips.'],
           ['Is this the same as a Guided Shopping Trip?', 'No. The Guided Shopping Trip is an in-person service with me. The Planner is the do-it-yourself printable.'],
@@ -426,7 +429,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A quick-tick store log: pick the store, tick Buy, Maybe or Skip, jot the price', 'The Wardrobe Detox app for your phone: tap through your list in the store with a live budget bar'],
+        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A quick-tick store log: pick the store, tick Buy, Maybe or Skip, jot the price', 'The Wardrobe Detox app for your phone, with a Daily Dose (one tiny task a day and a streak): tap through your list in the store with a live budget bar'],
         cta: { label: 'Buy the Planner', href: 'https://buy.stripe.com/aFa14o4VDaWSbY86GJ7kc0a' },
         meta: 'Instant PDF download · One-time payment · 2 pages'
       }
@@ -441,6 +444,7 @@ var DIGITALS = [
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/detox-app-trio.jpg', alt:'The Wardrobe Detox app on a phone: the Detox, Outfits and Shop screens in one app'},
+          {src:'images/digitals/detox-app-daily.jpg', alt:'The Wardrobe Detox app: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
           {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
           {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
           {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
@@ -456,7 +460,7 @@ var DIGITALS = [
           ['Work through it in order', 'Read the Guide, do the detox with the Quick Card, build your outfits in the Workbook, then shop with the Planner.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card, Workbook and Planner, all in one app. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card, Workbook and Planner, all in one app. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Bundle?', 'The 11-page Wardrobe Detox Guide, the 2-page Quick Card, the 4-page Wardrobe Detox Workbook and the 2-page Shopping Planner.'],
           ['Is it cheaper than buying them separately?', 'Yes. The Bundle costs less than the four bought one by one.'],
           ['Is this included with a package?', 'The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner. The Vault Edit includes the Quick Card and Workbook.'],
@@ -464,7 +468,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 4-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner', 'The Wardrobe Detox app for your phone: the Quick Card, Workbook and Planner in one app on your Home Screen'],
+        includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 4-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner', 'The Wardrobe Detox app for your phone, with a Daily Dose (one tiny task a day and a streak): the Quick Card, Workbook and Planner in one app on your Home Screen'],
         cta: { label: 'Buy the Bundle', href: 'https://buy.stripe.com/14A4gA4VD1mi3rC1mp7kc09' },
         meta: 'Instant PDF downloads · One-time payment · 4 files'
       }
@@ -728,11 +732,11 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book-both-editions',
-    chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. Pick digital or hardcover.',
+    chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. The digital pair is ready now. Hardcovers are coming soon.',
     seoName: 'The Coloring Book Collection: Both Editions', seoTitle: 'Coloring Book Collection: Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
     name: 'The Coloring Book Collection: Both Editions',
     eyebrow: 'Locker Room \u00b7 Editions 001 + 002',
-    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20both%20coloring%20book%20editions%20are%20ready.' },
     coverImage: 'images/digitals/coloring-both-cover.jpg',
@@ -748,7 +752,7 @@ var DIGITALS = [
       ['Start coloring', 'Download right away, or wait for your books to arrive.']
     ],
     faqs: [
-      ['When is it available?', 'Edition 002 is coming soon, so this bundle opens when it does. Join the list on this page and I will let you know.'],
+      ['How do I get them?', 'Right after you pay, you land on a page with a download button for each book. Keep that page\u2019s link and you can download them again anytime. Hardcovers are coming soon.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.']
     ],
     buyLabel: 'Choose Your Copy',
@@ -756,7 +760,7 @@ var DIGITALS = [
       {
         key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'Coloring Book Collection: Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
         coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Editions 001 and 002',
-        status: 'coming-soon', soonNote: 'Coming soon',
+        status: 'live',
         headline: 'Both books, <em>one order</em>',
         lead: 'Get Edition 001, the cocktail and fashion coloring book, and Edition 002, Wherever She\u2019s Going, together. Both arrive as instant PDF downloads.',
         includes: [
@@ -764,7 +768,7 @@ var DIGITALS = [
           'Edition 002: fashion looks, each one worn by three women',
           'Both as PDFs you can print or color on a tablet'
         ],
-        cta: { label: 'Coming Soon', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
+        cta: { label: 'Buy Now', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
