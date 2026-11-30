@@ -47,7 +47,7 @@ var DIGITALS = [
         { opt: 'blueprint', name: 'Blueprint', text: HSV_TIERS_T('blueprint').blurb },
         { opt: 'signature', name: 'Signature', text: HSV_TIERS_T('signature').blurb }
       ],
-      note: { title: 'Hands-on help? Stay tuned.', text: 'These reports are self-serve, made for you to use on your own. One-on-one styling is not open yet. Stay tuned.' }
+      note: { title: 'Hands-on help? Waitlist only.', text: 'These reports are self-serve, made for you to use on your own. I am not accepting new clients right now. Join the waitlist.' }
     },
     seoName: 'Personal Style Report', seoTitle: 'Personal Style Reports: Color, Body Shape & Style | HerStyleVault', seoDesc: 'Choose your personal style report: a 10-page color report ({$starter}), a 15-page color and body shape report with a closet plan ({$blueprint}), or the full 21-page Signature Style Report ({$signature}). Your color season, palette, outfit formulas and live shop links, built from your answers.',
     name: 'Personal Style Reports',
@@ -64,7 +64,7 @@ var DIGITALS = [
     lead: "Pick the report that fits what you need. All three start with your color season and a palette arranged around your face. The bigger ones add your body shape, a closet plan and your style persona. Choose one below to see what is inside, the sample pages and the price.",
     faqs: [
       ['Which report should I choose?', 'The Starter (10 pages, 12 questions) is color only: your season, palette, shades to avoid, hair, makeup and nail tones, and outfit formulas. The Blueprint (15 pages, 20 questions) adds your body shape, what to wear for it, a starter capsule and a closet audit. The Signature (21 pages, 26 questions) is everything, with your style persona, fabrics and patterns, outfit recipes and a shopping and fit guide.'],
-      ['Is this the same as booking a session?', 'No. These are self-serve digital reports for anyone, anywhere. Hands-on styling help is not open yet, so stay tuned.'],
+      ['Is this the same as booking a session?', 'No. These are self-serve digital reports for anyone, anywhere. I am not accepting new styling clients right now, but you can join the waitlist.'],
       ['How do I get my report?', 'It opens on screen as soon as it is ready, and one tap sends the PDF to the email you checked out with.']
     ],
     options: [
@@ -93,7 +93,7 @@ var DIGITALS = [
           'Outfit formulas in your colors for the occasions you choose',
           'A table of contents with tap-to-jump page links',
           'This is the report that is included in The Unlock package',
-          'A {$starter} credit for future styling packages. Stay tuned.'
+          'A {$starter} credit for future styling packages. Join the waitlist.'
         ],
         steps: [
           ['Answer 12 Questions', 'About your natural coloring, with visual examples for the trickier ones, plus where you want your outfits to work. Plan on about five minutes.'],
@@ -106,7 +106,7 @@ var DIGITALS = [
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color, but the report works from your answers alone."],
           ['Is this included with a package?', 'Yes. The Starter Style Report is the report that comes with The Unlock package. If you book The Unlock, you receive it as part of it, and your {$starter} is credited toward your package if you booked within 12 months.'],
           ['What if I want body shape too?', 'Choose the Blueprint or the Signature report. They add your body shape and what to wear for it.'],
-          ['What does it cost?', '{$starter}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$starter} credit works.']
+          ['What does it cost?', '{$starter}, one-time. No subscription, no hidden extras. I am not accepting new clients right now. Join the waitlist and I will explain how your {$starter} credit works when booking opens.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=starter' },
@@ -144,7 +144,7 @@ var DIGITALS = [
           'A closet audit checklist: what to keep, tailor and replace',
           'A table of contents with tap-to-jump page links',
           'This is the report that is included in The Vault Edit package',
-          'A {$blueprint} credit for future styling packages. Stay tuned.'
+          'A {$blueprint} credit for future styling packages. Join the waitlist.'
         ],
         steps: [
           ['Answer 20 Questions', 'About your natural coloring and your body, with visual examples for the trickier ones, plus where you want your outfits to work. Plan on about eight minutes.'],
@@ -157,7 +157,7 @@ var DIGITALS = [
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color and shape, but the report works from your answers alone."],
           ['Is this included with a package?', 'Yes. The Blueprint Style Report is the report that comes with The Vault Edit package. If you book The Vault Edit, you receive it as part of it, and your {$blueprint} is credited toward your package if you booked within 12 months.'],
           ['What is the difference from the Signature report?', 'The Signature report adds your style persona, fabrics and patterns, six outfit recipes, a shopping and fit guide and a Bring-to-your-session page, and asks a few optional questions about your life.'],
-          ['What does it cost?', '{$blueprint}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$blueprint} credit works.']
+          ['What does it cost?', '{$blueprint}, one-time. No subscription, no hidden extras. I am not accepting new clients right now. Join the waitlist and I will explain how your {$blueprint} credit works when booking opens.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=blueprint' },
@@ -206,7 +206,7 @@ var DIGITALS = [
           'Live store links for your colors and cuts, matched to your price range',
           'A table of contents with tap-to-jump page links',
           'This is the same report that is included in The Full Reveal package',
-          'A {$signature} credit for future styling packages. Stay tuned.'
+          'A {$signature} credit for future styling packages. Join the waitlist.'
         ],
         steps: [
           ['Answer 26 Questions', "About your natural coloring and body, with visual examples for the trickier ones, so nothing's a guess. A few optional questions about your life, like work, climate and comfort, make it fit even better."],
@@ -223,8 +223,8 @@ var DIGITALS = [
           ['How long does it take?', 'You answer the quiz at your own pace. Your full 21-page report is built for you right after, and it is yours to keep.'],
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color and shape, but the report works from your answers alone if you'd rather skip it."],
           ['Is this the same report as The Full Reveal?', 'Yes. The Signature Style Report is the same report that comes with The Full Reveal package. If you book The Full Reveal, you receive this report as part of it, and your {$signature} is credited toward your package if you booked within 12 months.'],
-          ['Is this the same as booking a session?', 'No, this is a self-serve digital product for anyone, anywhere. Hands-on styling help is not open yet, so stay tuned.'],
-          ['What does it cost?', '{$signature}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$signature} credit works.']
+          ['Is this the same as booking a session?', 'No, this is a self-serve digital product for anyone, anywhere. I am not accepting new styling clients right now, but you can join the waitlist.'],
+          ['What does it cost?', '{$signature}, one-time. No subscription, no hidden extras. I am not accepting new clients right now. Join the waitlist and I will explain how your {$signature} credit works when booking opens.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=signature' },
@@ -267,7 +267,7 @@ var DIGITALS = [
       start: 'Start here',
       shortcut: { opt: 'complete', label: 'Or skip the line', name: 'The Complete Bundle', text: 'All four, plus the phone version. Save $13.97.' },
       closing: 'Start at 1. Go in order. You can do it!',
-      note: { title: 'Want help doing it together? Stay tuned.', text: 'This series is made for you to use on your own. One-on-one help with your closet is not open yet. Stay tuned.' }
+      note: { title: 'Want help doing it together? Waitlist only.', text: 'This series is made for you to use on your own. I am not accepting new clients for one-on-one closet help right now. Join the waitlist.' }
     },
     phoneBlock: {
       opts: ['checklist', 'workbook', 'planner', 'complete'], /* the Guide has no app */
@@ -312,7 +312,7 @@ var DIGITALS = [
           ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
           ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
           ['Is this included with a package?', 'The Full Reveal includes the Guide, the Quick Card, the Workbook and the Shopping Planner. The Vault Edit includes the Quick Card and the Workbook.'],
-          ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The Guide is the do-it-yourself version you can start today.'],
+          ['Is this the same as The Wardrobe Detox service?', 'No. I am not accepting new clients for the hands-on service right now. Join the waitlist. The Guide is the do-it-yourself version you can start today.'],
           ['What is the difference between the Guide and the Quick Card?', 'The Guide teaches the whole method, with the reasoning, storage picks and a selling plan. The Quick Card is a two-sided page you tick off while you work.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
@@ -365,7 +365,7 @@ var DIGITALS = [
           ['Can I use it more than once?', 'Yes. Print as many copies as you like for yourself, on cardstock or in a laminating pouch if you want to reuse it, and reset your closet again every season.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal both include the Quick Card and the Workbook, and The Full Reveal includes the Guide and the Shopping Planner too. You can also buy the Quick Card on its own.'],
-          ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The Quick Card is the do-it-yourself version you can start today.'],
+          ['Is this the same as The Wardrobe Detox service?', 'No. I am not accepting new clients for the hands-on service right now. Join the waitlist. The Quick Card is the do-it-yourself version you can start today.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
         includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide', 'The Wardrobe Detox on your phone, with a Daily Dose (one tiny task a day and a streak): tick through your checklist and keep score (saves on your phone)'],
@@ -497,8 +497,8 @@ var DIGITALS = [
       ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
       ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
       ['Is this included with a package?', 'The Full Reveal includes the Guide, the Quick Card, the Workbook and the Shopping Planner. The Vault Edit includes the Quick Card and the Workbook.'],
-      ['Can I get hands-on help with it?', 'One-on-one help is not open yet, so stay tuned. For now, the series is made for you to use on your own, at your pace.'],
-      ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The series is the do-it-yourself version you can start today.'],
+      ['Can I get hands-on help with it?', 'I am not accepting new clients for one-on-one help right now. Join the waitlist. For now, the series is made for you to use on your own, at your pace.'],
+      ['Is this the same as The Wardrobe Detox service?', 'No. I am not accepting new clients for the hands-on service right now. Join the waitlist. The series is the do-it-yourself version you can start today.'],
       ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
     ],
     meta: 'Instant PDF download · One-time payment'

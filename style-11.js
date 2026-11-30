@@ -334,7 +334,7 @@
     }
     function renderLocked(){
       var total = FREE_ROLLS + EARN, back = '<button type="button" class="s9-back-btn" data-act="toplay">‹ Back</button></section>';
-      var wlCard = !window.STYLE11_WAITLIST_URL ? '' : '<div class="s11-offer"><span class="tag">Coming soon</span><h3>Membership waitlist</h3><p>Unlimited rolls, new flat lays first and member-only looks. Join the waitlist and you are enrolled the day it opens.</p>' +
+      var wlCard = !window.STYLE11_WAITLIST_URL ? '' : '<div class="s11-offer"><span class="tag">Waitlist</span><h3>Membership waitlist</h3><p>Unlimited rolls, new flat lays first and member-only looks. Join the waitlist and you are enrolled the day it opens.</p>' +
         '<form class="s11-wl" id="wl" novalidate><label class="s11-vh" for="wlEmail">Email</label><input id="wlEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="lbk-btn ghost">Join the waitlist</button></form><p class="s9-hint" id="wlMsg" role="status" aria-live="polite"></p></div>';
       if (!canEarn()) {
         /* all rolls used (free + earned): the only way forward is booking a service */
@@ -345,7 +345,7 @@
           (keyList().length ? '<div class="s11-offer"><span class="tag">Already booked?</span><h3>Enter your Suite Key</h3><p>Your key came with your booked service.</p>' +
           '<form class="s11-wl" id="cc" novalidate><label class="s11-vh" for="ccCode">Client code</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn ghost">Unlock my rolls</button></form><p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p></div>' : '') +
           wlCard +
-          '</div><p class="s11-fine">Free rolls reset tomorrow. Want more? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: stay tuned.</p>' + back;
+          '</div><p class="s11-fine">Free rolls reset tomorrow. Want more? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: waitlist only.</p>' + back;
       }
       return '<section class="s9-quiz s11-locked"><p class="s11-kicker">Today’s rolls are used</p><h2 class="s9-h2" data-title tabindex="-1">Keep rolling</h2>' +
         '<p class="s9-rsub">You have used your ' + FREE_ROLLS + ' free rolls today.</p>' +
@@ -353,7 +353,7 @@
         (window.STYLE11_PAY_URL ? '<div class="s11-offer feat"><span class="tag">Quick</span><h3>Day pass</h3><p class="price">$3</p><p>Unlimited rolls, spins and picks for 24 hours.</p><button type="button" class="lbk-btn" data-act="pay">Get the day pass</button></div>' : '') +
         '<div class="s11-offer"><span class="tag">Free, once a day</span><h3>Earn ' + EARN + ' more rolls</h3><p>Take a look at my services, then come back for ' + EARN + ' more.</p><a class="lbk-btn ghost" href="services.html" target="_blank" rel="noopener" data-act="earn">See the services</a></div>' +
         wlCard +
-        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls. Want more now? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: stay tuned.</p>' + back;
+        '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls. Want more now? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: waitlist only.</p>' + back;
     }
     function hotspots(look, flagTypes){
       return look.pieces.map(function(p){
@@ -398,7 +398,7 @@
         '<button type="button" class="lbk-btn ghost" data-act="copy">Copy link to this look</button>' +
         '<a class="lbk-btn ghost" href="' + pinUrl(st.fromBrief ? b : null) + '" target="_blank" rel="noopener noreferrer">More ideas on Pinterest</a>' +
         '<a class="s9-down" href="services.html"' + (modal ? ' target="_top"' : '') + '>Want it styled just for you? See my services</a>' +
-        '<p class="s9-more"><a href="digital-signature-style-report.html"' + (modal ? ' target="_top"' : '') + '>Style Reports from $25</a> <span aria-hidden="true">&middot;</span> <span>Hands-on help: stay tuned</span></p></div></section>';
+        '<p class="s9-more"><a href="digital-signature-style-report.html"' + (modal ? ' target="_top"' : '') + '>Style Reports from $25</a> <span aria-hidden="true">&middot;</span> <span>Hands-on help: waitlist only</span></p></div></section>';
     }
     function renderHow(){
       return '<section class="s9-quiz s11-how-card"><p class="s11-kicker">How it works</p><h2 class="s9-h2" data-title tabindex="-1">Three quick steps</h2>' +
