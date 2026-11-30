@@ -241,7 +241,7 @@ var DIGITALS = [
   },
   {
     slug: 'wardrobe-detox-bundle',
-    series: { img: 'images/digitals/detox-series-overview.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
+    series: { img: 'images/digitals/detox-how-to-buy.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
     seoName: 'The Wardrobe Detox Series', seoTitle: 'The Wardrobe Detox Series: Guide, Quick Card, Workbook & Planner | HerStyleVault', seoDesc: 'Clear your closet, then dress it better. The Wardrobe Detox series: an 11-page Guide, a Quick Card, an outfit Workbook and a Shopping Planner, plus one phone app. From $8.99, or $47.99 for all four.',
     name: 'The Wardrobe Detox Series',
     eyebrow: 'Wardrobe Detox Series',
@@ -254,15 +254,19 @@ var DIGITALS = [
     headline: 'Reset your closet, <em>one zone at a time</em>',
     lead: 'The Wardrobe Detox Series is the calm, step-by-step method I use to clear a closet without the overwhelm, and then to build outfits from what you kept. Start with any piece: the 11-page Guide for the full zone-by-zone reset, the Quick Card for detox day, the Workbook for outfits, or the Shopping Planner for what comes next. Or get all four in the Complete Bundle.',
     seriesBlock: {
-      eyebrow: 'The series, in order',
-      title: 'Four tools that <em>work together</em>',
-      intro: 'Start anywhere, or work through them in order. Each one picks up where the last one stops. The Quick Card, Workbook and Planner also open in one app on your phone.',
+      howto: true, /* cute "how to buy" version: a verb on each step, a Start here sticker, and the bundle as the shortcut */
+      eyebrow: 'How to buy',
+      title: 'Four tools, <em>one order</em>',
+      intro: 'Start with the Guide and go in order, or pick just the one you need. Each tool picks up where the last one stops. The Quick Card, Workbook and Planner also open in one app on your phone.',
       steps: [
-        { opt: 'guide', name: 'The Guide', text: 'Learn the method: how to clear your closet, zone by zone.' },
-        { opt: 'checklist', name: 'The Quick Card', text: 'Detox day, sorted. Tick the boxes as you go.' },
-        { opt: 'workbook', name: 'The Workbook', text: 'Turn what you kept into outfits you love.' },
-        { opt: 'planner', name: 'The Shopping Planner', text: 'Fill the gaps with a plan, not on impulse.' }
+        { opt: 'guide', verb: 'Learn it', name: 'The Guide', text: 'Clear your closet, one zone at a time.' },
+        { opt: 'checklist', verb: 'Do it', name: 'The Quick Card', text: 'Detox day, sorted. Tick the boxes as you go.' },
+        { opt: 'workbook', verb: 'Plan it', name: 'The Workbook', text: 'Turn what you kept into outfits you love.' },
+        { opt: 'planner', verb: 'Shop it', name: 'The Shopping Planner', text: 'Fill the gaps with a plan, not on impulse.' }
       ],
+      start: 'Start here',
+      shortcut: { opt: 'complete', label: 'Or skip the line', name: 'The Complete Bundle', text: 'All four, plus one phone app. Save $13.97.' },
+      closing: 'Start at 1. Go in order. You can do it!',
       note: { title: 'Rather not do it on your own?', text: 'I use this series with my Full Reveal clients. If you want help, or you just would rather not do it alone, we go through it together, in person, and the whole series is included.', cta: { label: 'See The Full Reveal', href: 'package-full-reveal.html' } }
     },
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
@@ -275,6 +279,7 @@ var DIGITALS = [
         lead: 'The Wardrobe Detox Guide is the calm, step-by-step method I use to clear a closet without the overwhelm. Work through your closet, drawers, shoes and purses one zone at a time, with checklists to tick off as you go.',
         coverImage: 'images/digitals/detox-guide-cover.jpg',
         previews: [
+          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/detox-guide-p5.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
           {src:'images/digitals/detox-guide-p4.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
           {src:'images/digitals/detox-guide-p9.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
@@ -325,6 +330,7 @@ var DIGITALS = [
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
+          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
           {src:'images/digitals/quick-card-back-blur.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
         ],
@@ -359,6 +365,7 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
+          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
           {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
@@ -391,6 +398,7 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-planner-cover.jpg',
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
+          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
           {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
@@ -424,6 +432,7 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-bundle-complete-cover.jpg',
         coverSub: 'The whole series', coverTone: 'stone',
         previews: [
+          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
@@ -874,7 +883,7 @@ function vdmBuild(){
     '<div class="vdm-info" id="vdmInfo"></div></div></div>';
   document.body.appendChild(d); return d;
 }
-function vdmOpen(p, from){
+function vdmOpen(p, from, optKey){
   if (!vdm) vdm = vdmBuild();
   vdmFrom = from; var opts = p.options || [], cur = -1, slides = [], at = 0;
   var url = digitalUrl(p), q = function(i){ return vdm.querySelector(i); };
@@ -913,7 +922,7 @@ function vdmOpen(p, from){
   var x0 = null, st = q('#vdmStage');
   st.ontouchstart = function(e){ x0 = e.touches[0].clientX; };
   st.ontouchend = function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) slide(at + (dx < 0 ? 1 : -1)); x0 = null; };
-  var first = 0;
+  var first = 0; if (optKey) opts.forEach(function(o, k){ if (o.key === optKey) first = k; });
   vdm.hidden = false; document.documentElement.classList.add('vdm-open');
   pick(first); vdm.querySelector('.vdm-box').scrollTop = 0; vdm.querySelector('.vdm-x').focus();
 }
@@ -924,7 +933,7 @@ function vdmClose(){
 document.addEventListener('click', function(e){
   var t = e.target; if (!t.closest) return;
   var b = t.closest('[data-vd-choose]');
-  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0]; if (p) { e.preventDefault(); vdmOpen(p, b); } return; }
+  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0]; if (p) { e.preventDefault(); vdmOpen(p, b, b.getAttribute('data-vd-opt')); } return; }
   if (t.closest('[data-vdm-close]')) vdmClose();
 });
 document.addEventListener('keydown', function(e){
