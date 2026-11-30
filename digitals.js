@@ -744,7 +744,7 @@ var DIGITALS = [
           'Edition 002: fashion looks, each one worn by three women',
           'Both as PDFs you can print or color on a tablet'
         ],
-        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        cta: { label: 'Coming Soon', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
