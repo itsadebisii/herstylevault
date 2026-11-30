@@ -4,7 +4,7 @@ var HSV_ICONS = {
   bag: '<path d="M5.2 9h13.6l1 11.5H4.2L5.2 9Z"/><path d="M8.6 9V7.2a3.4 3.4 0 0 1 6.8 0V9"/>'
 };
 function hsvIcon(name, size){ return HSV_ICON_BASE.replace(/SIZE/g, size || 14) + HSV_ICONS[name] + '</svg>'; }
-/* Styling sessions switch. false = the free consultation, the three packages and The Wardrobe Detox service show "opening soon" and send people to the waitlist.
+/* Styling sessions switch. false = the free consultation, the three packages and The Wardrobe Detox service show "waitlist only" and send people to the waitlist.
    true = booking works as before. Flip it when sessions open. (book.html and the report page's call-to-action also carry the closed wording.) */
 var HSV_SESSIONS_OPEN = false;
 /* Optional: paste your Tally form ID here (the part after tally.so/r/) and every waitlist button opens that form instead of the contact page. */
@@ -23,7 +23,7 @@ const NAV_HTML = `${TICKER_HTML}
 <a class="wordmark" href="index.html" aria-label="HerStyleVault home"><img class="wm-icon" src="images/brand/icon-header.png" alt="" width="58" height="33"><span class="wm-text"><span class="wm-her">Her</span>StyleVault</span></a>
 <ul class="nav-links" id="navLinks">
 <li class="has-dropdown"><a class="dd-label" href="${HSV_SESSIONS_OPEN ? 'book.html' : 'packages.html'}">Work With Me</a><div class="dropdown">
-${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">coming soon</em>'}</a>
+${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="packages.html">Private Styling Packages${HSV_SESSIONS_OPEN ? '' : ' <em class="dd-soon">waitlist only</em>'}</a>
 <a href="services.html">À La Carte Services</a>
 </div></li>
 <li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
@@ -467,8 +467,8 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
   var PIECES = ['quickcard','guide','workbook','planner'], SHOWP = false;
   function card(k, hiddenCount){
     var r = R[k], soon = isSoon(k);
-    return '<div class="hh-card' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' · opening soon' : '') + '</i><p>' + esc(r.t) + '</p>'
-      + (soon ? '<p>Styling sessions are opening soon. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:12px">'
+    return '<div class="hh-card' + (soon ? ' soon' : '') + '"><b>' + esc(r.n) + '</b><i>' + esc(r.p) + (soon ? ' · waitlist only' : '') + '</i><p>' + esc(r.t) + '</p>'
+      + (soon ? '<p>I am not accepting new clients right now. Join the waitlist and I will email you first.</p>' : '') + '<p style="margin-top:12px">'
       + (soon
         ? '<a class="hh-go" href="' + hsvWaitlistUrl(r.n) + '">Join the waitlist</a>' + '<a class="hh-go" style="background:#fff;color:#7A1321;border:1px solid #7A1321;" href="' + r.u + '">See details</a>'
         : '<a class="hh-go" href="' + r.u + '">' + (k === 'coloring' ? 'See the coloring books' : 'See details') + '</a>'
@@ -561,7 +561,7 @@ window.hsvRail = function(wrap){
   function build(){
     var d = document.createElement('div'); d.className = 'cmpm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cmpT');
     d.innerHTML = '<div class="cmpm-bk" data-cmp-close></div><div class="cmpm-box" tabindex="-1"><button type="button" class="cmpm-x" data-cmp-close aria-label="Close">&times;</button>' +
-      '<p class="eyebrow">Private Styling Packages' + (SOON ? ' &middot; Opening soon' : '') + '</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">' + (SOON ? 'Packages are opening soon. Here is what you will get at each step, side by side.' : 'What you get at each step, side by side.') + '</p>' +
+      '<p class="eyebrow">Private Styling Packages' + (SOON ? ' &middot; Waitlist only' : '') + '</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">' + (SOON ? 'Packages are waitlist only. Here is what you will get at each step, side by side.' : 'What you get at each step, side by side.') + '</p>' +
       '<div class="cmpm-scroll"><div class="cmpm-grid" role="table" aria-label="Package comparison"><div class="cmpm-row cmpm-head" role="row"><span role="columnheader"></span><b role="columnheader">The Unlock</b><b role="columnheader" class="hl">The Vault Edit</b><b role="columnheader">The Full Reveal</b></div>' +
       ROWS.map(function(r){ return '<div class="cmpm-row" role="row"><span class="cmpm-l" role="rowheader">' + r[0] + '</span><span role="cell">' + r[1] + '</span><span class="hl" role="cell">' + r[2] + '</span><span role="cell">' + r[3] + '</span></div>'; }).join('') +
       '</div></div><p class="cmpm-fine">The Full Reveal is the most complete way to work together: a closet audit, three shopping trips with me, 10 complete outfits and a final try-on session, all in one package.</p></div>';

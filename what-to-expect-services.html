@@ -32,7 +32,7 @@
 <section class="band wrap wte">
 <h1 class="page-title center"><span class="h1-kw">What to Expect: À La Carte Services</span>Book it, send it, <em>done</em></h1>
 <p class="sub center" style="margin:0 auto 1.6rem;">One-off help for a specific moment. No consultation, no package, no login. Tap a service to see exactly how it works.</p>
-<div class="wait-card" data-when="closed"><img class="wait-hg" src="images/brand/icon-header.png" width="74" height="42" alt=""><div class="wait-tx"><p class="wait-tag">Coming soon</p><h3>The Wardrobe Detox opens soon</h3><p>The in-person service is opening soon. Join the waitlist and I will email you first. Every other service below is available now.</p></div><a class="btn btn-primary" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20waitlist%20for%20The%20Wardrobe%20Detox." data-waitlist>Join the Waitlist</a></div>
+<div class="wait-card" data-when="closed"><img class="wait-hg" src="images/brand/icon-header.png" width="74" height="42" alt=""><div class="wait-tx"><p class="wait-tag">Waitlist only</p><h3>The Wardrobe Detox is waitlist only</h3><p>I am not accepting new clients for the in-person service right now. Join the waitlist and I will email you first. Every other service below is available now.</p></div><a class="btn btn-primary" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20waitlist%20for%20The%20Wardrobe%20Detox." data-waitlist>Join the Waitlist</a></div>
 
 <div class="wte-tiles wte-three" id="wteTiles" role="tablist" aria-label="How a service flows"></div>
 <div class="wte-panel" id="wteJourney" aria-live="polite"></div>
@@ -51,8 +51,8 @@
 </section>
 
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=3f72ce01"></script>
-<script src="offers.js?v=9d7da7da"></script>
+<script src="site.js?v=c250fb24"></script>
+<script src="offers.js?v=01597b1b"></script>
 <script>
 (function(){
   var JOURNEY = [
@@ -67,7 +67,7 @@
   function journey(i){ $('wteJourney').innerHTML = '<span class="wte-n">' + JOURNEY[i][0] + '</span><div><b>' + JOURNEY[i][1] + '</b><p>' + JOURNEY[i][2] + '</p></div>'; Array.prototype.forEach.call($('wteTiles').children, function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); }
   $('wteTiles').addEventListener('click', function(e){ var b = e.target.closest('.wte-tile'); if (b) journey(+b.getAttribute('data-i')); });
   journey(0);
-  $('wteTabs').innerHTML = sv.map(function(o, i){ return '<button type="button" class="wte-tab' + (i ? '' : ' on') + '" data-i="' + i + '" aria-pressed="' + !i + '"><b>' + o.name + '</b><span>From ' + o.from.replace(/^From /, '') + (offerClosed(o) ? ' &middot; opening soon' : '') + '</span></button>'; }).join('');
+  $('wteTabs').innerHTML = sv.map(function(o, i){ return '<button type="button" class="wte-tab' + (i ? '' : ' on') + '" data-i="' + i + '" aria-pressed="' + !i + '"><b>' + o.name + '</b><span>From ' + o.from.replace(/^From /, '') + (offerClosed(o) ? ' &middot; waitlist only' : '') + '</span></button>'; }).join('');
   function svc(i){
     cur = i; var o = sv[i];
     Array.prototype.forEach.call($('wteTabs').children, function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-pressed', k === i); });

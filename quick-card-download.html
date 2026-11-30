@@ -22,7 +22,7 @@
 </section>
 
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=3f72ce01"></script>
+<script src="site.js?v=c250fb24"></script>
 <script>
 (function(){
   var sid = new URLSearchParams(location.search).get('session_id') || '';
@@ -87,7 +87,7 @@
     var lk = 'style="color:#7A1321;text-underline-offset:2px;"';
     return '<aside style="max-width:460px;margin:2.2rem auto 0;padding:1.1rem 1.3rem;background:#FAF9F6;border:1px solid #DCD8D0;border-radius:8px;text-align:center;" aria-label="More from HerStyleVault">' +
       '<h2 style="font:500 22px/1.2 var(--font-display,serif);margin:0 0 .45rem;">Want the full method?</h2>' +
-      '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#3a3633;">The <a href="digital-wardrobe-detox-bundle.html?opt=guide" ' + lk + '>Wardrobe Detox Guide</a> walks you through every zone. Want hands-on help? Stay tuned. In the meantime, explore <a href="vault-digitals.html" ' + lk + '>Vault Digitals</a>.</p></aside>';
+      '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#3a3633;">The <a href="digital-wardrobe-detox-bundle.html?opt=guide" ' + lk + '>Wardrobe Detox Guide</a> walks you through every zone. Want hands-on help? I am not accepting new clients right now. Join the waitlist. In the meantime, explore <a href="vault-digitals.html" ' + lk + '>Vault Digitals</a>.</p></aside>';
   }
   if (!sid) { problem('This page needs the link you were sent right after checkout. If you paid and lost it, email me and I’ll send your order details.'); return; }
   fetch(base + '&check=1').then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(res){
