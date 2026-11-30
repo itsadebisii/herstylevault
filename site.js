@@ -386,7 +386,7 @@ window.addEventListener('load', function(){ hsvScrollTop(); setTimeout(hsvScroll
     quickcard:{n:'The Wardrobe Detox Quick Card', p:'$9.99', u:'digital-wardrobe-detox-bundle.html?opt=checklist', t:'One card to tick off while you declutter: three zones, Keep, Sell, Donate and a selling plan. Print it, or tap through it on your phone.'},
     workbook: {n:'The Wardrobe Detox Workbook', p:'$13.99', u:'digital-wardrobe-detox-bundle.html?opt=workbook', t:'Turn what you kept into outfits: count your keepers, build 10 outfits and plan how to fill the gaps. Also opens on your phone.'},
     planner:  {n:'The Shopping Planner', p:'$8.99', u:'digital-wardrobe-detox-bundle.html?opt=planner', t:'Shop with a plan, not on impulse: your top 5 pieces, a spending cap and a quick log you can tap through in the store.'},
-    complete: {n:'The Complete Bundle', p:'$47.99', u:'digital-wardrobe-detox-bundle.html?opt=complete', t:'The whole Wardrobe Detox Series in one purchase: the Guide, Quick Card, Workbook and Shopping Planner, plus the phone app. It costs less than buying the four one by one.', u2:['See the whole series','digital-wardrobe-detox-bundle.html']},
+    complete: {n:'The Complete Bundle', p:'$47.99', u:'digital-wardrobe-detox-bundle.html?opt=complete', t:'The whole Wardrobe Detox Series in one purchase: the Guide, Quick Card, Workbook and Shopping Planner, plus the phone version. It costs less than buying the four one by one.', u2:['See the whole series','digital-wardrobe-detox-bundle.html']},
     suite:    {n:'Her Style Suite', p:'Free to browse', u:'her-style-suite.html', t:'Shoppable outfit boards for real occasions, built around color and body shape. Tap a look to shop the pieces.'},
     style11:  {n:'Style-11', p:'Free', u:'style11.html', t:'Answer six quick questions and get a shoppable outfit matched to your plans. No sign-up, 3 free rolls a day.', u2:['Browse Her Style Suite','her-style-suite.html']},
     report:   {n:'Personal Style Reports', p:'From $25', u:'digital-signature-style-report.html', t:'Your color season, body shape and style persona in a custom report, ready in minutes. Choose from three.'},
@@ -542,3 +542,39 @@ window.hsvRail = function(wrap){
   track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   return { update: upd, reset: function(){ track.scrollTo({ left: 0 }); upd(); } };
 };
+
+/* Compare the packages: a pop-up with the side-by-side table, opened by any [data-compare] button (or the #compare link) */
+(function(){
+  var ROWS = [
+    ['Price', '$225', '$400', '$950<small>founding client rate</small>'],
+    ['Sessions', '3', '4', '5, all in person'],
+    ['Complete outfit builds', '5', '7', '10'],
+    ['Personalized shopping list with links', '✓', '✓', '✓'],
+    ['Style guide PDF', '✓', '✓', '✓'],
+    ['Wardrobe Detox resources', '—', 'Quick Card + Workbook', 'Guide + Quick Card + Workbook + Shopping Planner'],
+    ['Full closet audit, in person', '—', '—', '✓'],
+    ['Guided shopping trips', 'Add one, $100', 'Add one, $100', '3 included'],
+    ['Follow-up check-in call', '—', '—', '✓'],
+    ['Free first-time consultation', '✓', '✓', '✓']
+  ];
+  var box = null, from = null, SOON = !(typeof HSV_SESSIONS_OPEN !== 'undefined' && HSV_SESSIONS_OPEN);
+  function build(){
+    var d = document.createElement('div'); d.className = 'cmpm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cmpT');
+    d.innerHTML = '<div class="cmpm-bk" data-cmp-close></div><div class="cmpm-box" tabindex="-1"><button type="button" class="cmpm-x" data-cmp-close aria-label="Close">&times;</button>' +
+      '<p class="eyebrow">Private Styling Packages' + (SOON ? ' &middot; Opening soon' : '') + '</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">' + (SOON ? 'Packages are opening soon. Here is what you will get at each step, side by side.' : 'What you get at each step, side by side.') + '</p>' +
+      '<div class="cmpm-scroll"><div class="cmpm-grid" role="table" aria-label="Package comparison"><div class="cmpm-row cmpm-head" role="row"><span role="columnheader"></span><b role="columnheader">The Unlock</b><b role="columnheader" class="hl">The Vault Edit</b><b role="columnheader">The Full Reveal</b></div>' +
+      ROWS.map(function(r){ return '<div class="cmpm-row" role="row"><span class="cmpm-l" role="rowheader">' + r[0] + '</span><span role="cell">' + r[1] + '</span><span class="hl" role="cell">' + r[2] + '</span><span role="cell">' + r[3] + '</span></div>'; }).join('') +
+      '</div></div><p class="cmpm-fine">The Full Reveal is the most complete way to work together: a closet audit, three shopping trips with me, 10 complete outfits and a final try-on session, all in one package.</p></div>';
+    document.body.appendChild(d); return d;
+  }
+  function open(src){ if (!box) box = build(); from = src || null; box.hidden = false; document.documentElement.classList.add('cmpm-open'); var b = box.querySelector('.cmpm-box'); b.scrollTop = 0; b.focus(); }
+  function close(){ if (!box || box.hidden) return; box.hidden = true; document.documentElement.classList.remove('cmpm-open'); if (from && from.focus) { try { from.focus(); } catch (e) {} } }
+  document.addEventListener('click', function(e){
+    var t = e.target; if (!t.closest) return;
+    var b = t.closest('[data-compare]'); if (b) { e.preventDefault(); open(b); return; }
+    if (t.closest('[data-cmp-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){ if (box && !box.hidden && e.key === 'Escape') close(); });
+  if (location.hash === '#compare') window.addEventListener('load', function(){ open(null); });
+  window.addEventListener('hashchange', function(){ if (location.hash === '#compare') open(null); });
+})();

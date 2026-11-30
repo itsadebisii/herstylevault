@@ -10,21 +10,21 @@
 <meta property="og:description" content="Shop HerStyleVault: private styling packages from $225, à la carte services, and Vault Digitals like personal style reports. Start where it suits you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://herstylevault.com/shop.html">
-<meta property="og:image" content="https://herstylevault.com/images/share/shop.jpg">
+<meta property="og:image" content="https://herstylevault.com/images/share/shop-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shop HerStyleVault: Style Reports, Wardrobe Detox, Coloring Books &amp; Services">
+<meta property="og:image:alt" content="Shop HerStyleVault: Style Reports, Wardrobe Detox, Coloring Books &amp; Services | HerStyleVault">
 <meta property="og:site_name" content="HerStyleVault">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shop HerStyleVault: Style Reports, Wardrobe Detox, Coloring Books &amp; Services">
-<meta name="twitter:description" content="Shop HerStyleVault: private styling packages from $225, à la carte services, and Vault Digitals like personal style reports. Start where it suits you.">
-<meta name="twitter:image" content="https://herstylevault.com/images/share/shop.jpg">
+<meta name="twitter:description" content="Shop HerStyleVault: personal style reports, the Wardrobe Detox Series, a fashion coloring book, free outfit tools and a la carte styling services. Styling packages are coming soon.">
+<meta name="twitter:image" content="https://herstylevault.com/images/share/shop-v3.jpg">
 <link rel="canonical" href="https://herstylevault.com/shop.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=5e39d0b9">
+<link rel="stylesheet" href="theme.css?v=e1c352a1">
 </head>
 <body>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -48,10 +48,10 @@
 </section>
 
 <footer class="site"><div class="footer-mount"></div></footer>
-<script src="site.js?v=1447e07c"></script>
-<script src="offers.js?v=02091602"></script>
+<script src="site.js?v=3f72ce01"></script>
+<script src="offers.js?v=6e09da45"></script>
 <script src="tiers.js"></script>
-<script src="digitals.js?v=76338bbc"></script>
+<script src="digitals.js?v=98ce8fcd"></script>
 <script>
 (function(){
   function $(i){ return document.getElementById(i); }
@@ -61,7 +61,7 @@
   ];
   function freeCard(f){ return '<div class="vd-card"><a class="vd-media" href="' + f.url + '" aria-label="' + f.name + '"><div class="vd-cover has-img"><img src="' + f.img + '" alt="' + f.name + '" loading="lazy"></div></a><div class="vd-body"><div class="vd-toprow"><p class="vd-eyebrow">' + f.eyebrow + '</p><a class="vd-peek" href="' + f.url + '">See more <i aria-hidden="true">\u2192</i></a></div><h3 class="card-title">' + f.name + '</h3><p class="vd-desc">' + f.desc + '</p><p class="vd-prices"><span class="price">' + f.price + '</span></p><div class="vd-actions"><a class="btn btn-primary vd-buy" href="' + f.url + '">' + f.go + '</a></div></div></div>'; }
   var items = [];
-  visibleDigitals().forEach(function(p){ items.push({ cat: p.category === 'windown' ? 'coloring' : 'digital', html: digitalCard(p), name: p.name, img: p.cardCover || p.coverImage || (p.options && digitalView(p, 0).coverImage), url: digitalUrl(p), price: digitalView(p, 0).price ? (p.options ? 'From ' + ((p.slug === 'wardrobe-detox-bundle') ? '$8.99' : digitalView(p, 0).price) : digitalView(p, 0).price) : '' }); });
+  listedDigitals().forEach(function(p){ items.push({ cat: p.category === 'windown' ? 'coloring' : 'digital', html: digitalCard(p), name: p.name, img: p.cardCover || p.coverImage || (p.options && digitalView(p, 0).coverImage), url: digitalUrl(p), price: digitalView(p, 0).price ? (p.options ? 'From ' + ((p.slug === 'wardrobe-detox-bundle') ? '$8.99' : digitalView(p, 0).price) : digitalView(p, 0).price) : '' }); });
   FREE.forEach(function(f){ items.push({ cat: 'free', html: freeCard(f), name: f.name, img: f.img, url: f.url, price: f.price }); });
   OFFERS.filter(function(o){ return o.kind === 'service' && !offerClosed(o); }).forEach(function(o){ items.push({ cat: 'service', html: offerCard(o), name: o.name, img: o.coverImage, url: offerUrl(o), price: 'From ' + o.from.replace(/^From /, '') }); });
   OFFERS.filter(function(o){ return offerClosed(o) || o.kind === 'package'; }).forEach(function(o){ items.push({ cat: 'session', html: offerCard(o), name: o.name, img: o.coverImage, url: offerUrl(o), price: o.from, soon: true }); });

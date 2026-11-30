@@ -47,7 +47,7 @@ var DIGITALS = [
         { opt: 'blueprint', name: 'Blueprint', text: HSV_TIERS_T('blueprint').blurb },
         { opt: 'signature', name: 'Signature', text: HSV_TIERS_T('signature').blurb }
       ],
-      note: { title: 'Want hands-on help instead?', text: 'These reports are self-serve. If you would rather have me style you in person or on video, start with a free consultation or see the private styling packages.', cta: { label: 'See styling packages', href: 'packages.html' } }
+      note: { title: 'Hands-on help? Stay tuned.', text: 'These reports are self-serve, made for you to use on your own. One-on-one styling is not open yet. Stay tuned.' }
     },
     seoName: 'Personal Style Report', seoTitle: 'Personal Style Reports: Color, Body Shape & Style | HerStyleVault', seoDesc: 'Choose your personal style report: a 10-page color report ({$starter}), a 15-page color and body shape report with a closet plan ({$blueprint}), or the full 21-page Signature Style Report ({$signature}). Your color season, palette, outfit formulas and live shop links, built from your answers.',
     name: 'Personal Style Reports',
@@ -64,7 +64,7 @@ var DIGITALS = [
     lead: "Pick the report that fits what you need. All three start with your color season and a palette arranged around your face. The bigger ones add your body shape, a closet plan and your style persona. Choose one below to see what is inside, the sample pages and the price.",
     faqs: [
       ['Which report should I choose?', 'The Starter (10 pages, 12 questions) is color only: your season, palette, shades to avoid, hair, makeup and nail tones, and outfit formulas. The Blueprint (15 pages, 20 questions) adds your body shape, what to wear for it, a starter capsule and a closet audit. The Signature (21 pages, 26 questions) is everything, with your style persona, fabrics and patterns, outfit recipes and a shopping and fit guide.'],
-      ['Is this the same as booking a session?', 'No. These are self-serve digital reports for anyone, anywhere. If you want hands-on styling help, book a free consultation instead.'],
+      ['Is this the same as booking a session?', 'No. These are self-serve digital reports for anyone, anywhere. Hands-on styling help is not open yet, so stay tuned.'],
       ['How do I get my report?', 'It opens on screen as soon as it is ready, and one tap sends the PDF to the email you checked out with.']
     ],
     options: [
@@ -77,11 +77,11 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, and outfit ideas to start with',
         lead: "A 10-page color report built from 12 quick questions and an optional photo. You get your color season and a palette arranged around your face, the shades to avoid, how to wear your colors, hair, makeup and nail tones, and outfit formulas for the occasions you choose. It is the report that is included with The Unlock package.",
         previews: [
-          {src:'images/digitals/preview-starter-1.jpg', alt:'Sample report page: your palette of power neutrals, signature colors and accents, with your metal tone'},
-          {src:'images/digitals/preview-starter-2.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-starter-3.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-starter-4-locked.jpg', alt:'Blurred report page: hair, makeup and nail shades for your coloring', locked:true},
-          {src:'images/digitals/preview-starter-5-locked.jpg', alt:'Blurred report page: outfit formulas for the occasions you choose', locked:true}
+          {src:'images/digitals/preview-starter-1-c.jpg', alt:'Sample report page: your palette of power neutrals, signature colors and accents, with your metal tone'},
+          {src:'images/digitals/preview-starter-2-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-starter-3-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-starter-4-locked-c.jpg', alt:'Blurred report page: hair, makeup and nail shades for your coloring', locked:true},
+          {src:'images/digitals/preview-starter-5-locked-c.jpg', alt:'Blurred report page: outfit formulas for the occasions you choose', locked:true}
         ],
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -93,7 +93,7 @@ var DIGITALS = [
           'Outfit formulas in your colors for the occasions you choose',
           'A table of contents with tap-to-jump page links',
           'This is the report that is included in The Unlock package',
-          'A {$starter} credit toward any 1:1 package when you book within 12 months'
+          'A {$starter} credit for future styling packages. Stay tuned.'
         ],
         steps: [
           ['Answer 12 Questions', 'About your natural coloring, with visual examples for the trickier ones, plus where you want your outfits to work. Plan on about five minutes.'],
@@ -106,7 +106,7 @@ var DIGITALS = [
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color, but the report works from your answers alone."],
           ['Is this included with a package?', 'Yes. The Starter Style Report is the report that comes with The Unlock package. If you book The Unlock, you receive it as part of it, and your {$starter} is credited toward your package if you booked within 12 months.'],
           ['What if I want body shape too?', 'Choose the Blueprint or the Signature report. They add your body shape and what to wear for it.'],
-          ['What does it cost?', '{$starter}, one-time. No subscription, no hidden extras. If you book a 1:1 package within 12 months, the {$starter} comes off your final payment.']
+          ['What does it cost?', '{$starter}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$starter} credit works.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=starter' },
@@ -121,13 +121,13 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, your <em>shape</em> and a plan for your closet',
         lead: "A 15-page report built from 20 quick questions and an optional photo. You get your color season and palette, your body shape and what to wear for it, outfit formulas, a 12-piece starter capsule with shop links, and a closet audit checklist so you know what to keep, tailor and replace. It is the report that is included with The Vault Edit package.",
         previews: [
-          {src:'images/digitals/preview-blueprint-1.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-blueprint-2.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-blueprint-3.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
-          {src:'images/digitals/preview-blueprint-4.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
-          {src:'images/digitals/preview-blueprint-5-locked.jpg', alt:'Blurred report page: outfit formulas for the occasions you chose', locked:true},
-          {src:'images/digitals/preview-blueprint-6-locked.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
-          {src:'images/digitals/preview-blueprint-7-locked.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
+          {src:'images/digitals/preview-blueprint-1-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-blueprint-2-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-blueprint-3-c.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
+          {src:'images/digitals/preview-blueprint-4-c.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
+          {src:'images/digitals/preview-blueprint-5-locked-c.jpg', alt:'Blurred report page: outfit formulas for the occasions you chose', locked:true},
+          {src:'images/digitals/preview-blueprint-6-locked-c.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
+          {src:'images/digitals/preview-blueprint-7-locked-c.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
         ],
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -144,7 +144,7 @@ var DIGITALS = [
           'A closet audit checklist: what to keep, tailor and replace',
           'A table of contents with tap-to-jump page links',
           'This is the report that is included in The Vault Edit package',
-          'A {$blueprint} credit toward any 1:1 package when you book within 12 months'
+          'A {$blueprint} credit for future styling packages. Stay tuned.'
         ],
         steps: [
           ['Answer 20 Questions', 'About your natural coloring and your body, with visual examples for the trickier ones, plus where you want your outfits to work. Plan on about eight minutes.'],
@@ -157,7 +157,7 @@ var DIGITALS = [
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color and shape, but the report works from your answers alone."],
           ['Is this included with a package?', 'Yes. The Blueprint Style Report is the report that comes with The Vault Edit package. If you book The Vault Edit, you receive it as part of it, and your {$blueprint} is credited toward your package if you booked within 12 months.'],
           ['What is the difference from the Signature report?', 'The Signature report adds your style persona, fabrics and patterns, six outfit recipes, a shopping and fit guide and a Bring-to-your-session page, and asks a few optional questions about your life.'],
-          ['What does it cost?', '{$blueprint}, one-time. No subscription, no hidden extras. If you book a 1:1 package within 12 months, the {$blueprint} comes off your final payment.']
+          ['What does it cost?', '{$blueprint}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$blueprint} credit works.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=blueprint' },
@@ -172,18 +172,18 @@ var DIGITALS = [
         headline: 'Your <em>colors</em>, your <em>shape</em> and exactly what to wear, all in one detailed report',
         lead: "A 21-page personal style report built from your answers and your photo, using the same method I use with real clients. You get your color season and a palette arranged around your face, your body shape and what to wear for it, your style persona, outfit formulas, a 12-piece starter capsule with live shop links, six complete outfit recipes, fabrics and patterns picked for you, and a closet audit. It is the report that is included with The Full Reveal package.",
         previews: [
-          {src:'images/digitals/preview-signature-1.jpg', alt:'Sample report page: your style at a glance, with your color season, body shape and style persona'},
-          {src:'images/digitals/preview-signature-2.jpg', alt:'Sample report page: your style persona, 3-piece formula and full color palette'},
-          {src:'images/digitals/preview-signature-3.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
-          {src:'images/digitals/preview-signature-4.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
-          {src:'images/digitals/preview-signature-5.jpg', alt:'Sample report page: put your colors to work, with the 60-30-10 rule and color stories'},
-          {src:'images/digitals/preview-signature-6.jpg', alt:'Sample report page: hair, makeup and nail shades for your coloring'},
-          {src:'images/digitals/preview-signature-7.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
-          {src:'images/digitals/preview-signature-8.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
-          {src:'images/digitals/preview-signature-9.jpg', alt:'Sample report page: patterns you can wear, picked from your colors and your style'},
-          {src:'images/digitals/preview-signature-10-locked.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
-          {src:'images/digitals/preview-signature-11-locked.jpg', alt:'Blurred report page: six complete outfit recipes', locked:true},
-          {src:'images/digitals/preview-signature-12-locked.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
+          {src:'images/digitals/preview-signature-1-c.jpg', alt:'Sample report page: your style at a glance, with your color season, body shape and style persona'},
+          {src:'images/digitals/preview-signature-2-c.jpg', alt:'Sample report page: your style persona, 3-piece formula and full color palette'},
+          {src:'images/digitals/preview-signature-3-c.jpg', alt:'Sample report page: your color type, your coloring at a glance, and your face at the center of a color wheel built from your palette'},
+          {src:'images/digitals/preview-signature-4-c.jpg', alt:'Sample report page: your palette tuned across ten skin shades, with your own shade marked'},
+          {src:'images/digitals/preview-signature-5-c.jpg', alt:'Sample report page: put your colors to work, with the 60-30-10 rule and color stories'},
+          {src:'images/digitals/preview-signature-6-c.jpg', alt:'Sample report page: hair, makeup and nail shades for your coloring'},
+          {src:'images/digitals/preview-signature-7-c.jpg', alt:'Sample report page: your body shape, why it fits you and your styling goal'},
+          {src:'images/digitals/preview-signature-8-c.jpg', alt:'Sample report page: dress your shape, with tops, bottoms and dresses picked for your shape'},
+          {src:'images/digitals/preview-signature-9-c.jpg', alt:'Sample report page: patterns you can wear, picked from your colors and your style'},
+          {src:'images/digitals/preview-signature-10-locked-c.jpg', alt:'Blurred report page: your starter capsule of 12 pieces with shop links', locked:true},
+          {src:'images/digitals/preview-signature-11-locked-c.jpg', alt:'Blurred report page: six complete outfit recipes', locked:true},
+          {src:'images/digitals/preview-signature-12-locked-c.jpg', alt:'Blurred report page: your closet audit checklist', locked:true}
         ], /* sneak peek pages (portrait, sample client). Slide 1 is always the cover. */
         includes: [
           'Your color season, picked from 12 seasons, and why it is yours',
@@ -206,7 +206,7 @@ var DIGITALS = [
           'Live store links for your colors and cuts, matched to your price range',
           'A table of contents with tap-to-jump page links',
           'This is the same report that is included in The Full Reveal package',
-          'A {$signature} credit toward any 1:1 package when you book within 12 months'
+          'A {$signature} credit for future styling packages. Stay tuned.'
         ],
         steps: [
           ['Answer 26 Questions', "About your natural coloring and body, with visual examples for the trickier ones, so nothing's a guess. A few optional questions about your life, like work, climate and comfort, make it fit even better."],
@@ -223,8 +223,8 @@ var DIGITALS = [
           ['How long does it take?', 'You answer the quiz at your own pace. Your full 21-page report is built for you right after, and it is yours to keep.'],
           ['Do I need to upload a photo?', "No, it's optional. It sharpens the read on your color and shape, but the report works from your answers alone if you'd rather skip it."],
           ['Is this the same report as The Full Reveal?', 'Yes. The Signature Style Report is the same report that comes with The Full Reveal package. If you book The Full Reveal, you receive this report as part of it, and your {$signature} is credited toward your package if you booked within 12 months.'],
-          ['Is this the same as booking a session?', 'No, this is a self-serve digital product for anyone, anywhere. If you want hands-on styling help, book a free consultation instead.'],
-          ['What does it cost?', '{$signature}, one-time. No subscription, no hidden extras. If you book a 1:1 package within 12 months, the {$signature} comes off your final payment.']
+          ['Is this the same as booking a session?', 'No, this is a self-serve digital product for anyone, anywhere. Hands-on styling help is not open yet, so stay tuned.'],
+          ['What does it cost?', '{$signature}, one-time. No subscription, no hidden extras. Styling packages are not open yet, so stay tuned for how your {$signature} credit works.']
         ],
         finePrint: 'Personalized recommendations based on your answers and optional photo, not an in-person color analysis.',
         cta: { label: 'Start Your Analysis', href: 'color-style-analysis.html?tier=signature' },
@@ -241,8 +241,8 @@ var DIGITALS = [
   },
   {
     slug: 'wardrobe-detox-bundle',
-    series: { img: 'images/digitals/detox-how-to-buy.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
-    seoName: 'The Wardrobe Detox Series', seoTitle: 'The Wardrobe Detox Series: Guide, Quick Card, Workbook & Planner | HerStyleVault', seoDesc: 'Clear your closet, then dress it better. The Wardrobe Detox series: an 11-page Guide, a Quick Card, an outfit Workbook and a Shopping Planner, plus one phone app. From $8.99, or $47.99 for all four.',
+    series: { img: 'images/digitals/detox-how-to-buy-v2.jpg', pdf: 'downloads/HSV-Wardrobe-Detox-Series-At-A-Glance.pdf', alt: 'The Wardrobe Detox Series in order: the Guide, the Quick Card, the Workbook and the Shopping Planner, with prices' },
+    seoName: 'The Wardrobe Detox Series', seoTitle: 'The Wardrobe Detox Series: Guide, Quick Card, Workbook & Planner | HerStyleVault', seoDesc: 'Clear your closet, then dress it better. The Wardrobe Detox series: an 11-page Guide, a Quick Card, an outfit Workbook and a Shopping Planner, plus the phone version. From $8.99, or $47.99 for all four.',
     name: 'The Wardrobe Detox Series',
     eyebrow: 'Wardrobe Detox Series',
     cardCover: 'images/digitals/detox-series-cover.jpg', /* the cover shown on the shop cards before someone clicks in; the details page shows each option's own cover */
@@ -257,7 +257,7 @@ var DIGITALS = [
       howto: true, /* cute "how to buy" version: a verb on each step, a Start here sticker, and the bundle as the shortcut */
       eyebrow: 'How to buy',
       title: 'Four tools, <em>one order</em>',
-      intro: 'Start with the Guide and go in order, or pick just the one you need. Each tool picks up where the last one stops. The Quick Card, Workbook and Planner also open in one app on your phone.',
+      intro: 'Start with the Guide and go in order, or pick just the one you need. Each tool picks up where the last one stops. The Quick Card, Workbook and Planner also open in one place on your phone.',
       steps: [
         { opt: 'guide', verb: 'Learn it', name: 'The Guide', text: 'Clear your closet, one zone at a time.' },
         { opt: 'checklist', verb: 'Do it', name: 'The Quick Card', text: 'Detox day, sorted. Tick the boxes as you go.' },
@@ -265,9 +265,22 @@ var DIGITALS = [
         { opt: 'planner', verb: 'Shop it', name: 'The Shopping Planner', text: 'Fill the gaps with a plan, not on impulse.' }
       ],
       start: 'Start here',
-      shortcut: { opt: 'complete', label: 'Or skip the line', name: 'The Complete Bundle', text: 'All four, plus one phone app. Save $13.97.' },
+      shortcut: { opt: 'complete', label: 'Or skip the line', name: 'The Complete Bundle', text: 'All four, plus the phone version. Save $13.97.' },
       closing: 'Start at 1. Go in order. You can do it!',
-      note: { title: 'Rather not do it on your own?', text: 'I use this series with my Full Reveal clients. If you want help, or you just would rather not do it alone, we go through it together, in person, and the whole series is included.', cta: { label: 'See The Full Reveal', href: 'package-full-reveal.html' } }
+      note: { title: 'Want help doing it together? Stay tuned.', text: 'This series is made for you to use on your own. One-on-one help with your closet is not open yet. Stay tuned.' }
+    },
+    phoneBlock: {
+      opts: ['checklist', 'workbook', 'planner', 'complete'], /* the Guide has no app */
+      eyebrow: 'On your phone',
+      title: 'Your pages, <em>in your pocket</em>',
+      intro: 'Your order includes the Wardrobe Detox phone version. Tick boxes, build outfits and plan your shopping right on your phone, with a tiny task each day to keep you going. Everything saves on your phone, and no account is needed.',
+      shots: [
+        { src: 'images/digitals/app-phone-daily.webp', name: 'Daily Dose', cap: 'One tiny task a day and a streak', alt: 'The Wardrobe Detox on a phone: the Daily Dose card with today\u2019s tiny task and a 5 day streak' },
+        { src: 'images/digitals/app-phone-detox.webp', name: 'Detox Day', cap: 'Tick it off as you go', alt: 'The Wardrobe Detox on a phone: the Detox Day checklist with boxes ticked' },
+        { src: 'images/digitals/app-phone-outfits.webp', name: 'Closet to Outfits', cap: 'Build looks from what you kept', alt: 'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece' },
+        { src: 'images/digitals/app-phone-shop.webp', name: 'Shop with a plan', cap: 'Your cap, your top 5, what is left', alt: 'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap and top 5 list' }
+      ],
+      note: 'Save it to your Home Screen once and it opens in one tap.'
     },
     /* options = the tiers. Each one carries its own name, cover, sneak-peek pages, price and Stripe link.
        Status 'coming-soon' (or a link that is still STRIPE_LINK_HERE) keeps that option from being bought. */
@@ -279,12 +292,12 @@ var DIGITALS = [
         lead: 'The Wardrobe Detox Guide is the calm, step-by-step method I use to clear a closet without the overwhelm. Work through your closet, drawers, shoes and purses one zone at a time, with checklists to tick off as you go.',
         coverImage: 'images/digitals/detox-guide-cover.jpg',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-guide-p5.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
-          {src:'images/digitals/detox-guide-p4.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
-          {src:'images/digitals/detox-guide-p9.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
-          {src:'images/digitals/detox-guide-b8.jpg', alt:'Blurred guide page: the Selling Workflow and platform cheat sheet', locked:true},
-          {src:'images/digitals/detox-guide-b2.jpg', alt:'Blurred guide page: How It Works', locked:true}
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-guide-p5-c.jpg', alt:'Sample guide page: the Closet Reset visual guide to grouping by category and color flow'},
+          {src:'images/digitals/detox-guide-p4-c.jpg', alt:'Sample guide page: the Closet Reset Checklist and HerStyleVault favorite hangers'},
+          {src:'images/digitals/detox-guide-p9-c.jpg', alt:'Sample guide page: the Wardrobe Gap Builder, a printable list of missing pieces'},
+          {src:'images/digitals/detox-guide-b8-c.jpg', alt:'Blurred guide page: the Selling Workflow and platform cheat sheet', locked:true},
+          {src:'images/digitals/detox-guide-b2-c.jpg', alt:'Blurred guide page: How It Works', locked:true}
         ], /* sneak peek pages; slide 1 is always the cover */
         price: '$28.99', priceNote: 'one-time',
         steps: [
@@ -299,7 +312,7 @@ var DIGITALS = [
           ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
           ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
           ['Is this included with a package?', 'The Full Reveal includes the Guide, the Quick Card, the Workbook and the Shopping Planner. The Vault Edit includes the Quick Card and the Workbook.'],
-          ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Guide is the do-it-yourself version.'],
+          ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The Guide is the do-it-yourself version you can start today.'],
           ['What is the difference between the Guide and the Quick Card?', 'The Guide teaches the whole method, with the reasoning, storage picks and a selling plan. The Quick Card is a two-sided page you tick off while you work.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
@@ -330,11 +343,12 @@ var DIGITALS = [
         coverSub: 'Quick · Printable · Reset', coverTone: 'stone',
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
-          {src:'images/digitals/detox-app-score.jpg', alt:'The Wardrobe Detox app: the Detox scoreboard counting Keep, Sell and Donate'},
-          {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
-          {src:'images/digitals/quick-card-back-blur.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-score-v2.jpg', alt:'The Wardrobe Detox on a phone: the Detox scoreboard counting Keep, Sell and Donate'},
+          {src:'images/digitals/quick-card-front-c.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
+          {src:'images/digitals/quick-card-back-blur-c.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
         ],
         price: '$9.99', priceNote: 'one-time',
         soonNote: 'Coming soon: the printable Quick Card for a quick reset.',
@@ -344,17 +358,17 @@ var DIGITALS = [
           ['Tick it off as you go', 'Work through the three zones, use the Keep, Sell, Donate check, and fill in your sell list as you go.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes a phone version of the Quick Card. It opens from your order page. Save it to your Home Screen once, and it opens in one tap. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is the Quick Card?', 'Two sides you print and tick off while you work. The front has your prep list, the Golden Rule, a quick check and the three zones with the key steps for each. The back has the selling workflow, where to sell, the bag and box labels, a write-in sell list and a few habits to keep your closet clear.'],
           ['Do I need the Guide too?', 'No. The Quick Card is the Guide’s checklists on one card, so it works on its own. If you want the full method, with the reasoning, storage picks and a selling plan, the Guide goes deeper.'],
           ['How long does it take?', 'It is built for one sitting. Plan on about 45 minutes per zone, or a full afternoon to do all three.'],
           ['Can I use it more than once?', 'Yes. Print as many copies as you like for yourself, on cardstock or in a laminating pouch if you want to reuse it, and reset your closet again every season.'],
           ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page’s link and you can download it again anytime. If you ever lose it, email me.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal both include the Quick Card and the Workbook, and The Full Reveal includes the Guide and the Shopping Planner too. You can also buy the Quick Card on its own.'],
-          ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The Quick Card is the do-it-yourself version.'],
+          ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The Quick Card is the do-it-yourself version you can start today.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide', 'The Wardrobe Detox app for your phone: tick through your checklist and keep score (saves on your phone)'],
+        includes: ['Two printable sides you tick off as you go', 'Three zones with the key steps for each, in order', 'The Keep, Sell, Donate quick check', 'A selling workflow, where to sell and a write-in sell list', 'A Detox Scoreboard: count your Keeps, Sells and Donates, then pick a treat', 'Simple habits to keep your closet clear', 'Works on its own or right alongside the Guide', 'The Wardrobe Detox on your phone, with a Daily Dose (one tiny task a day and a streak): tick through your checklist and keep score (saves on your phone)'],
         cta: { label: 'Buy the Quick Card', href: 'https://buy.stripe.com/4gMeVeco5fd86DOaWZ7kc0c' },
         meta: 'Instant PDF download · One-time payment · 2 pages, print double-sided'
       }
@@ -367,12 +381,13 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-workbook-cover.jpg',
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-keepers.jpg', alt:'The Wardrobe Detox app: counting kept pieces in each category with top 3 favorites'},
-          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
-          {src:'images/digitals/detox-app-gaps.jpg', alt:'The Wardrobe Detox app: closing the gaps by owning, altering, borrowing, thrifting or buying'},
-          {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
-          {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-keepers-v2.jpg', alt:'The Wardrobe Detox on a phone: counting kept pieces in each category with top 3 favorites'},
+          {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-gaps-v2.jpg', alt:'The Wardrobe Detox on a phone: closing the gaps by owning, altering, borrowing, thrifting or buying'},
+          {src:'images/digitals/detox-workbook-builder-c.jpg', alt:'Workbook page: the Outfit Builder'},
+          {src:'images/digitals/detox-workbook-gap-blur-c.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
         price: '$13.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -382,7 +397,7 @@ var DIGITALS = [
           ['Build your outfits', 'Fill in your Keepers, build your outfits, and close your gaps.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Workbook. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes a phone version of the Workbook. It opens from your order page. Save it to your Home Screen once, and it opens in one tap. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Workbook?', 'Four pages. Your Keepers: count what you kept and circle your top 3 favorites in each category. The Outfit Builder (two pages): pick the occasion with a tick, then fill in each piece with room to write, for ten outfits built from what you kept. Close the Gaps: for each unfinished outfit, decide whether to use what you own, alter it, borrow, thrift or buy, with a max budget for each.'],
           ['Do I need the Guide or the Quick Card first?', 'It works best after a detox, but you can use it on its own.'],
           ['Is this included with a package?', 'Yes. The Vault Edit and The Full Reveal include the Workbook.'],
@@ -390,7 +405,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: ten outfits over two pages, with tick-boxes for the occasion and room to write each piece', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need', 'The Wardrobe Detox app for your phone: count keepers, build outfits and close the gaps by tapping'],
+        includes: ['Your Keepers: count what you kept and circle your top 3 favorites', 'The Outfit Builder: ten outfits over two pages, with tick-boxes for the occasion and room to write each piece', 'Close the Gaps: for each unfinished outfit, choose to use what you own, alter it, borrow, thrift or buy', 'A short "try these first" checklist so you only buy what you need', 'The Wardrobe Detox on your phone, with a Daily Dose (one tiny task a day and a streak): count keepers, build outfits and close the gaps by tapping'],
         cta: { label: 'Buy the Workbook', href: 'https://buy.stripe.com/00w8wQ9bTe947HS9SV7kc0b' },
         meta: 'Instant PDF download · One-time payment · 4 pages'
       }
@@ -403,11 +418,12 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-planner-cover.jpg',
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
-          {src:'images/digitals/detox-app-shoplog.jpg', alt:'The Wardrobe Detox app: the shopping log marking each try-on Buy, Maybe or Skip'},
-          {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
-          {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
+          {src:'images/digitals/detox-app-shoplog-v2.jpg', alt:'The Wardrobe Detox on a phone: the shopping log marking each try-on Buy, Maybe or Skip'},
+          {src:'images/digitals/detox-planner-front-c.jpg', alt:'Planner page: Before You Shop'},
+          {src:'images/digitals/detox-planner-log-blur-c.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
         price: '$8.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -417,7 +433,7 @@ var DIGITALS = [
           ['Take it shopping', 'Fill in page 1 before you go, then log every piece on page 2.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Planner. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes a phone version of the Planner. It opens from your order page. Save it to your Home Screen once, and it opens in one tap. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Planner?', 'Page 1, Before You Shop: trip basics, a try-on check, your top 5 priority pieces (tick each one when you find it) and your stores and route. Page 2, the Store Log: one quick line per piece, with tick-bubbles for the store and Buy, Maybe or Skip, plus a budget tracker, an after-trip checklist and notes. The phone version opens from your order page and works like the Store Log: tap Buy, Maybe or Skip, and your budget bar updates as you go.'],
           ['Is this included with a package?', 'Yes. The Full Reveal includes the Shopping Planner, to use on your three guided shopping trips.'],
           ['Is this the same as a Guided Shopping Trip?', 'No. The Guided Shopping Trip is an in-person service with me. The Planner is the do-it-yourself printable.'],
@@ -426,7 +442,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A quick-tick store log: pick the store, tick Buy, Maybe or Skip, jot the price', 'The Wardrobe Detox app for your phone: tap through your list in the store with a live budget bar'],
+        includes: ['Trip basics and a spending cap', 'A try-on check for color, fit, fabric and styling', 'Your top 5 priority pieces and the outfit each one completes', 'A quick-tick store log: pick the store, tick Buy, Maybe or Skip, jot the price', 'The Wardrobe Detox on your phone, with a Daily Dose (one tiny task a day and a streak): tap through your list in the store with a live budget bar'],
         cta: { label: 'Buy the Planner', href: 'https://buy.stripe.com/aFa14o4VDaWSbY86GJ7kc0a' },
         meta: 'Instant PDF download · One-time payment · 2 pages'
       }
@@ -439,14 +455,15 @@ var DIGITALS = [
         coverImage: 'images/digitals/detox-bundle-complete-cover.jpg',
         coverSub: 'The whole series', coverTone: 'stone',
         previews: [
-          {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
-          {src:'images/digitals/detox-app-trio.jpg', alt:'The Wardrobe Detox app on a phone: the Detox, Outfits and Shop screens in one app'},
-          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
-          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
-          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
-          {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front'},
-          {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
-          {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
+          {src:'images/digitals/detox-how-to-buy-v2.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-trio-v2.jpg', alt:'The Wardrobe Detox on a phone: the Detox, Outfits and Shop screens in one place'},
+          {src:'images/digitals/detox-app-daily-v2.jpg', alt:'The Wardrobe Detox on a phone: the Daily Dose card with a tiny task for today, a streak and a week of dots'},
+          {src:'images/digitals/detox-app-detox-v2.jpg', alt:'The Wardrobe Detox on a phone: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-outfits-v2.jpg', alt:'The Wardrobe Detox on a phone: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-shop-v2.jpg', alt:'The Wardrobe Detox on a phone: the Shopping Planner with a spending cap, top 5 list and what is left'},
+          {src:'images/digitals/quick-card-front-c.jpg', alt:'Quick Card front'},
+          {src:'images/digitals/detox-workbook-builder-c.jpg', alt:'Workbook: the Outfit Builder'},
+          {src:'images/digitals/detox-planner-front-c.jpg', alt:'Shopping Planner: Before You Shop'}
         ],
         price: '$47.99', priceNote: 'one-time',
         soonNote: 'Coming soon.',
@@ -456,7 +473,7 @@ var DIGITALS = [
           ['Work through it in order', 'Read the Guide, do the detox with the Quick Card, build your outfits in the Workbook, then shop with the Planner.']
         ],
         faqs: [
-          ['Can I use it on my phone?', 'Yes. Your order includes the Wardrobe Detox app, a phone version of the Quick Card, Workbook and Planner, all in one app. It opens from your order page. Save it to your Home Screen once, and it works like any app. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. You can also print the PDF and use a pen.'],
+          ['Can I use it on my phone?', 'Yes. Your order includes a phone version of the Quick Card, Workbook and Planner, all in one place. It opens from your order page. Save it to your Home Screen once, and it opens in one tap. Everything you tick or type saves on your phone, even if you close the app. It does not move to another phone, and clearing your browser data erases it. The app also gives you a tiny task each day and a streak to keep you going, with a reminder if you want one. You can also print the PDF and use a pen.'],
           ['What is in the Bundle?', 'The 11-page Wardrobe Detox Guide, the 2-page Quick Card, the 4-page Wardrobe Detox Workbook and the 2-page Shopping Planner.'],
           ['Is it cheaper than buying them separately?', 'Yes. The Bundle costs less than the four bought one by one.'],
           ['Is this included with a package?', 'The Full Reveal includes the Guide, Quick Card, Workbook and Shopping Planner. The Vault Edit includes the Quick Card and Workbook.'],
@@ -464,7 +481,7 @@ var DIGITALS = [
           ['What format is it?', 'PDF. Print it on US Letter at Actual size, or use it on your phone or tablet.'],
           ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
         ],
-        includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 4-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner', 'The Wardrobe Detox app for your phone: the Quick Card, Workbook and Planner in one app on your Home Screen'],
+        includes: ['The 11-page Wardrobe Detox Guide', 'The 2-page Quick Card', 'The 4-page Workbook: Closet to Outfits', 'The 2-page Shopping Planner', 'The Wardrobe Detox on your phone, with a Daily Dose (one tiny task a day and a streak): the Quick Card, Workbook and Planner in one place on your Home Screen'],
         cta: { label: 'Buy the Bundle', href: 'https://buy.stripe.com/14A4gA4VD1mi3rC1mp7kc09' },
         meta: 'Instant PDF downloads · One-time payment · 4 files'
       }
@@ -480,31 +497,32 @@ var DIGITALS = [
       ['What format is it?', 'A PDF. Use it on your phone or tablet, or print it and tick the checklists off by hand.'],
       ['Do I need to buy anything?', 'No. The hanger and storage picks are optional suggestions.'],
       ['Is this included with a package?', 'The Full Reveal includes the Guide, the Quick Card, the Workbook and the Shopping Planner. The Vault Edit includes the Quick Card and the Workbook.'],
-      ['Do you use the series with clients?', 'Yes. I use it in my Full Reveal sessions. If you would rather not do it on your own, I walk you through it in person, and you get the whole series with the package.'],
-      ['Is this the same as The Wardrobe Detox service?', 'No. The service is in person, where I declutter and reorganize your closet with you. The series is the do-it-yourself version.'],
+      ['Can I get hands-on help with it?', 'One-on-one help is not open yet, so stay tuned. For now, the series is made for you to use on your own, at your pace.'],
+      ['Is this the same as The Wardrobe Detox service?', 'No. The hands-on service is not open yet, so stay tuned. The series is the do-it-yourself version you can start today.'],
       ['Can I get a refund?', 'Digital products are final sale because they arrive instantly. If the file won’t open, email me and I’ll fix it.']
     ],
     meta: 'Instant PDF download · One-time payment'
   }
   ,{
     slug: 'coloring-book',
+    unlisted: true, /* reached from the Locker Room page; the shop shows one coloring card */
     chooseTitle: 'Which copy would you like?', chooseSub: 'The digital PDF is ready now. Paper and hardcover are coming soon.',
-    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
-    name: 'The HerStyleVault Coloring Book',
-    eyebrow: 'Wind Down · Edition 001',
+    seoName: 'The Coloring Book: Fashion & Cocktails (Edition 001)', seoTitle: 'Fashion & Cocktails Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
+    name: 'The Coloring Book: Fashion & Cocktails',
+    eyebrow: 'Locker Room · Edition 001',
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
-    coverImage: 'images/digitals/coloring-book-cover.jpg',
-    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the collection cover on shop cards; more editions get added to it */
+    coverImage: 'images/digitals/coloring-book-cover-v2.jpg',
+    cardCover: 'images/digitals/coloring-book-cover-v2.jpg',
     previews: [
-      {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample coloring page: The Olive Martini scene'},
-      {src:'images/digitals/cb-heels.jpg', alt:'Sample coloring page: a pair of statement heels'},
-      {src:'images/digitals/cb-handbag.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
-      {src:'images/digitals/cb-margarita.jpg', alt:'Sample coloring page: The Margarita scene'},
-      {src:'images/digitals/cb-maitai.jpg', alt:'Sample coloring page: The Mai Tai scene'},
-      {src:'images/digitals/cb-b1.jpg', alt:'Blurred coloring page from the book', locked:true},
-      {src:'images/digitals/cb-b2.jpg', alt:'Blurred coloring page from the book', locked:true}
+      {src:'images/digitals/cb-olive-martini-c.jpg', alt:'Sample coloring page: The Olive Martini scene'},
+      {src:'images/digitals/cb-heels-c.jpg', alt:'Sample coloring page: a pair of statement heels'},
+      {src:'images/digitals/cb-handbag-c.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
+      {src:'images/digitals/cb-margarita-c.jpg', alt:'Sample coloring page: The Margarita scene'},
+      {src:'images/digitals/cb-maitai-c.jpg', alt:'Sample coloring page: The Mai Tai scene'},
+      {src:'images/digitals/cb-b1-c.jpg', alt:'Blurred coloring page from the book', locked:true},
+      {src:'images/digitals/cb-b2-c.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
     short: 'A cocktail and fashion coloring book for slow evenings: seven classic drinks, style illustrations and fun cocktail lore.',
     headline: 'Pour a drink, grab your markers, <em>romanticize your night in</em>',
@@ -525,12 +543,12 @@ var DIGITALS = [
       ['When is it available?', 'The digital PDF is available now and downloads right after you pay. Paper and hardcover copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
-      ['Is there another edition?', 'Yes. Edition 002, Wherever She\u2019s Going, is a fashion coloring book where every look is worn by three women. Both editions are part of the Locker Room collection.']
+      ['Is there another edition?', 'Yes. Edition 002, Wherever She\u2019s Going, is a fashion coloring book where every look is worn by three women. Both editions are part of the Locker Room collection, and you can get them together.']
     ],
     buyLabel: 'Choose Your Copy',
     options: [
       {
-        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF', price: '$14.99', priceNote: 'one-time',
+        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Fashion & Cocktails, Digital PDF', badge: 'PDF', price: '$14.99', priceNote: 'one-time',
         /* The $14.99 Payment Link redirects after payment to
            https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
            (the file is delivered by netlify/functions/get-coloring-book.js, which needs COLORING_KEY set in Netlify). */
@@ -539,8 +557,8 @@ var DIGITALS = [
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
-        key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
+        key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Fashion & Cocktails, Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
+        coverImage: 'images/digitals/coloring-book-paperback-v2.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and hold it in your hands</em>',
         lead: 'The same cocktail and fashion coloring book as a softcover paper copy, printed and shipped to your door. A cozy treat for yourself, or a gift for a friend who loves a slow evening.',
@@ -566,8 +584,8 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-hardback.jpg', coverName: 'Hard copy mockup',
+        key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Fashion & Cocktails, Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
+        coverImage: 'images/digitals/coloring-book-hardback-v2.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and keep it forever</em>',
         lead: 'The same cocktail and fashion coloring book as a sturdy hardcover, printed and shipped to your door. A keepsake to color, display and give as a gift.',
@@ -593,8 +611,8 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
-        coverImage: 'images/digitals/coloring-book-bundle.jpg', coverName: 'Digital PDF and softcover',
+        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Fashion & Cocktails, Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
+        coverImage: 'images/digitals/coloring-book-bundle-v2.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
         lead: 'Get the digital PDF to start coloring right away, plus the softcover paper copy shipped to your door. You save $10 compared with buying both.',
@@ -624,6 +642,7 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book-edition-002',
+    unlisted: true,
     chooseTitle: 'Which copy would you like?', chooseSub: 'The digital PDF is ready now. Printed copies are coming soon.',
     seoName: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', seoTitle: 'Wherever She\u2019s Going Fashion Coloring Book | HerStyleVault', seoDesc: 'A fashion coloring book where every look is worn by three women. Print it or color it on a tablet. Edition 002 of the HerStyleVault Coloring Book collection.',
     name: 'The Coloring Book: Wherever She\u2019s Going',
@@ -631,14 +650,14 @@ var DIGITALS = [
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wherever%20She%27s%20Going%20coloring%20book%20is%20ready.' },
-    coverImage: 'images/digitals/coloring-edition-002-cover.jpg',
-    cardCover: 'images/digitals/coloring-edition-002-cover.jpg',
+    coverImage: 'images/digitals/coloring-edition-002-cover-v2.jpg',
+    cardCover: 'images/digitals/coloring-edition-002-cover-v2.jpg',
     previews: [
-      {src:'images/digitals/cb2-burgundy-bossy.jpg', alt:'Sample coloring page: three women in the same zip-front top and pleated Bermuda shorts'},
-      {src:'images/digitals/cb2-merlot-dinner.jpg', alt:'Sample coloring page: three women in fur-collar coats over ruched dresses'},
-      {src:'images/digitals/cb2-powder-blue.jpg', alt:'Sample coloring page: three women in zip tops and wide-leg jeans'},
-      {src:'images/digitals/cb2-b1.jpg', alt:'Blurred coloring page from the book', locked:true},
-      {src:'images/digitals/cb2-b2.jpg', alt:'Blurred coloring page from the book', locked:true}
+      {src:'images/digitals/cb2-burgundy-bossy-c.jpg', alt:'Sample coloring page: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb2-merlot-dinner-c.jpg', alt:'Sample coloring page: three women in fur-collar coats over ruched dresses'},
+      {src:'images/digitals/cb2-powder-blue-c.jpg', alt:'Sample coloring page: three women in zip tops and wide-leg jeans'},
+      {src:'images/digitals/cb2-b1-c.jpg', alt:'Blurred coloring page from the book', locked:true},
+      {src:'images/digitals/cb2-b2-c.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
     short: 'A fashion coloring book where every look is worn by three women, so you can color it your way.',
     headline: 'Wherever she\u2019s going, <em>color the look</em>',
@@ -658,13 +677,13 @@ var DIGITALS = [
       ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page\u2019s link and you can download it again anytime. If you ever lose it, email me. Printed copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
-      ['Is there another edition?', 'Yes. Edition 001 is a cocktail and fashion coloring book. You can get both together on the Both Editions page.']
+      ['Is there another edition?', 'Yes. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. You can get both together on the Locker Room page.']
     ],
     buyLabel: 'Choose Your Copy',
     options: [
       {
         key: 'digital', peek: ["Instant PDF download", "Print it or color on a tablet", "Every look worn by three women"], label: 'Digital', name: 'Coloring Book: Wherever She\u2019s Going, Digital PDF', badge: 'PDF', price: '$12.99', priceNote: 'one-time',
-        coverImage: 'images/digitals/coloring-edition-002-cover.jpg', coverName: 'Edition 002 cover',
+        coverImage: 'images/digitals/coloring-edition-002-cover-v2.jpg', coverName: 'Edition 002 cover',
         status: 'live',
         headline: 'Pick a look, grab your markers, <em>and color it your way</em>',
         lead: 'A fashion coloring book where every outfit is worn by three women, so you can see how one look changes from woman to woman, then color it in your own palette. Instant download, ready to print or color on a tablet.',
@@ -679,7 +698,7 @@ var DIGITALS = [
       },
       {
         key: 'paper', peek: ["Softcover, printed to order", "Every look worn by three women", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Wherever She\u2019s Going, Paper Copy', badge: 'Softcover', price: '$27.99', priceNote: 'shipped to you',
-        coverImage: 'images/digitals/coloring-002-paperback.jpg', coverName: 'Paper copy mockup',
+        coverImage: 'images/digitals/coloring-002-paperback-v2.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pick a look, grab your markers, <em>and hold it in your hands</em>',
         lead: 'The same fashion coloring book as a softcover paper copy, printed to order and shipped to you. Each look is on its own sheet with a blank back, so markers do not bleed through.',
@@ -694,7 +713,7 @@ var DIGITALS = [
       },
       {
         key: 'hard', peek: ["Hardcover, printed to order", "Sturdier, longer-lasting cover", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Wherever She\u2019s Going, Hard Copy', badge: 'Hardcover', price: '$42.99', priceNote: 'shipped to you',
-        coverImage: 'images/digitals/coloring-002-hardback.jpg', coverName: 'Hard copy mockup',
+        coverImage: 'images/digitals/coloring-002-hardback-v2.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pick a look, grab your markers, <em>and keep it for good</em>',
         lead: 'The same fashion coloring book as a hardcover, with a sturdier, longer-lasting cover, printed to order and shipped to you. The pages inside are the same as the paper copy.',
@@ -709,7 +728,7 @@ var DIGITALS = [
       },
       {
         key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Color today, hold it later"], label: 'Digital + Paper', name: 'Coloring Book: Wherever She\u2019s Going, Digital PDF + Paper Copy', badge: 'Best value', price: '$32.99', priceNote: 'shipped to you',
-        coverImage: 'images/digitals/coloring-002-duo.jpg', coverName: 'Digital PDF and softcover',
+        coverImage: 'images/digitals/coloring-002-duo-v2.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Color today, <em>and hold it in your hands</em>',
         lead: 'Start coloring right away with the instant digital download, then hold the printed softcover when it arrives. The same book, both ways.',
@@ -728,48 +747,64 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book-both-editions',
-    chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. Pick digital or hardcover.',
-    seoName: 'The Coloring Book Collection: Both Editions', seoTitle: 'Coloring Book Collection: Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
-    name: 'The Coloring Book Collection: Both Editions',
-    eyebrow: 'Locker Room \u00b7 Editions 001 + 002',
-    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    flow: true, flowFrom: 'From $12.99', /* the Locker Room: pick a book, then pick a copy */
+    seriesBlock: {
+      numbered: false, two: true,
+      eyebrow: 'Two books',
+      title: 'Pick your <em>book</em>',
+      intro: 'Each book is an instant digital PDF you can print or color on a tablet. Printed copies are coming soon. Want both? Choose Both Editions.',
+      steps: [
+        { href: 'digital-coloring-book.html', name: 'Fashion & Cocktails', price: '$14.99', text: 'Edition 001. Classic drinks, fashion illustrations and cocktail lore.' },
+        { href: 'digital-coloring-book-edition-002.html', name: 'Wherever She\u2019s Going', price: '$12.99', text: 'Edition 002. Every look worn by three women.' }
+      ]
+    },
+    chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. The digital pair is ready now. Hardcovers are coming soon.',
+    seoName: 'The Coloring Books: Locker Room', seoTitle: 'Coloring Books: Locker Room, Editions 001 + 002 | HerStyleVault', seoDesc: 'The Locker Room: HerStyleVault coloring books. Get Fashion & Cocktails (Edition 001) and Wherever She\u2019s Going (Edition 002) together as instant PDFs you can print or color on a tablet.',
+    name: 'The Coloring Books: Locker Room',
+    eyebrow: 'Locker Room \u00b7 Wind Down',
+    category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20both%20coloring%20book%20editions%20are%20ready.' },
-    coverImage: 'images/digitals/coloring-both-cover.jpg',
-    cardCover: 'images/digitals/coloring-both-cover.jpg',
-    previews: [],
-    short: 'Both coloring books in one order: the cocktail edition and Wherever She\u2019s Going.',
-    headline: 'Both books, <em>one order</em>',
-    lead: 'Get Edition 001 and Edition 002 together, as instant PDFs or as hardcovers shipped to you.',
-    includes: ['Edition 001: seven cocktail chapters with fashion illustrations','Edition 002: fashion looks, each one worn by three women','Digital PDFs you can print or color on a tablet'],
+    coverImage: 'images/digitals/coloring-both-cover-v3.jpg',
+    cardCover: 'images/digitals/coloring-series-cover-v3.jpg', /* the Locker Room collection cover, with room for new editions */
+    previews: [
+      {src:'images/digitals/cb-olive-martini-c.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: The Olive Martini scene'},
+      {src:'images/digitals/cb2-burgundy-bossy-c.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb-heels-c.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: a pair of statement heels'},
+      {src:'images/digitals/cb2-merlot-dinner-c.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in fur-collar coats over ruched dresses'}
+    ],
+    short: 'The Locker Room collection: Fashion & Cocktails (Edition 001) and Wherever She\u2019s Going (Edition 002). Wind down with color.',
+    headline: 'Wind down with color, <em>two editions</em>',
+    lead: 'The Locker Room is the HerStyleVault coloring book collection. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. Edition 002, Wherever She\u2019s Going, puts every look on three women. Get both in one order, as instant PDFs or as hardcovers shipped to you.',
+    includes: ['Edition 001, Fashion & Cocktails: seven cocktail chapters with fashion illustrations','Edition 002, Wherever She\u2019s Going: fashion looks, each one worn by three women','Digital PDFs you can print or color on a tablet'],
     steps: [
       ['Pick digital or hardcover', 'Both books come in the same order.'],
       ['Check out once', 'No account and no subscription.'],
       ['Start coloring', 'Download right away, or wait for your books to arrive.']
     ],
     faqs: [
-      ['When is it available?', 'Edition 002 is coming soon, so this bundle opens when it does. Join the list on this page and I will let you know.'],
+      ['How do I get them?', 'Right after you pay, you land on a page with a download button for each book. Keep that page\u2019s link and you can download them again anytime. Hardcovers are coming soon.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.']
     ],
-    buyLabel: 'Choose Your Copy',
+    buyLabel: 'Choose Your Book',
     options: [
       {
-        key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'Coloring Book Collection: Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
-        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Editions 001 and 002',
-        status: 'coming-soon', soonNote: 'Coming soon',
-        headline: 'Both books, <em>one order</em>',
-        lead: 'Get Edition 001, the cocktail and fashion coloring book, and Edition 002, Wherever She\u2019s Going, together. Both arrive as instant PDF downloads.',
+        key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
+        coverImage: 'images/digitals/coloring-both-cover-v3.jpg', coverName: 'Editions 001 and 002',
+        status: 'live',
+        headline: 'Wind down with color, <em>two editions</em>',
+        lead: 'The Locker Room is the HerStyleVault coloring book collection. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. Edition 002, Wherever She\u2019s Going, puts every look on three women. Both arrive as instant PDF downloads you can print or color on a tablet.',
         includes: [
-          'Edition 001: seven cocktail chapters with fashion illustrations',
-          'Edition 002: fashion looks, each one worn by three women',
+          'Edition 001, Fashion & Cocktails: seven cocktail chapters with fashion illustrations',
+          'Edition 002, Wherever She\u2019s Going: fashion looks, each one worn by three women',
           'Both as PDFs you can print or color on a tablet'
         ],
-        cta: { label: 'Coming Soon', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
+        cta: { label: 'Buy Now', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
-        key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'Coloring Book Collection: Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
-        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Both hardcovers',
+        key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
+        coverImage: 'images/digitals/coloring-both-cover-v3.jpg', coverName: 'Both hardcovers',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Both books, <em>hardcover</em>',
         lead: 'Both coloring books as sturdy hardcovers, printed to order and shipped to you.',
@@ -845,6 +880,7 @@ function digitalPairs(p, key){
 
 /* everything that should appear on the site (live + coming soon); legacy live:false and status:'hidden' are skipped */
 function visibleDigitals(){ return DIGITALS.filter(function(d){ return d.live !== false && d.status !== 'hidden'; }); }
+function listedDigitals(){ return visibleDigitals().filter(function(d){ return !d.unlisted; }); }
 var liveDigitals = visibleDigitals; /* older name, kept so nothing breaks */
 function digitalAttr(t){ return String(t == null ? '' : t).replace(/<[^>]*>/g,'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
 
@@ -862,7 +898,7 @@ function digitalCover(p, first){
    A product with options shows one button that opens a "which one?" chooser. */
 /* live items to point to while something is coming soon */
 function digitalLiveLinks(except){
-  return visibleDigitals().filter(function(d){ return d !== except && (d.chooseOnPage || !(d.options ? digitalSoon(digitalView(d, 0)) && digitalSoon(digitalView(d, 1)) : digitalSoon(d))); }).map(function(d){ return '<a href="' + digitalUrl(d) + '">' + digitalAttr(d.name.replace(/^The /, '')) + '</a>'; }).join(' &middot; ');
+  return listedDigitals().filter(function(d){ return d !== except && (d.chooseOnPage || !(d.options ? digitalSoon(digitalView(d, 0)) && digitalSoon(digitalView(d, 1)) : digitalSoon(d))); }).map(function(d){ return '<a href="' + digitalUrl(d) + '">' + digitalAttr(d.name.replace(/^The /, '')) + '</a>'; }).join(' &middot; ');
 }
 function digitalCard(p){
   var url = digitalUrl(p), opts = p.options, v0 = digitalView(p, 0);
@@ -872,6 +908,7 @@ function digitalCard(p){
   if (allSoon) {
     buy = '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span>' + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '');
   } else if (opts) {
+    if (p.flowFrom) prices = '<p class="vd-prices"><span class="price">' + p.flowFrom + '</span></p>';
     buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose="' + digitalAttr(p.slug) + '" aria-haspopup="dialog">' + (p.buyLabel || 'Buy Now') + '</button>';
   } else {
     var soon = digitalSoon(p);
@@ -883,24 +920,15 @@ function digitalCard(p){
     '<h3 class="card-title">' + p.name + '</h3><p class="vd-desc">' + (p.short || '') + '</p>' + prices +
     '<div class="vd-actions">' + buy + '</div></div></div>';
 }
-/* Pop-ups that are not a product page of their own. The home page uses this one so a shopper can choose between the coloring books in one place:
-   each tab is an option borrowed from a real product, so prices, previews and Buy links always match the shop. */
-function digitalBorrow(slug, optKey, key, label){
-  var p = DIGITALS.filter(function(x){ return x.slug === slug; })[0]; if (!p) return null;
-  var i = 0; (p.options || []).forEach(function(o, k){ if (o.key === optKey) i = k; });
-  var v = digitalView(p, i), o = { key: key, label: label, url: digitalUrl(p) + '?opt=' + optKey };
-  Object.keys(v).forEach(function(k){ if (k !== 'options' && k !== 'key' && k !== 'label') o[k] = v[k]; });
-  return o;
-}
+/* The coloring books are a two-step flow: pick a book, then pick a copy. Step one is these cards; step two is the usual pop-up for that book. */
 var DIGITAL_CHOOSERS = {
-  'coloring-collection': {
-    slug: 'coloring-collection', name: 'The Coloring Book Collection', eyebrow: 'Locker Room \u00b7 Coloring Books', category: 'windown',
-    chooseEyebrow: 'Digital Coloring Books', chooseTitle: 'Which coloring book?', chooseSub: 'Pick an edition, or get both. Flip through a few pages first.',
-    options: [
-      digitalBorrow('coloring-book', 'digital', 'e001', 'Edition 001'),
-      digitalBorrow('coloring-book-edition-002', 'digital', 'e002', 'Edition 002'),
-      digitalBorrow('coloring-book-both-editions', 'digital', 'both', 'Both Editions')
-    ].filter(Boolean)
+  'coloring-book-both-editions': {
+    chooseEyebrow: 'The Locker Room \u00b7 Digital Coloring Books', chooseTitle: 'Which coloring book?', chooseSub: 'Pick a book, then choose your copy.',
+    groups: [
+      { slug: 'coloring-book', label: 'Edition 001', title: 'Fashion & Cocktails', blurb: 'Classic drinks, fashion illustrations and cocktail lore.', cover: 'images/digitals/coloring-book-cover-v2.jpg' },
+      { slug: 'coloring-book-edition-002', label: 'Edition 002', title: 'Wherever She\u2019s Going', blurb: 'Every look worn by three women.', cover: 'images/digitals/coloring-edition-002-cover-v2.jpg' },
+      { slug: 'coloring-book-both-editions', label: 'Both Editions', title: 'The Locker Room', blurb: 'Get both books in one order.', cover: 'images/digitals/coloring-both-cover-v3.jpg' }
+    ]
   }
 };
 /* "Which one?" pop-up: opens from a card's Buy Now. One tab per version, a mini flip-through of its pages, the price, Buy and More details. */
@@ -909,18 +937,46 @@ function vdmBuild(){
   var d = document.createElement('div'); d.className = 'vdm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'vdmT');
   d.innerHTML = '<div class="vdm-back" data-vdm-close></div><div class="vdm-box" tabindex="-1"><button type="button" class="vdm-x" data-vdm-close aria-label="Close">&times;</button>' +
     '<p class="vdm-eye" id="vdmE"></p><h2 class="vdm-t" id="vdmT"></h2><p class="vdm-sub" id="vdmS"></p>' +
-    '<div class="vdm-tabs" id="vdmTabs" role="group"></div>' +
+    '<div class="vdm-groups" id="vdmGroups" hidden></div>' +
+    '<button type="button" class="vdm-backlink" id="vdmBack" hidden>&larr; All coloring books</button>' +
+    '<div class="vdm-tabs" id="vdmTabs" role="group"></div><p class="vdm-note" id="vdmNote" hidden></p>' +
     '<div class="vdm-pane"><div class="vdm-media"><div class="vdm-stage" id="vdmStage"></div><div class="vdm-nav"><button type="button" id="vdmPrev" aria-label="Previous page">&larr;</button><span id="vdmCount"></span><button type="button" id="vdmNext" aria-label="Next page">&rarr;</button></div></div>' +
     '<div class="vdm-info" id="vdmInfo"></div></div></div>';
   document.body.appendChild(d); return d;
 }
-function vdmOpen(p, from, optKey){
+function plainText(t){ return String(t || '').replace(/<[^>]*>/g, ''); }
+function vdmFindDigital(slug){ return DIGITALS.filter(function(x){ return x.slug === slug; })[0]; }
+function vdmFromPrice(p){ var n = []; (p.options || []).forEach(function(o, i){ var v = digitalView(p, i); if (!digitalSoon(v)) { var m = String(v.price || '').match(/[\d.]+/); if (m) n.push(parseFloat(m[0])); } }); return n.length ? 'From $' + Math.min.apply(null, n).toFixed(2) : 'Coming soon'; }
+/* step one of the coloring flow: pick a book */
+function vdmGroups(c, from){
   if (!vdm) vdm = vdmBuild();
-  vdmFrom = from; var opts = p.options || [], cur = -1, slides = [], at = 0;
-  var url = digitalUrl(p), q = function(i){ return vdm.querySelector(i); };
-  q('#vdmE').textContent = p.chooseEyebrow || p.eyebrow || '';
-  q('#vdmT').textContent = p.chooseTitle || 'Which one would you like?';
-  q('#vdmS').textContent = p.chooseSub || 'Flip through the pages, then pick the one for you.';
+  vdmFrom = from; var q = function(i){ return vdm.querySelector(i); };
+  q('#vdmE').textContent = c.chooseEyebrow || ''; q('#vdmT').textContent = c.chooseTitle || 'Which one?'; q('#vdmS').textContent = c.chooseSub || '';
+  q('#vdmTabs').hidden = true; q('#vdmNote').hidden = true; q('#vdmBack').hidden = true; q('.vdm-pane').hidden = true;
+  var g = q('#vdmGroups'); g.hidden = false;
+  g.innerHTML = c.groups.map(function(x, i){ var p = vdmFindDigital(x.slug) || {};
+    return '<button type="button" class="vdm-group" data-g="' + i + '"><span class="vdm-gimg"><img src="' + digitalAttr(x.cover) + '" alt=""></span><span class="vdm-gtx"><i>' + x.label + '</i><b>' + x.title + '</b><small>' + x.blurb + '</small><em>' + vdmFromPrice(p) + ' <span aria-hidden="true">&rarr;</span></em></span></button>'; }).join('');
+  g.onclick = function(e){ var b = e.target.closest('.vdm-group'); if (!b) return; var p = vdmFindDigital(c.groups[+b.getAttribute('data-g')].slug); if (p) vdmOpen(p, from, null, function(){ vdmGroups(c, from); }); };
+  vdm.hidden = false; document.documentElement.classList.add('vdm-open'); q('.vdm-box').scrollTop = 0; q('.vdm-x').focus();
+}
+function vdmOpen(p, from, optKey, back){
+  if (!vdm) vdm = vdmBuild();
+  var q = function(i){ return vdm.querySelector(i); };
+  q('#vdmGroups').hidden = true; q('.vdm-pane').hidden = false; q('#vdmTabs').hidden = false; q('#vdmNote').hidden = true; q('#vdmBack').hidden = true;
+  vdmFrom = from;
+  var allOpts = p.options || [], noteText = '';
+  if (back) { /* inside the coloring flow: only show the copies you can get today */
+    var live = allOpts.filter(function(o, i){ return !digitalSoon(digitalView(p, i)); });
+    if (live.length && live.length < allOpts.length) { p = Object.assign({}, p, { options: live }); noteText = 'Printed copies are coming soon.'; }
+  }
+  var opts = p.options || [], cur = -1, slides = [], at = 0;
+  var url = digitalUrl(p);
+  q('#vdmE').textContent = back ? (p.eyebrow || '') : (p.chooseEyebrow || p.eyebrow || '');
+  q('#vdmT').textContent = back ? 'Choose your copy' : (p.chooseTitle || 'Which one would you like?');
+  q('#vdmS').textContent = back ? plainText(p.name) + '. Flip through a few pages, then pick.' : (p.chooseSub || 'Flip through the pages, then pick the one for you.');
+  if (back) { var bk = q('#vdmBack'); bk.hidden = false; bk.onclick = back; }
+  if (noteText) { var nt = q('#vdmNote'); nt.textContent = noteText; nt.hidden = false; }
+  if (opts.length < 2) q('#vdmTabs').hidden = true;
   function slide(n){
     at = Math.max(0, Math.min(slides.length - 1, n));
     Array.prototype.forEach.call(q('#vdmStage').children, function(w, k){ w.hidden = k !== at; });
@@ -933,7 +989,7 @@ function vdmOpen(p, from, optKey){
     Array.prototype.forEach.call(q('#vdmTabs').children, function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
     slides = [{ html: digitalCover(v) }].concat((v.previews || []).map(function(x){ return { img: x.src, alt: x.alt || '', locked: !!x.locked }; }));
     q('#vdmStage').innerHTML = slides.map(function(sl, k){
-      return '<div class="vdm-slide"' + (k ? ' hidden' : '') + '>' + (sl.html || ('<img src="' + digitalAttr(sl.img) + '" alt="' + digitalAttr(sl.alt) + '" loading="lazy">')) + (sl.locked ? '<span class="vdm-lock">The full page unlocks after you buy</span>' : '') + '</div>';
+      return '<div class="vdm-slide' + (sl.img && !/detox-app-|detox-how-to-buy/.test(sl.img) ? ' wm' : '') + '"' + (k ? ' hidden' : '') + '>' + (sl.html || ('<img src="' + digitalAttr(sl.img) + '" alt="' + digitalAttr(sl.alt) + '" loading="lazy">')) + (sl.locked ? '<span class="vdm-lock"><b>Preview only</b>The full page unlocks after you buy</span>' : '') + '</div>';
     }).join('');
     var bullets = (v.peek || v.includes || []).slice(0, 4).map(function(t){ return '<li>' + digitalAttr(t) + '</li>'; }).join('');
     var buy;
@@ -964,7 +1020,7 @@ function vdmClose(){
 document.addEventListener('click', function(e){
   var t = e.target; if (!t.closest) return;
   var b = t.closest('[data-vd-choose]');
-  if (b) { var p = DIGITALS.filter(function(d){ return d.slug === b.getAttribute('data-vd-choose'); })[0] || DIGITAL_CHOOSERS[b.getAttribute('data-vd-choose')]; if (p) { e.preventDefault(); vdmOpen(p, b, b.getAttribute('data-vd-opt')); } return; }
+  if (b) { var key = b.getAttribute('data-vd-choose'), fl = DIGITAL_CHOOSERS[key]; if (fl) { e.preventDefault(); vdmGroups(fl, b); return; } var p = vdmFindDigital(key); if (p) { e.preventDefault(); vdmOpen(p, b, b.getAttribute('data-vd-opt')); } return; }
   if (t.closest('[data-vdm-close]')) vdmClose();
 });
 document.addEventListener('keydown', function(e){
@@ -990,3 +1046,7 @@ function digitalMini(p){
 
 /* Cut-off descriptions open when tapped (shared helper in site.js, no label) */
 function digitalMore(root){ if (window.hsvTapMore) window.hsvTapMore(root); }
+
+/* preview pages: no right-click, drag or long-press save */
+document.addEventListener('contextmenu', function(e){ if (e.target && e.target.closest && e.target.closest('.dg-stage, .vdm-stage, .vdm-slide, .ph-row')) e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if (e.target && e.target.closest && e.target.closest('.dg-stage, .vdm-stage')) e.preventDefault(); });

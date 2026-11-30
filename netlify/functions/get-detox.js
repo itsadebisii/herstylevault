@@ -30,7 +30,7 @@ function products() {
   p[cents('DETOX_QUICKCARD_CENTS', '999')] = { key: 'quickcard', name: 'The Wardrobe Detox Quick Card', items: ['app'], tabs: ['qc'] };
   return p;
 }
-const APP = { label: 'The Wardrobe Detox app for your phone', name: 'wardrobe-detox-app.html', shell: 'app-shell.enc', tabs: { qc: 'app-qc.enc', wb: 'app-wb.enc', sp: 'app-sp.enc' } };
+const APP = { label: 'The Wardrobe Detox on your phone', name: 'wardrobe-detox-app.html', shell: 'app-shell.enc', tabs: { qc: 'app-qc.enc', wb: 'app-wb.enc', sp: 'app-sp.enc' } };
 const PART_BYTES = 3 * 1024 * 1024;
 const json = (code, obj) => ({ statusCode: code, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(obj) });
 

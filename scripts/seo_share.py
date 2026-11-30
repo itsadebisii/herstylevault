@@ -14,11 +14,12 @@ CARD = {'index.html': 'home', 'about.html': 'about', 'book.html': 'book', 'packa
         'package-unlock.html': 'package-unlock', 'package-vault-edit.html': 'package-vault-edit', 'package-full-reveal.html': 'package-full-reveal',
         'service-occasion-edit.html': 'service-occasion-edit', 'service-ensemble.html': 'service-ensemble',
         'service-mini-collection.html': 'service-mini-collection', 'service-wardrobe-detox.html': 'service-wardrobe-detox'}
+V2 = {'shop', 'vault-digitals', 'digital-coloring-book'}  # new file names so phones and link previews do not show the old pictures
 for f, card in CARD.items():
     h = open(f, encoding='utf8').read(); o = h
     title = re.search(r'<title>(.*?)</title>', h, re.S).group(1).strip()
     desc = re.search(r'<meta name="description" content="(.*?)"', h).group(1)
-    img = '%s/images/share/%s.jpg' % (SITE, card)
+    img = '%s/images/share/%s.jpg' % (SITE, card + ('-v3' if card in V2 else ''))
     alt = html.escape(re.sub(r'^HerStyleVault \| ', '', re.sub(r'\s*\|\s*HerStyleVault$', '', html.unescape(title))) + ' | HerStyleVault', quote=True)
     for pat in (r'<meta property="og:image[^>]*>\n?', r'<meta name="twitter:[^>]*>\n?', r'<meta property="og:site_name"[^>]*>\n?'):
         h = re.sub(pat, '', h)
