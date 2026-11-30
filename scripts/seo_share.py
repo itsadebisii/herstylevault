@@ -19,7 +19,7 @@ for f, card in CARD.items():
     h = open(f, encoding='utf8').read(); o = h
     title = re.search(r'<title>(.*?)</title>', h, re.S).group(1).strip()
     desc = re.search(r'<meta name="description" content="(.*?)"', h).group(1)
-    img = '%s/images/share/%s.jpg' % (SITE, card + ('-v2' if card in V2 else ''))
+    img = '%s/images/share/%s.jpg' % (SITE, card + ('-v3' if card in V2 else ''))
     alt = html.escape(re.sub(r'^HerStyleVault \| ', '', re.sub(r'\s*\|\s*HerStyleVault$', '', html.unescape(title))) + ' | HerStyleVault', quote=True)
     for pat in (r'<meta property="og:image[^>]*>\n?', r'<meta name="twitter:[^>]*>\n?', r'<meta property="og:site_name"[^>]*>\n?'):
         h = re.sub(pat, '', h)

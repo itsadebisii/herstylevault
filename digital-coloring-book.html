@@ -9,22 +9,14 @@
 <meta property="og:title" content="Fashion &amp; Cocktails Coloring Book | HerStyleVault">
 <meta property="og:description" content="A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://herstylevault.com/images/digitals/coloring-book-cover-v2.jpg">
 <meta property="og:url" content="https://herstylevault.com/digital-coloring-book.html">
-<meta property="og:image" content="https://herstylevault.com/images/share/digital-coloring-book-v2.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fashion &amp; Cocktails Coloring Book | HerStyleVault">
-<meta property="og:site_name" content="HerStyleVault">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fashion &amp; Cocktails Coloring Book | HerStyleVault">
-<meta name="twitter:description" content="A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.">
-<meta name="twitter:image" content="https://herstylevault.com/images/share/digital-coloring-book-v2.jpg">
 <link rel="canonical" href="https://herstylevault.com/digital-coloring-book.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=3afcbf56">
+<link rel="stylesheet" href="theme.css?v=4ab0cf7a">
 <link rel="preload" as="image" href="images/digitals/coloring-book-cover-v2.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Coloring Book: Fashion & Cocktails (Edition 001)","description":"A chic escape where classic cocktail culture meets high-fashion aesthetics. Each chapter pairs an iconic drink with curated style illustrations and a little cocktail history, made for slow evenings and creative self-care.","image":["https://herstylevault.com/images/digitals/coloring-book-cover-v2.jpg"],"brand":{"@type":"Brand","name":"HerStyleVault"},"url":"https://herstylevault.com/digital-coloring-book.html","category":"windown","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"14.99","highPrice":"44.99","offerCount":4,"offers":[{"@type":"Offer","name":"Coloring Book: Fashion & Cocktails, Digital PDF","price":"14.99","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Coloring Book: Fashion & Cocktails, Paper Copy","price":"29.99","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book.html","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Coloring Book: Fashion & Cocktails, Hard Copy","price":"44.99","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book.html","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Coloring Book: Fashion & Cocktails, Digital + Paper Copy","price":"34.99","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book.html","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}}]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://herstylevault.com/"},{"@type":"ListItem","position":2,"name":"Vault Digitals","item":"https://herstylevault.com/vault-digitals.html"},{"@type":"ListItem","position":3,"name":"The Coloring Book: Fashion & Cocktails (Edition 001)","item":"https://herstylevault.com/digital-coloring-book.html"}]}</script>
@@ -36,7 +28,7 @@
 <script src="site.js?v=46ac99b8"></script>
 <script src="tiers.js"></script>
 <script>window.HSV_SLUG = "coloring-book";</script>
-<script src="digitals.js?v=192edeff"></script>
+<script src="digitals.js?v=96682146"></script>
 <script>
 (function(){
   var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false, toPics = false;
@@ -78,7 +70,7 @@
     var slides = [{ html: digitalCover(view, true) }].concat((view.previews || []).map(function(v){ return { img: v.src, alt: v.alt || '', locked: !!v.locked }; }));
     var multi = slides.length > 1;
     var media = '<div class="dg-media"><div class="dg-stage" id="dgStage">' + slides.map(function(s,i){
-        return '<div class="dg-slide-wrap" data-i="' + i + '"' + (i ? ' hidden' : '') + ' style="height:100%;">' + (s.html || ('<img class="dg-slide" src="' + s.img + '" alt="' + digitalAttr(s.alt) + '"' + (i ? ' loading="lazy"' : '') + '>')) + '</div>';
+        return '<div class="dg-slide-wrap' + (s.img && !/detox-app-|detox-how-to-buy/.test(s.img) ? ' wm' : '') + '" data-i="' + i + '"' + (i ? ' hidden' : '') + ' style="height:100%;">' + (s.html || ('<img class="dg-slide" src="' + s.img + '" alt="' + digitalAttr(s.alt) + '"' + (i ? ' loading="lazy"' : '') + '>')) + '</div>';
       }).join('') +
       (multi ? '<div class="peek-lock" id="dgLock" hidden><div class="peek-lock-box">' + (soon ? '<p>Coming soon</p>' : '<p>Pay ' + view.price + ' to unlock every page</p><a class="btn btn-primary" href="' + cta.href + '">' + cta.label + '</a>') + '</div></div>' : '') + '</div>' +
       (multi ? '<div class="dg-nav"><button type="button" id="dgPrev" aria-label="Previous page">\u2190</button><span id="dgCount"></span><button type="button" id="dgNext" aria-label="Next page">\u2192</button></div><p class="dg-cap">' + (p.category === 'windown' ? 'Flip through a few sample pages. The full book comes after you purchase.' : 'Flip through a sample. Your own copy is built for you after you purchase.') + '</p>' : '') + '</div>';

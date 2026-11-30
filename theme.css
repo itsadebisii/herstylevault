@@ -1958,3 +1958,14 @@ html.cmpm-open{overflow:hidden;}
   .cmpm-row > *{font-size:14px;padding:.8rem .7rem;}
   .cmpm-head b{font-size:1.25rem;}
 }
+
+/* Preview pages: a tiled overlay on top of the picture, no saving or dragging, and a bigger "preview only" lock */
+.dg-slide-wrap,.vdm-slide{position:relative;}
+.wm::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190'%3E%3Ctext x='-10' y='120' transform='rotate(-28 150 95)' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='38' fill='%237A1321' fill-opacity='0.16' stroke='%23ffffff' stroke-opacity='0.5' stroke-width='1'%3EHERSTYLEVAULT%3C/text%3E%3C/svg%3E");background-size:260px 165px;}
+.dg-stage img,.vdm-stage img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
+.dg-stage .peek-lock{background:rgba(250,249,246,.6);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:3;}
+.dg-media .peek-lock-box{padding:1.3rem 1.4rem;max-width:300px;border:1.5px solid #8B1226;border-radius:20px;box-shadow:0 18px 30px -18px rgba(60,35,25,.6);}
+.dg-media .peek-lock-box p{font-size:24px;margin-bottom:.8rem;}
+.dg-media .peek-lock-box .btn{padding:.8rem 1.3rem;font-size:14px;}
+.vdm-lock{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:80%;padding:1rem 1rem 1.05rem;font:500 14px/1.35 var(--font-body);color:var(--ink);background:rgba(250,249,246,.95);border:1.5px solid #8B1226;border-radius:18px;box-shadow:0 16px 28px -16px rgba(60,35,25,.6);z-index:3;}
+.vdm-lock b{display:block;margin-bottom:.15rem;font:600 22px/1.1 var(--font-display);color:#8B1226;}

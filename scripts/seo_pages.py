@@ -37,8 +37,8 @@ H1KW = {
  'what-to-expect-services.html': "What to Expect: À La Carte Services",
 }
 ALT = {
- 'images/digitals/report-page-2.jpg': "Signature Style Report sample page: style persona, signature formula and color palette",
- 'images/digitals/report-page-4.jpg': "Signature Style Report sample page: body shape, why it fits you and your styling goal",
+ 'images/digitals/report-page-2-w.jpg': "Signature Style Report sample page: style persona, signature formula and color palette",
+ 'images/digitals/report-page-4-w.jpg': "Signature Style Report sample page: body shape, why it fits you and your styling goal",
 }
 SITE = 'https://herstylevault.com'
 SOCIAL = ["https://instagram.com/herstylevault.official", "https://pinterest.com/HerStyleVault"]
