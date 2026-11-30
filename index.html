@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=8df0a364">
+<link rel="stylesheet" href="theme.css?v=e1c352a1">
 </head>
 <body>
 <script>
@@ -45,19 +45,18 @@
   v.addEventListener('ended', function(){ setTimeout(end, 350); });
   v.addEventListener('error', end);
   safety = setTimeout(end, 7000);
-  /* If the phone blocks autoplay (Low Power Mode, data saver), show a tap-to-play button instead of a silent flash of the poster. */
+  /* If the phone blocks video autoplay (Low Power Mode, data saver), play the same animation as a picture, which phones never block. No tapping needed. */
   var p = v.play && v.play();
   if (p && p.catch) p.catch(function(){
     clearTimeout(safety);
     el.classList.add('blocked');
-    el.insertAdjacentHTML('beforeend', '<button type="button" class="intro-play" id="introPlay" aria-label="Play the welcome video">&#9654;&nbsp; Tap to play</button>');
-    safety = setTimeout(end, 4000);
-    document.getElementById('introPlay').addEventListener('click', function(e){
-      e.stopPropagation(); clearTimeout(safety); el.classList.remove('blocked'); this.parentNode.removeChild(this);
-      var q = v.play(); if (q && q.catch) q.catch(end);
-    });
+    var im = new Image(); im.className = 'intro-v intro-gif'; im.alt = '';
+    im.onload = function(){ if (done) return; v.style.display = 'none'; el.insertBefore(im, el.firstChild); safety = setTimeout(end, 4300); };
+    im.onerror = function(){ safety = setTimeout(end, 2200); };
+    safety = setTimeout(end, 2600);
+    im.src = 'images/brand/logo-welcome-v3.webp';
   });
-  el.addEventListener('click', function(){ if (!el.classList.contains('blocked')) end(); });
+  el.addEventListener('click', end);
   document.getElementById('introSkip').addEventListener('click', function(e){ e.stopPropagation(); end(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') end(); });
 })();
