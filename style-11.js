@@ -326,23 +326,23 @@
     }
     function renderKey(){
       return '<section class="s9-quiz s11-keyscr"><p class="s11-kicker">Suite Key</p><h2 class="s9-h2" data-title tabindex="-1">Have a Suite Key?</h2>' +
-        '<p class="s9-rsub">Your key came with your style guide. It unlocks unlimited rolls and three bonus modes: Scratch to reveal, Gift box and Doors.</p>' +
+        '<p class="s9-rsub">Your key came with your booked service. It unlocks unlimited rolls and three bonus modes: Scratch to reveal, Gift box and Doors.</p>' +
         '<form class="s11-wl s11-keyform" id="cc" novalidate><label class="s11-vh" for="ccCode">Suite Key</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn">Unlock</button></form>' +
         '<p class="s11-keymsg" id="ccMsg" role="status" aria-live="polite"></p>' +
-        '<p class="s11-fine">No key yet? One comes with every Private Styling Package.</p>' +
-        '<div class="s11-keyout"><button type="button" class="lbk-btn ghost" data-act="keyback">\u2039 Back to the modes</button><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener">See Private Styling Packages</a></div></section>';
+        '<p class="s11-fine">No key yet? One comes with every service you book.</p>' +
+        '<div class="s11-keyout"><button type="button" class="lbk-btn ghost" data-act="keyback">\u2039 Back to the modes</button><a class="lbk-btn ghost" href="services.html" target="_blank" rel="noopener">See the services</a></div></section>';
     }
     function renderLocked(){
       var total = FREE_ROLLS + EARN, back = '<button type="button" class="s9-back-btn" data-act="toplay">‹ Back</button></section>';
       var wlCard = !window.STYLE11_WAITLIST_URL ? '' : '<div class="s11-offer"><span class="tag">Coming soon</span><h3>Membership waitlist</h3><p>Unlimited rolls, new flat lays first and member-only looks. Join the waitlist and you are enrolled the day it opens.</p>' +
         '<form class="s11-wl" id="wl" novalidate><label class="s11-vh" for="wlEmail">Email</label><input id="wlEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="lbk-btn ghost">Join the waitlist</button></form><p class="s9-hint" id="wlMsg" role="status" aria-live="polite"></p></div>';
       if (!canEarn()) {
-        /* all rolls used (free + earned): the only way forward is a package */
+        /* all rolls used (free + earned): the only way forward is booking a service */
         return '<section class="s9-quiz s11-locked"><p class="s11-kicker">All ' + total + ' rolls used</p><h2 class="s9-h2" data-title tabindex="-1">Want more rolls?</h2>' +
-          '<p class="s9-rsub">You have used all ' + total + ' of today’s free rolls. Book a package to keep going.</p>' +
+          '<p class="s9-rsub">You have used all ' + total + ' of today’s free rolls. Book a service to keep going.</p>' +
           '<div class="s11-offers">' +
-          '<div class="s11-offer feat"><span class="tag">Best way to unlock</span><h3>Book a package</h3><p>Every package unlocks more Style-11 rolls, plus you get me styling you for real.</p><a class="lbk-btn" href="packages.html" data-act="book">See the packages</a></div>' +
-          (keyList().length ? '<div class="s11-offer"><span class="tag">Already booked?</span><h3>Enter your Suite Key</h3><p>Your key came with your style guide.</p>' +
+          '<div class="s11-offer feat"><span class="tag">Best way to unlock</span><h3>Book a service</h3><p>Every service comes with a Suite Key for unlimited Style-11 rolls, plus you get me styling you for real.</p><a class="lbk-btn" href="services.html" data-act="book">See the services</a></div>' +
+          (keyList().length ? '<div class="s11-offer"><span class="tag">Already booked?</span><h3>Enter your Suite Key</h3><p>Your key came with your booked service.</p>' +
           '<form class="s11-wl" id="cc" novalidate><label class="s11-vh" for="ccCode">Client code</label><input id="ccCode" type="text" autocomplete="off" autocapitalize="characters" placeholder="SUITE-XXXX" required><button type="submit" class="lbk-btn ghost">Unlock my rolls</button></form><p class="s9-hint" id="ccMsg" role="status" aria-live="polite"></p></div>' : '') +
           wlCard +
           '</div><p class="s11-fine">Free rolls reset tomorrow. Want more? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: stay tuned.</p>' + back;
@@ -351,7 +351,7 @@
         '<p class="s9-rsub">You have used your ' + FREE_ROLLS + ' free rolls today.</p>' +
         '<div class="s11-offers">' +
         (window.STYLE11_PAY_URL ? '<div class="s11-offer feat"><span class="tag">Quick</span><h3>Day pass</h3><p class="price">$3</p><p>Unlimited rolls, spins and picks for 24 hours.</p><button type="button" class="lbk-btn" data-act="pay">Get the day pass</button></div>' : '') +
-        '<div class="s11-offer"><span class="tag">Free, once a day</span><h3>Earn ' + EARN + ' more rolls</h3><p>Take a look at my packages, then come back for ' + EARN + ' more.</p><a class="lbk-btn ghost" href="packages.html" target="_blank" rel="noopener" data-act="earn">See the packages</a></div>' +
+        '<div class="s11-offer"><span class="tag">Free, once a day</span><h3>Earn ' + EARN + ' more rolls</h3><p>Take a look at my services, then come back for ' + EARN + ' more.</p><a class="lbk-btn ghost" href="services.html" target="_blank" rel="noopener" data-act="earn">See the services</a></div>' +
         wlCard +
         '</div><p class="s11-fine">Or come back tomorrow for ' + FREE_ROLLS + ' more free rolls. Want more now? <a href="digital-signature-style-report.html" target="_top">Try a Style Report from $25</a>. Hands-on help: stay tuned.</p>' + back;
     }
@@ -407,8 +407,8 @@
         '<li><b>2</b><strong>Roll, spin or pick</strong><span>Tap the dice, spin the wheel, or pick the piece you would grab first. Each one lands on a look matched to your answers.</span></li>' +
         '<li><b>3</b><strong>Shop it</strong><span>Tap any piece to get it, or get the whole look in one tap. Save the ones you love with the heart.</span></li></ol>' +
         '<details><summary>Good to know</summary><ul class="s9-tiles two">' +
-        '<li><strong>' + FREE_ROLLS + ' free rolls a day</strong><span>Look at the packages for ' + EARN + ' more. Your rolls reset every day.</span></li>' +
-        '<li><strong>Have a Suite Key?</strong><span>Every package comes with one. It unlocks unlimited rolls plus three bonus modes: Scratch to reveal, Gift box and Doors.</span></li>' +
+        '<li><strong>' + FREE_ROLLS + ' free rolls a day</strong><span>Look at the services for ' + EARN + ' more. Your rolls reset every day.</span></li>' +
+        '<li><strong>Have a Suite Key?</strong><span>Every service you book comes with one. It unlocks unlimited rolls plus three bonus modes: Scratch to reveal, Gift box and Doors.</span></li>' +
         '<li><strong>Always fresh</strong><span>New looks and links are added all the time.</span></li>' +
         '<li><strong>Sizing</strong><span>Every shop sizes differently, so check each size chart.</span></li>' +
         '<li><strong>Affiliate links*</strong><span>Some links may earn me a small commission, at no cost to you.</span></li>' +
