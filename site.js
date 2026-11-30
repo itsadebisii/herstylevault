@@ -557,11 +557,11 @@ window.hsvRail = function(wrap){
     ['Follow-up check-in call', '—', '—', '✓'],
     ['Free first-time consultation', '✓', '✓', '✓']
   ];
-  var box = null, from = null;
+  var box = null, from = null, SOON = !(typeof HSV_SESSIONS_OPEN !== 'undefined' && HSV_SESSIONS_OPEN);
   function build(){
     var d = document.createElement('div'); d.className = 'cmpm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cmpT');
     d.innerHTML = '<div class="cmpm-bk" data-cmp-close></div><div class="cmpm-box" tabindex="-1"><button type="button" class="cmpm-x" data-cmp-close aria-label="Close">&times;</button>' +
-      '<p class="eyebrow">Private Styling Packages</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">What you get at each step, side by side.</p>' +
+      '<p class="eyebrow">Private Styling Packages' + (SOON ? ' &middot; Opening soon' : '') + '</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">' + (SOON ? 'Packages are opening soon. Here is what you will get at each step, side by side.' : 'What you get at each step, side by side.') + '</p>' +
       '<div class="cmpm-scroll"><div class="cmpm-grid" role="table" aria-label="Package comparison"><div class="cmpm-row cmpm-head" role="row"><span role="columnheader"></span><b role="columnheader">The Unlock</b><b role="columnheader" class="hl">The Vault Edit</b><b role="columnheader">The Full Reveal</b></div>' +
       ROWS.map(function(r){ return '<div class="cmpm-row" role="row"><span class="cmpm-l" role="rowheader">' + r[0] + '</span><span role="cell">' + r[1] + '</span><span class="hl" role="cell">' + r[2] + '</span><span role="cell">' + r[3] + '</span></div>'; }).join('') +
       '</div></div><p class="cmpm-fine">The Full Reveal is the most complete way to work together: a closet audit, three shopping trips with me, 10 complete outfits and a final try-on session, all in one package.</p></div>';

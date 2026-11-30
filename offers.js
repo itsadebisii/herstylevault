@@ -199,7 +199,7 @@ function offerCard(o){
     '<div class="vd-toprow"><p class="vd-eyebrow">' + (pkg ? (OFFER_TAG_NOTE[o.slug] || 'Private Styling Package') : o.tag) + '</p><a class="vd-peek" href="' + url + '">See more <i aria-hidden="true">\u2192</i></a></div>' +
     '<p class="kind-badge' + (pkg ? '' : ' svc') + '">' + (offerClosed(o) ? 'Opening soon' : (pkg ? 'Package \u00b7 several sessions' : 'Service \u00b7 one-time')) + '</p><h3 class="card-title" role="heading" aria-level="2">' + o.name + '</h3>' + (pkg ? best : '<p class="vd-desc">' + o.short + '</p>') +
     '<p class="vd-prices"><span class="price">' + (pkg ? o.from + ' <small>/ package</small>' : 'From ' + o.from + (o.fromNote.indexOf('per person') > -1 ? ' <small>per person</small>' : '')) + '</span></p>' +
-    (pkg ? '<p class="vd-desc">Free first-time consultation included</p>' : '') +
+    (pkg ? '<p class="vd-desc">' + (typeof HSV_SESSIONS_OPEN !== 'undefined' && HSV_SESSIONS_OPEN ? 'Free first-time consultation included' : 'Opening soon') + '</p>' : '') +
     '<div class="vd-actions">' + (offerClosed(o) ? offerWaitlistBtn(o, o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') : pkg
       ? '<a class="btn ' + (o.slug === 'the-vault-edit' ? 'btn-primary' : 'btn-secondary') + ' vd-buy" href="book.html" data-consult="choose">Book ' + o.name + '</a>'
       : '<a class="btn btn-primary vd-buy book-btn" href="mailto:hello@herstylevault.com?subject=Book%20' + encodeURIComponent(o.name) + '" data-service="' + o.name + '" data-form="' + o.formKey + '">Book ' + o.name + '</a>') +
@@ -216,3 +216,11 @@ function flipCards(items){
 function initFlips(root){
   Array.prototype.forEach.call(root.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
 }
+
+/* While styling sessions are not open yet, the package copy says it is coming soon instead of sounding bookable */
+(function(){
+  if (typeof HSV_SESSIONS_OPEN !== 'undefined' && HSV_SESSIONS_OPEN) return;
+  function fix(t){ return typeof t === 'string' ? t.replace(' + free first-time consultation', '').replace('Fill out the intake form and book your free 30-minute call', 'Once packages open, fill out the intake form and book your free 30-minute call') : t; }
+  function walk(x){ if (Array.isArray(x)) { for (var i = 0; i < x.length; i++) { if (typeof x[i] === 'string') x[i] = fix(x[i]); else walk(x[i]); } } else if (x && typeof x === 'object') { Object.keys(x).forEach(function(k){ if (typeof x[k] === 'string') x[k] = fix(x[k]); else walk(x[k]); }); } }
+  if (typeof OFFERS !== 'undefined') OFFERS.filter(function(o){ return o.kind === 'package'; }).forEach(walk);
+})();
