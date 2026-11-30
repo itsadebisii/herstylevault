@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=d5370620">
+<link rel="stylesheet" href="theme.css?v=b7b52a94">
 <link rel="preload" as="image" href="images/digitals/coloring-both-cover.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Coloring Book Collection: Both Editions","description":"Get Edition 001 and Edition 002 together, as instant PDFs or as hardcovers shipped to you.","image":["https://herstylevault.com/images/digitals/coloring-both-cover.jpg"],"brand":{"@type":"Brand","name":"HerStyleVault"},"url":"https://herstylevault.com/digital-coloring-book-both-editions.html","category":"windown","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"27.98","highPrice":"87.98","offerCount":2,"offers":[{"@type":"Offer","name":"Coloring Book Collection: Editions 001 + 002, Digital PDFs","price":"27.98","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book-both-editions.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"Coloring Book Collection: Editions 001 + 002, Hard Copies","price":"87.98","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book-both-editions.html","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}}]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://herstylevault.com/"},{"@type":"ListItem","position":2,"name":"Vault Digitals","item":"https://herstylevault.com/vault-digitals.html"},{"@type":"ListItem","position":3,"name":"The Coloring Book Collection: Both Editions","item":"https://herstylevault.com/digital-coloring-book-both-editions.html"}]}</script>
@@ -28,7 +28,7 @@
 <script src="site.js?v=1447e07c"></script>
 <script src="tiers.js"></script>
 <script>window.HSV_SLUG = "coloring-book-both-editions";</script>
-<script src="digitals.js?v=2ea36311"></script>
+<script src="digitals.js?v=42fc4739"></script>
 <script>
 (function(){
   var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false, toPics = false;
@@ -98,7 +98,7 @@
       h += '<section class="band wrap sr-block" aria-labelledby="srT"><div class="sr-head"><p class="eyebrow center">' + sb.eyebrow + '</p><h2 class="heading center" id="srT">' + sb.title + '</h2><p>' + sb.intro + '</p></div><ol class="sr-steps' + (sb.numbered === false ? ' sr-three' : '') + '">' + sb.steps.map(function(st, k){
         var ox = byKey[st.opt] || {};
         return '<li class="sr-step"><a href="' + digitalUrl(p) + '?opt=' + st.opt + '">' + (sb.howto && k === 0 && sb.start ? '<span class="sr-start">' + sb.start + '</span>' : '') + (sb.numbered === false ? '' : '<span class="sr-n" aria-hidden="true">' + (k + 1) + '</span>') + (st.verb ? '<i class="sr-v">' + st.verb + '</i>' : '') + '<b>' + st.name + '</b>' + (ox.price ? '<span class="sr-p">' + ox.price + (sb.numbered === false && ox.badge ? ' &middot; ' + ox.badge : '') + '</span>' : '') + '<small>' + st.text + '</small></a></li>';
-      }).join('') + '</ol>' + (sb.shortcut ? '<a class="sr-short" href="' + digitalUrl(p) + '?opt=' + sb.shortcut.opt + '"><span><i>' + sb.shortcut.label + '</i><b>' + sb.shortcut.name + '</b><small>' + sb.shortcut.text + '</small></span>' + ((byKey[sb.shortcut.opt] || {}).price ? '<em>' + byKey[sb.shortcut.opt].price + '</em>' : '') + '</a>' : '') + (sb.closing ? '<p class="sr-close">' + sb.closing + '</p>' : '') + (sb.note ? '<div class="sr-note"><div><h3>' + sb.note.title + '</h3><p>' + sb.note.text + '</p></div><a class="btn btn-secondary" href="' + sb.note.cta.href + '">' + sb.note.cta.label + '</a></div>' : '') + '</section>';
+      }).join('') + '</ol>' + (sb.shortcut ? '<a class="sr-short" href="' + digitalUrl(p) + '?opt=' + sb.shortcut.opt + '"><span><i>' + sb.shortcut.label + '</i><b>' + sb.shortcut.name + '</b><small>' + sb.shortcut.text + '</small></span>' + ((byKey[sb.shortcut.opt] || {}).price ? '<em>' + byKey[sb.shortcut.opt].price + '</em>' : '') + '</a>' : '') + (sb.closing ? '<p class="sr-close">' + sb.closing + '</p>' : '') + (sb.note ? '<div class="sr-note"><div><h3>' + sb.note.title + '</h3><p>' + sb.note.text + '</p></div>' + (sb.note.cta ? '<a class="btn btn-secondary" href="' + sb.note.cta.href + '">' + sb.note.cta.label + '</a>' : '') + '</div>' : '') + '</section>';
     }
     if (p.phoneBlock && (!p.phoneBlock.opts || (o && p.phoneBlock.opts.indexOf(o.key) > -1))) { /* the phone app, shown without clicking through the preview pop-up */
       var pb = p.phoneBlock;
@@ -121,6 +121,14 @@
       stage.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
       show(0);
     })();
+    /* a tiny progress line under the sideways rows (You may also like, phone screens) so people can see where they are */
+    Array.prototype.forEach.call(main.querySelectorAll('.dg-more .vd-mini-grid, .ph-row'), function(row){
+      var tr = document.createElement('div'), th = document.createElement('span'); tr.className = 'h-prog'; tr.setAttribute('aria-hidden', 'true'); tr.appendChild(th);
+      row.parentNode.insertBefore(tr, row.nextSibling);
+      function upd(){ var sw = row.scrollWidth, cw = row.clientWidth; if (sw <= cw + 2) { tr.hidden = true; return; } tr.hidden = false;
+        var w = Math.max(18, cw / sw * 100), x = row.scrollLeft / (sw - cw) * (100 - w); th.style.width = w + '%'; th.style.left = x + '%'; }
+      row.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); setTimeout(upd, 400);
+    });
     if (window.initAccordions) initAccordions('.acc-item');
     Array.prototype.forEach.call(main.querySelectorAll('.dg-opt, .dg-tab'), function(b){ b.addEventListener('click', function(){ optIdx = +b.getAttribute('data-oi'); keepScroll = true; toPics = b.classList.contains('dg-tab'); if (p.pick && p.options[optIdx] && history.replaceState) { try { history.replaceState(null, '', location.pathname + '?opt=' + p.options[optIdx].key); } catch (e) {} } render(); }); });
     if (window.digitalMore) digitalMore(main);

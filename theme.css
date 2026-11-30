@@ -1889,3 +1889,9 @@ a.dg-more .vd-mini:hover,.dg-more a.vd-mini:hover,.dg-more a.vd-mini:focus-visib
   .dg-more .vd-mini{flex:0 0 min(68vw,250px); scroll-snap-align:start;}
 }
 @media (prefers-reduced-motion:reduce){.dg-more .vd-thumb .vd-cover,.dg-more .vd-mini{transition:none;}}
+
+/* tiny sideways-scroll progress line */
+.h-prog{position:relative;width:72px;height:3px;margin:.1rem auto 0;border-radius:99px;background:rgba(139,18,38,.16);overflow:hidden;}
+.h-prog[hidden]{display:none;}
+.h-prog span{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(139,18,38,.7);transition:left .12s linear;}
+@media (prefers-reduced-motion:reduce){.h-prog span{transition:none;}}
