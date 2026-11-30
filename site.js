@@ -542,3 +542,39 @@ window.hsvRail = function(wrap){
   track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   return { update: upd, reset: function(){ track.scrollTo({ left: 0 }); upd(); } };
 };
+
+/* Compare the packages: a pop-up with the side-by-side table, opened by any [data-compare] button (or the #compare link) */
+(function(){
+  var ROWS = [
+    ['Price', '$225', '$400', '$950<small>founding client rate</small>'],
+    ['Sessions', '3', '4', '5, all in person'],
+    ['Complete outfit builds', '5', '7', '10'],
+    ['Personalized shopping list with links', '✓', '✓', '✓'],
+    ['Style guide PDF', '✓', '✓', '✓'],
+    ['Wardrobe Detox resources', '—', 'Quick Card + Workbook', 'Guide + Quick Card + Workbook + Shopping Planner'],
+    ['Full closet audit, in person', '—', '—', '✓'],
+    ['Guided shopping trips', 'Add one, $100', 'Add one, $100', '3 included'],
+    ['Follow-up check-in call', '—', '—', '✓'],
+    ['Free first-time consultation', '✓', '✓', '✓']
+  ];
+  var box = null, from = null;
+  function build(){
+    var d = document.createElement('div'); d.className = 'cmpm'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cmpT');
+    d.innerHTML = '<div class="cmpm-bk" data-cmp-close></div><div class="cmpm-box" tabindex="-1"><button type="button" class="cmpm-x" data-cmp-close aria-label="Close">&times;</button>' +
+      '<p class="eyebrow">Private Styling Packages</p><h2 class="cmpm-t" id="cmpT">Compare the <em>packages</em></h2><p class="cmpm-sub">What you get at each step, side by side.</p>' +
+      '<div class="cmpm-scroll"><div class="cmpm-grid" role="table" aria-label="Package comparison"><div class="cmpm-row cmpm-head" role="row"><span role="columnheader"></span><b role="columnheader">The Unlock</b><b role="columnheader" class="hl">The Vault Edit</b><b role="columnheader">The Full Reveal</b></div>' +
+      ROWS.map(function(r){ return '<div class="cmpm-row" role="row"><span class="cmpm-l" role="rowheader">' + r[0] + '</span><span role="cell">' + r[1] + '</span><span class="hl" role="cell">' + r[2] + '</span><span role="cell">' + r[3] + '</span></div>'; }).join('') +
+      '</div></div><p class="cmpm-fine">The Full Reveal is the most complete way to work together: a closet audit, three shopping trips with me, 10 complete outfits and a final try-on session, all in one package.</p></div>';
+    document.body.appendChild(d); return d;
+  }
+  function open(src){ if (!box) box = build(); from = src || null; box.hidden = false; document.documentElement.classList.add('cmpm-open'); var b = box.querySelector('.cmpm-box'); b.scrollTop = 0; b.focus(); }
+  function close(){ if (!box || box.hidden) return; box.hidden = true; document.documentElement.classList.remove('cmpm-open'); if (from && from.focus) { try { from.focus(); } catch (e) {} } }
+  document.addEventListener('click', function(e){
+    var t = e.target; if (!t.closest) return;
+    var b = t.closest('[data-compare]'); if (b) { e.preventDefault(); open(b); return; }
+    if (t.closest('[data-cmp-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){ if (box && !box.hidden && e.key === 'Escape') close(); });
+  if (location.hash === '#compare') window.addEventListener('load', function(){ open(null); });
+  window.addEventListener('hashchange', function(){ if (location.hash === '#compare') open(null); });
+})();
