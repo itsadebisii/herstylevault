@@ -468,7 +468,7 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book',
-    chooseTitle: 'Which edition would you like?', chooseSub: 'The digital PDF is ready now. Paper and hardcover are coming soon.',
+    chooseTitle: 'Which copy would you like?', chooseSub: 'The digital PDF is ready now. Paper and hardcover are coming soon.',
     seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
     name: 'The HerStyleVault Coloring Book',
     eyebrow: 'Wind Down · Edition 001',
@@ -505,7 +505,7 @@ var DIGITALS = [
       ['When is it available?', 'The digital PDF is available now and downloads right after you pay. Paper and hardcover copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
-      ['Will there be more editions?', 'This is Edition 001. Ask me to keep you posted on what comes next.']
+      ['Is there another edition?', 'Yes. Edition 002, Wherever She\u2019s Going, is a fashion coloring book where every look is worn by three women. Both editions are part of the Locker Room collection.']
     ],
     buyLabel: 'Choose Your Copy',
     options: [
@@ -602,6 +602,169 @@ var DIGITALS = [
     cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
     meta: 'Instant delivery · One-time payment'
   }
+  ,{
+    slug: 'coloring-book-edition-002',
+    chooseTitle: 'Which copy would you like?', chooseSub: 'Edition 002 is coming soon. Pick the way you want it.',
+    seoName: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', seoTitle: 'Wherever She\u2019s Going Fashion Coloring Book | HerStyleVault', seoDesc: 'A fashion coloring book where every look is worn by three women. Print it or color it on a tablet. Edition 002 of the HerStyleVault Coloring Book collection.',
+    name: 'The Coloring Book: Wherever She\u2019s Going',
+    eyebrow: 'Locker Room \u00b7 Edition 002',
+    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    soonNote: 'Coming soon',
+    soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wherever%20She%27s%20Going%20coloring%20book%20is%20ready.' },
+    coverImage: 'images/digitals/coloring-edition-002-cover.jpg',
+    cardCover: 'images/digitals/coloring-edition-002-cover.jpg',
+    previews: [
+      {src:'images/digitals/cb2-burgundy-bossy.jpg', alt:'Sample coloring page: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb2-merlot-dinner.jpg', alt:'Sample coloring page: three women in fur-collar coats over ruched dresses'},
+      {src:'images/digitals/cb2-powder-blue.jpg', alt:'Sample coloring page: three women in zip tops and wide-leg jeans'},
+      {src:'images/digitals/cb2-b1.jpg', alt:'Blurred coloring page from the book', locked:true},
+      {src:'images/digitals/cb2-b2.jpg', alt:'Blurred coloring page from the book', locked:true}
+    ],
+    short: 'A fashion coloring book where every look is worn by three women, so you can color it your way.',
+    headline: 'Wherever she\u2019s going, <em>color the look</em>',
+    lead: 'Every outfit in this fashion coloring book is worn by three women, so you can see how one look changes from woman to woman, then color it in your own palette.',
+    includes: [
+      'Fashion looks to color, each one worn by three women',
+      'Chapters for the office, dinner, the weekend and getaways',
+      'Shoes, bags, jewelry and accessories to color on their own pages',
+      'A PDF you can print or color on a tablet'
+    ],
+    steps: [
+      ['Get your PDF', 'Your coloring book is ready to download as soon as you check out.'],
+      ['Print it or open it on a tablet', 'Whichever way you like to color.'],
+      ['Pick a look and color', 'Share your pages and tag @herstylevault.official.']
+    ],
+    faqs: [
+      ['When is it available?', 'Edition 002 is coming soon. Join the list on this page and I will let you know the moment it is ready.'],
+      ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
+      ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
+      ['Is there another edition?', 'Yes. Edition 001 is a cocktail and fashion coloring book. You can get both together on the Both Editions page.']
+    ],
+    buyLabel: 'Choose Your Copy',
+    options: [
+      {
+        key: 'digital', peek: ["Instant PDF download", "Print it or color on a tablet", "Every look worn by three women"], label: 'Digital', name: 'Coloring Book: Wherever She\u2019s Going, Digital PDF', badge: 'PDF', price: '$12.99', priceNote: 'one-time',
+        coverImage: 'images/digitals/coloring-edition-002-cover.jpg', coverName: 'Edition 002 cover',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Pick a look, grab your markers, <em>and color it your way</em>',
+        lead: 'A fashion coloring book where every outfit is worn by three women, so you can see how one look changes from woman to woman, then color it in your own palette. Instant download, ready to print or color on a tablet.',
+        includes: [
+          'Fashion looks to color, each one worn by three women',
+          'Chapters for the office, dinner, the weekend and getaways',
+          'Shoes, bags, jewelry and accessories to color on their own pages',
+          'A PDF you can print or color on a tablet'
+        ],
+        cta: { label: 'Coming Soon', href: 'https://buy.stripe.com/9B64gA2Nv6GC6DO9SV7kc0d' },
+        meta: 'Instant delivery \u00b7 One-time payment'
+      },
+      {
+        key: 'paper', peek: ["Softcover, printed to order", "Every look worn by three women", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Wherever She\u2019s Going, Paper Copy', badge: 'Softcover', price: '$27.99', priceNote: 'shipped to you',
+        coverImage: 'images/digitals/coloring-002-paperback.jpg', coverName: 'Paper copy mockup',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Pick a look, grab your markers, <em>and hold it in your hands</em>',
+        lead: 'The same fashion coloring book as a softcover paper copy, printed to order and shipped to you. Each look is on its own sheet with a blank back, so markers do not bleed through.',
+        includes: [
+          'The full coloring book, printed as a softcover paper copy',
+          'Fashion looks to color, each one worn by three women',
+          'Chapters for the office, dinner, the weekend and getaways',
+          'Shoes, bags, jewelry and accessories to color on their own pages'
+        ],
+        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        meta: 'Book shipped to you'
+      },
+      {
+        key: 'hard', peek: ["Hardcover, printed to order", "Sturdier, longer-lasting cover", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Wherever She\u2019s Going, Hard Copy', badge: 'Hardcover', price: '$42.99', priceNote: 'shipped to you',
+        coverImage: 'images/digitals/coloring-002-hardback.jpg', coverName: 'Hard copy mockup',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Pick a look, grab your markers, <em>and keep it for good</em>',
+        lead: 'The same fashion coloring book as a hardcover, with a sturdier, longer-lasting cover, printed to order and shipped to you. The pages inside are the same as the paper copy.',
+        includes: [
+          'The full coloring book, printed as a hardcover',
+          'Fashion looks to color, each one worn by three women',
+          'Chapters for the office, dinner, the weekend and getaways',
+          'Shoes, bags, jewelry and accessories to color on their own pages'
+        ],
+        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        meta: 'Book shipped to you'
+      },
+      {
+        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Color today, hold it later"], label: 'Digital + Paper', name: 'Coloring Book: Wherever She\u2019s Going, Digital PDF + Paper Copy', badge: 'Best value', price: '$32.99', priceNote: 'shipped to you',
+        coverImage: 'images/digitals/coloring-002-duo.jpg', coverName: 'Digital PDF and softcover',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Color today, <em>and hold it in your hands</em>',
+        lead: 'Start coloring right away with the instant digital download, then hold the printed softcover when it arrives. The same book, both ways.',
+        includes: [
+          'The instant digital PDF',
+          'The softcover paper copy, printed to order and shipped to you',
+          'Fashion looks to color, each one worn by three women',
+          'Chapters for the office, dinner, the weekend and getaways'
+        ],
+        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        meta: 'PDF instantly, book shipped to you'
+      }
+    ],
+    cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+    meta: 'Instant delivery \u00b7 One-time payment'
+  }
+  ,{
+    slug: 'coloring-book-both-editions',
+    chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. Pick digital or hardcover.',
+    seoName: 'The Coloring Book Collection: Both Editions', seoTitle: 'Coloring Book Collection: Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
+    name: 'The Coloring Book Collection: Both Editions',
+    eyebrow: 'Locker Room \u00b7 Editions 001 + 002',
+    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    soonNote: 'Coming soon',
+    soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20both%20coloring%20book%20editions%20are%20ready.' },
+    coverImage: 'images/digitals/coloring-both-cover.jpg',
+    cardCover: 'images/digitals/coloring-both-cover.jpg',
+    previews: [],
+    short: 'Both coloring books in one order: the cocktail edition and Wherever She\u2019s Going.',
+    headline: 'Both books, <em>one order</em>',
+    lead: 'Get Edition 001 and Edition 002 together, as instant PDFs or as hardcovers shipped to you.',
+    includes: ['Edition 001: seven cocktail chapters with fashion illustrations','Edition 002: fashion looks, each one worn by three women','Digital PDFs you can print or color on a tablet'],
+    steps: [
+      ['Pick digital or hardcover', 'Both books come in the same order.'],
+      ['Check out once', 'No account and no subscription.'],
+      ['Start coloring', 'Download right away, or wait for your books to arrive.']
+    ],
+    faqs: [
+      ['When is it available?', 'Edition 002 is coming soon, so this bundle opens when it does. Join the list on this page and I will let you know.'],
+      ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.']
+    ],
+    buyLabel: 'Choose Your Copy',
+    options: [
+      {
+        key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'Coloring Book Collection: Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
+        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Editions 001 and 002',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Both books, <em>one order</em>',
+        lead: 'Get Edition 001, the cocktail and fashion coloring book, and Edition 002, Wherever She\u2019s Going, together. Both arrive as instant PDF downloads.',
+        includes: [
+          'Edition 001: seven cocktail chapters with fashion illustrations',
+          'Edition 002: fashion looks, each one worn by three women',
+          'Both as PDFs you can print or color on a tablet'
+        ],
+        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        meta: 'Instant delivery \u00b7 One-time payment'
+      },
+      {
+        key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'Coloring Book Collection: Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
+        coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Both hardcovers',
+        status: 'coming-soon', soonNote: 'Coming soon',
+        headline: 'Both books, <em>hardcover</em>',
+        lead: 'Both coloring books as sturdy hardcovers, printed to order and shipped to you.',
+        includes: [
+          'Edition 001 as a hardcover',
+          'Edition 002 as a hardcover',
+          'Shipped to your door'
+        ],
+        cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+        meta: 'Books shipped to you'
+      }
+    ],
+    cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
+    meta: 'Instant delivery \u00b7 One-time payment'
+  }
 ];
 
 /* fill the {$starter} / {$blueprint} / {$signature} price tokens used in the report text */
@@ -645,7 +808,9 @@ var DIGITAL_PAIRS = {
   'coloring-book|digital': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
   'coloring-book|paper': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
   'coloring-book|hard': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
-  'coloring-book|bundle': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']]
+  'coloring-book|bundle': [['signature-style-report','starter'], ['wardrobe-detox-bundle','checklist']],
+  'coloring-book|digital2': [['coloring-book-edition-002','digital']],
+  'coloring-book-edition-002|digital': [['coloring-book','digital'], ['signature-style-report','starter']]
 };
 function digitalPairs(p, key){
   var list = DIGITAL_PAIRS[p.slug + '|' + key] || [], out = [];
