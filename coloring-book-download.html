@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=e9146161">
+<link rel="stylesheet" href="theme.css?v=5e39d0b9">
 </head>
 <body>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
@@ -48,22 +48,29 @@
       '<p style="margin:.7rem 0 .5rem;font-size:12.5px;color:#6B6862;">' + (m.amount === 0 ? 'Order processed securely by Stripe.' : 'Payment processed securely by Stripe. Your receipt is on its way from Stripe.') + '</p></div>';
   }
   function shipBlock(kind){
-    return '<div style="max-width:460px;margin:0 auto 1.4rem;text-align:left;"><h2 style="font:500 22px/1.2 var(--font-display,serif);margin:0 0 .4rem;">Your ' + (kind === 'hard' ? 'hardcover' : 'paper') + ' copy</h2>' +
-      '<p style="margin:0;font-size:15px;line-height:1.55;">It is printed to order and shipped to the address you gave at checkout. I’ll email you tracking when it ships. Questions? <a href="contact.html">Contact us</a>.</p></div>';
+    var hard = /hard/.test(kind || ''), both = /^both/.test(kind || '');
+    return '<div style="max-width:460px;margin:0 auto 1.4rem;text-align:left;"><h2 style="font:500 22px/1.2 var(--font-display,serif);margin:0 0 .4rem;">Your ' + (hard ? 'hardcover' : 'paper') + (both ? ' copies' : ' copy') + '</h2>' +
+      '<p style="margin:0;font-size:15px;line-height:1.55;">' + (both ? 'They are' : 'It is') + ' printed to order and shipped to the address you gave at checkout. I\u2019ll email you tracking when ' + (both ? 'they ship' : 'it ships') + '. Questions? <a href="contact.html">Contact us</a>.</p></div>';
   }
-  function ready(url, viewUrl, m){
+  function ready(items, m){
+    var many = items.length > 1;
+    var btns = items.map(function(it, k){
+      return '<div class="cta-row" style="margin-bottom:.7rem;"><a class="btn ' + (k === 0 ? 'btn-primary' : 'btn-primary') + '" href="' + it.url + '" download="' + esc(it.file) + '">Download ' + esc(it.label) + ' (PDF)</a></div>';
+    }).join('');
+    var view = items.map(function(it){ return '<a href="' + it.viewUrl + '" target="_blank" rel="noopener">' + (many ? esc(it.label) : 'Open it in your browser') + '</a>'; }).join(' &middot; ');
     bd.innerHTML = receipt(m) +
-      '<p class="sub center" style="margin:0 auto 1.6rem;">Tap the button to download your coloring book as a PDF.</p>' +
-      '<div class="cta-row"><a class="btn btn-primary" href="' + url + '" download="' + FILE + '">Download Your Coloring Book (PDF)</a></div>' +
-      '<div style="max-width:460px;margin:1.2rem auto 0;padding:1rem 1.2rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;font-size:14px;line-height:1.55;"><p style="margin:0 0 .5rem;font-weight:600;color:#7A1321;">How to save your book</p>' +
+      '<p class="sub center" style="margin:0 auto 1.6rem;">' + (many ? 'Tap each button to download your coloring books as PDFs.' : 'Tap the button to download your coloring book as a PDF.') + '</p>' +
+      btns +
+      '<div style="max-width:460px;margin:1.2rem auto 0;padding:1rem 1.2rem;background:#F7F0EE;border:1px solid #E8D5D0;border-radius:8px;text-align:left;font-size:14px;line-height:1.55;"><p style="margin:0 0 .5rem;font-weight:600;color:#7A1321;">How to save your ' + (many ? 'books' : 'book') + '</p>' +
       '<p style="margin:0 0 .45rem;"><b>iPhone:</b> if the book opens instead of saving, tap the <b>Share</b> icon (the square with an arrow), then choose <b>Save to Files</b>. You\u2019ll find it in the Files app.</p>' +
       '<p style="margin:0 0 .45rem;"><b>Android:</b> look for \u201cDownloaded\u201d at the bottom of the screen, or open your Downloads folder.</p>' +
       '<p style="margin:0 0 .45rem;"><b>Computer:</b> check your Downloads folder.</p>' +
-      '<p style="margin:.6rem 0 0;">Still stuck? <a href="' + viewUrl + '" target="_blank" rel="noopener">Open it in your browser</a> and save from there, or <a href="contact.html?topic=Digital%20products&note=I%20need%20help%20saving%20my%20Coloring%20Book.">email me</a> and I\u2019ll send it.</p></div>' +
+      '<p style="margin:.6rem 0 0;">Still stuck? ' + (many ? 'Open one in your browser: ' : '') + view + ' and save from there, or <a href="contact.html?topic=Digital%20products&note=I%20need%20help%20saving%20my%20Coloring%20Book.">email me</a> and I\u2019ll send ' + (many ? 'them' : 'it') + '.</p></div>' +
       '<ul class="dg-list" style="text-align:left;max-width:460px;margin:2rem auto 0;">' +
       '<li>Print as many copies as you like for yourself. It is for personal use only, not for sharing or resale.</li>' +
       '<li>Markers can bleed through regular paper. Slip a sheet of scrap paper behind the page you are coloring.</li>' +
-      '<li>Keep this page’s link. You can come back and download it again anytime.</li></ul>' + (m.shipTo ? '<div style="margin-top:2rem;">' + shipBlock('paper') + '</div>' : '') + tail();
+      '<li>Want to color on a tablet? Open the PDF in a drawing or PDF app that lets you draw on pages.</li>' +
+      '<li>Keep this page\u2019s link. You can come back and download ' + (many ? 'them' : 'it') + ' again anytime.</li></ul>' + (m.shipTo ? '<div style="margin-top:2rem;">' + shipBlock('paper') + '</div>' : '') + tail();
   }
   function tail(){
     var lk = 'style="color:#7A1321;text-underline-offset:2px;"';
@@ -85,16 +92,26 @@
       bd.innerHTML = receipt(m) + shipBlock(j.kind) + tail();
       return;
     }
-    tt.innerHTML = 'Thank you' + first + '. Getting your book <em>ready</em>';
-    var n = j.parts, got = [], i = 0;
-    bd.innerHTML = receipt(m) + '<p class="sub center" id="cbProg" style="margin:0 auto;">Preparing your book, part 1 of ' + n + '…</p>';
-    (function next(){
-      if (i >= n) { tt.innerHTML = 'Your coloring book is <em>ready</em>'; ready(URL.createObjectURL(new Blob(got, { type: 'application/octet-stream' })), URL.createObjectURL(new Blob(got, { type: 'application/pdf' })), m); return; }
-      fetch(base + '&part=' + i).then(function(r){ if (!r.ok) throw new Error('part'); return r.arrayBuffer(); }).then(function(buf){
-        got.push(new Uint8Array(buf)); i++;
-        var p = document.getElementById('cbProg'); if (p && i < n) p.textContent = 'Preparing your book, part ' + (i + 1) + ' of ' + n + '…';
-        next();
-      }).catch(function(){ problem('Your book didn’t finish loading. Please refresh this page to try again.'); });
+    var books = j.books && j.books.length ? j.books : [{ id: '001', name: FILE, file: FILE, parts: j.parts }];
+    var many = books.length > 1;
+    tt.innerHTML = 'Thank you' + first + '. Getting your ' + (many ? 'books' : 'book') + ' <em>ready</em>';
+    bd.innerHTML = receipt(m) + '<p class="sub center" id="cbProg" style="margin:0 auto;">Preparing your ' + (many ? 'books' : 'book') + '…</p>';
+    var items = [], bi = 0;
+    function label(b){ return many ? (b.id === '002' ? 'Edition 002' : 'Edition 001') : 'Your Coloring Book'; }
+    (function nextBook(){
+      if (bi >= books.length) { tt.innerHTML = 'Your coloring ' + (many ? 'books are' : 'book is') + ' <em>ready</em>'; ready(items, m); return; }
+      var b = books[bi], got = [], i = 0, n = b.parts;
+      (function next(){
+        if (i >= n) {
+          items.push({ url: URL.createObjectURL(new Blob(got, { type: 'application/octet-stream' })), viewUrl: URL.createObjectURL(new Blob(got, { type: 'application/pdf' })), file: b.file || FILE, label: label(b) });
+          bi++; nextBook(); return;
+        }
+        fetch(base + '&book=' + encodeURIComponent(b.id) + '&part=' + i).then(function(r){ if (!r.ok) throw new Error('part'); return r.arrayBuffer(); }).then(function(buf){
+          got.push(new Uint8Array(buf)); i++;
+          var p = document.getElementById('cbProg'); if (p) p.textContent = 'Preparing ' + (many ? label(b) + ', ' : 'your book, ') + 'part ' + Math.min(i + 1, n) + ' of ' + n + '…';
+          next();
+        }).catch(function(){ problem('Your ' + (many ? 'books' : 'book') + ' didn\u2019t finish loading. Please refresh this page to try again.'); });
+      })();
     })();
   }).catch(function(){ problem('We couldn’t reach the download service. Please refresh, or email me and I’ll send your order.'); });
 })();

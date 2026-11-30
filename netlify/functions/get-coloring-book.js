@@ -3,8 +3,13 @@
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&check=1        -> { ok: true, parts: N }
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&part=0..N-1    -> that slice of the PDF
 // Needs Netlify env vars: STRIPE_SECRET_KEY (already used by the report) and COLORING_KEY (decrypts assets/coloring-book.enc).
-// One page handles every Coloring Book Payment Link. The price on the order tells us which product it was:
-//   $14.99 digital PDF, $34.99 digital + paper (both include the download), $29.99 paper copy, $44.99 hard copy (shipped, no download).
+// One page handles every Coloring Book Payment Link (Edition 001 and Edition 002). The price on the order tells us which product it was:
+//   Edition 001: $14.99 digital, $34.99 digital + paper, $29.99 paper, $44.99 hard.
+//   Edition 002: $12.99 digital, $32.99 digital + paper, $27.99 paper, $42.99 hard.
+//   Both editions: $27.98 both digital, $87.98 both hardcovers.
+// "books" lists the PDFs the buyer gets (digital orders only). Paper and hard copies ship and have no download.
+// GET ...?session_id=cs_...&check=1                -> { ok, books: [{ id, name, file, parts }], ... }
+// GET ...?session_id=cs_...&book=001|002&part=N    -> that slice of that book's PDF (book defaults to 001)
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -15,11 +20,24 @@ function cleanKey(v, name) {
   return s.replace(/^["']+|["']+$/g, '');
 }
 
+const BOOKS = {
+  '001': { file: 'coloring-book.enc', name: 'The HerStyleVault Coloring Book (Edition 001)', download: 'The-HerStyleVault-Coloring-Book-Edition-001.pdf' },
+  '002': { file: 'coloring-book-002.enc', name: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', download: 'The-HerStyleVault-Coloring-Book-Edition-002.pdf' }
+};
 const PRODUCTS = {
-  1499: { key: 'digital', name: 'The HerStyleVault Coloring Book, Digital PDF', digital: true, ships: false },
-  3499: { key: 'bundle', name: 'The HerStyleVault Coloring Book, Digital PDF + Paper Copy', digital: true, ships: true },
-  2999: { key: 'paper', name: 'The HerStyleVault Coloring Book, Paper Copy', digital: false, ships: true },
-  4499: { key: 'hard', name: 'The HerStyleVault Coloring Book, Hard Copy', digital: false, ships: true }
+  // Edition 001
+  1499: { key: 'digital', name: 'The HerStyleVault Coloring Book, Digital PDF', books: ['001'], ships: false },
+  3499: { key: 'bundle', name: 'The HerStyleVault Coloring Book, Digital PDF + Paper Copy', books: ['001'], ships: true },
+  2999: { key: 'paper', name: 'The HerStyleVault Coloring Book, Paper Copy', books: [], ships: true },
+  4499: { key: 'hard', name: 'The HerStyleVault Coloring Book, Hard Copy', books: [], ships: true },
+  // Edition 002: Wherever She's Going
+  1299: { key: 'digital', name: 'The Coloring Book: Wherever She\u2019s Going, Digital PDF', books: ['002'], ships: false },
+  3299: { key: 'bundle', name: 'The Coloring Book: Wherever She\u2019s Going, Digital PDF + Paper Copy', books: ['002'], ships: true },
+  2799: { key: 'paper', name: 'The Coloring Book: Wherever She\u2019s Going, Paper Copy', books: [], ships: true },
+  4299: { key: 'hard', name: 'The Coloring Book: Wherever She\u2019s Going, Hard Copy', books: [], ships: true },
+  // Both editions
+  2798: { key: 'both-digital', name: 'The Coloring Book Collection: Editions 001 and 002, Digital PDFs', books: ['001', '002'], ships: false },
+  8798: { key: 'both-hard', name: 'The Coloring Book Collection: Editions 001 and 002, Hard Copies', books: [], ships: true }
 };
 const PART_BYTES = 3 * 1024 * 1024; // 3 MB of PDF = about 4 MB once encoded, safely under the 6 MB limit
 
@@ -69,16 +87,18 @@ function summarize(s, product, li) {
   };
 }
 
-function readBook() {
+function readBook(id) {
+  const book = BOOKS[id];
+  if (!book) throw new Error('unknown book');
   const key = cleanKey(process.env.COLORING_KEY, 'COLORING_KEY');
   if (!key) throw new Error('COLORING_KEY missing');
   const candidates = [
-    path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/coloring-book.enc'),
-    path.join(__dirname, 'assets/coloring-book.enc'),
-    path.join(process.cwd(), 'netlify/functions/assets/coloring-book.enc')
+    path.join(process.env.LAMBDA_TASK_ROOT || '', 'netlify/functions/assets/' + book.file),
+    path.join(__dirname, 'assets/' + book.file),
+    path.join(process.cwd(), 'netlify/functions/assets/' + book.file)
   ];
   const file = candidates.find((f) => f && fs.existsSync(f));
-  if (!file) throw new Error('coloring-book.enc not found');
+  if (!file) throw new Error(book.file + ' not found');
   const buf = fs.readFileSync(file);
   const iv = buf.subarray(0, 12), tag = buf.subarray(12, 28), data = buf.subarray(28);
   const d = crypto.createDecipheriv('aes-256-gcm', crypto.scryptSync(key, 'hsv-coloring-v1', 32), iv);
@@ -91,18 +111,29 @@ exports.handler = async (event) => {
   const qs = event.queryStringParameters || {};
   // Setup check you can open in a browser: /.netlify/functions/get-coloring-book?health=1  (shows only ok / what is missing, never the file)
   if (qs.health) {
-    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, coloringKey: !!process.env.COLORING_KEY, context: process.env.CONTEXT || 'unknown', book: 'unknown' };
-    try { const pdf = readBook(); out.book = pdf.subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.book = String(e.message || 'error').slice(0, 40); }
-    out.ok = out.stripeKey && out.coloringKey && out.book === 'ok';
+    const out = { stripeKey: !!process.env.STRIPE_SECRET_KEY, coloringKey: !!process.env.COLORING_KEY, context: process.env.CONTEXT || 'unknown', book: 'unknown', book002: 'unknown' };
+    try { const pdf = readBook('001'); out.book = pdf.subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.book = String(e.message || 'error').slice(0, 40); }
+    try { const pdf = readBook('002'); out.book002 = pdf.subarray(0, 4).toString() === '%PDF' ? 'ok' : 'bad'; } catch (e) { out.book002 = String(e.message || 'error').slice(0, 40); }
+    out.ok = out.stripeKey && out.coloringKey && out.book === 'ok' && out.book002 === 'ok';
     return json(out.ok ? 200 : 500, out);
   }
   try {
     const v = await verifyPurchase(qs.session_id);
     if (!v.ok) return json(v.code, { ok: false, error: v.error });
-    const pdf = v.product.digital ? readBook() : Buffer.alloc(0);
+    const wanted = v.product.books;
+    const digital = wanted.length > 0;
+    if (qs.check) {
+      const books = wanted.map((id) => {
+        const pdf = readBook(id);
+        return { id, name: BOOKS[id].name, file: BOOKS[id].download, parts: Math.ceil(pdf.length / PART_BYTES) };
+      });
+      return json(200, { ok: true, kind: v.product.key, digital, ships: v.product.ships, books, parts: books.length ? books[0].parts : 0, summary: v.summary });
+    }
+    if (!digital) return json(403, { ok: false, error: 'no_download' });
+    const id = qs.book || wanted[0];
+    if (!wanted.includes(id)) return json(403, { ok: false, error: 'not_in_order' });
+    const pdf = readBook(id);
     const parts = Math.ceil(pdf.length / PART_BYTES);
-    if (qs.check) return json(200, { ok: true, kind: v.product.key, digital: v.product.digital, ships: v.product.ships, parts: v.product.digital ? parts : 0, summary: v.summary });
-    if (!v.product.digital) return json(403, { ok: false, error: 'no_download' });
     const n = parseInt(qs.part, 10);
     if (!(n >= 0 && n < parts)) return json(400, { ok: false, error: 'bad_part' });
     return {
