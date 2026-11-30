@@ -18,7 +18,7 @@ p{color:#5E5A54;margin:10px 0 0}a{color:#7A1321}
 </style>
 </head>
 <body>
-<div id="msg"><div class="b"><span class="h">Her</span>StyleVault</div><p id="t">Opening your app&hellip;</p></div>
+<div id="msg"><div class="b"><span class="h">Her</span>StyleVault</div><p id="t">Opening your Wardrobe Detox&hellip;</p></div>
 <script>
 /* Opens the phone Shopping Planner for a verified purchase. The Planner's code is not on this page: it is
    delivered by the same secure function as your downloads, only after Stripe confirms the order. */
@@ -30,7 +30,7 @@ p{color:#5E5A54;margin:10px 0 0}a{color:#7A1321}
   if (!sid) { problem('This page needs the link from your order page.'); return; }
   fetch(base + '&check=1').then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(res){
     var it = res.j && res.j.ok && (res.j.items || []).filter(function(x){ return x.key === 'app'; })[0];
-    if (!it) { problem(res.s === 402 ? 'Your payment is still processing. Wait a moment and refresh.' : 'We couldn’t find the Wardrobe Detox app on this order.'); return; }
+    if (!it) { problem(res.s === 402 ? 'Your payment is still processing. Wait a moment and refresh.' : 'We couldn’t find the Wardrobe Detox phone version on this order.'); return; }
     var got = [], i = 0, total = 0;
     (function next(){
       if (i >= it.parts) {
