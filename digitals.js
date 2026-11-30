@@ -331,6 +331,8 @@ var DIGITALS = [
         coverImage: 'images/digitals/quick-card-cover.jpg',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-score.jpg', alt:'The Wardrobe Detox app: the Detox scoreboard counting Keep, Sell and Donate'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front: your prep list, the Golden Rule and the three closet zones'},
           {src:'images/digitals/quick-card-back-blur.jpg', alt:'Blurred Quick Card back: the selling workflow and a write-in sell list', locked:true}
         ],
@@ -366,6 +368,9 @@ var DIGITALS = [
         coverSub: 'Closet · Outfits · Gaps', coverTone: 'blush',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-keepers.jpg', alt:'The Wardrobe Detox app: counting kept pieces in each category with top 3 favorites'},
+          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-gaps.jpg', alt:'The Wardrobe Detox app: closing the gaps by owning, altering, borrowing, thrifting or buying'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook page: the Outfit Builder'},
           {src:'images/digitals/detox-workbook-gap-blur.jpg', alt:'Blurred workbook page: Close the Gaps, where you decide how to fill each missing piece', locked:true}
         ],
@@ -399,6 +404,8 @@ var DIGITALS = [
         coverSub: 'Plan · Shop · Track', coverTone: 'sage',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
+          {src:'images/digitals/detox-app-shoplog.jpg', alt:'The Wardrobe Detox app: the shopping log marking each try-on Buy, Maybe or Skip'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Planner page: Before You Shop'},
           {src:'images/digitals/detox-planner-log-blur.jpg', alt:'Blurred planner page: the Store Log and budget tracker', locked:true}
         ],
@@ -433,6 +440,10 @@ var DIGITALS = [
         coverSub: 'The whole series', coverTone: 'stone',
         previews: [
           {src:'images/digitals/detox-how-to-buy.jpg', alt:'How to buy the Wardrobe Detox Series, in order: learn it with the Guide, do it with the Quick Card, plan it with the Workbook, shop it with the Planner, or get the Complete Bundle'},
+          {src:'images/digitals/detox-app-trio.jpg', alt:'The Wardrobe Detox app on a phone: the Detox, Outfits and Shop screens in one app'},
+          {src:'images/digitals/detox-app-detox.jpg', alt:'The Wardrobe Detox app: Detox Day checklist with boxes ticked and a progress bar'},
+          {src:'images/digitals/detox-app-outfits.jpg', alt:'The Wardrobe Detox app: building an outfit by occasion, piece by piece'},
+          {src:'images/digitals/detox-app-shop.jpg', alt:'The Wardrobe Detox app: the Shopping Planner with a spending cap, top 5 list and what is left'},
           {src:'images/digitals/quick-card-front.jpg', alt:'Quick Card front'},
           {src:'images/digitals/detox-workbook-builder.jpg', alt:'Workbook: the Outfit Builder'},
           {src:'images/digitals/detox-planner-front.jpg', alt:'Shopping Planner: Before You Shop'}
@@ -613,11 +624,11 @@ var DIGITALS = [
   }
   ,{
     slug: 'coloring-book-edition-002',
-    chooseTitle: 'Which copy would you like?', chooseSub: 'Edition 002 is coming soon. Pick the way you want it.',
+    chooseTitle: 'Which copy would you like?', chooseSub: 'The digital PDF is ready now. Printed copies are coming soon.',
     seoName: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', seoTitle: 'Wherever She\u2019s Going Fashion Coloring Book | HerStyleVault', seoDesc: 'A fashion coloring book where every look is worn by three women. Print it or color it on a tablet. Edition 002 of the HerStyleVault Coloring Book collection.',
     name: 'The Coloring Book: Wherever She\u2019s Going',
     eyebrow: 'Locker Room \u00b7 Edition 002',
-    category: 'windown', status: 'coming-soon', coverTone: 'stone',
+    category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20Wherever%20She%27s%20Going%20coloring%20book%20is%20ready.' },
     coverImage: 'images/digitals/coloring-edition-002-cover.jpg',
@@ -644,7 +655,7 @@ var DIGITALS = [
       ['Pick a look and color', 'Share your pages and tag @herstylevault.official.']
     ],
     faqs: [
-      ['When is it available?', 'Edition 002 is coming soon. Join the list on this page and I will let you know the moment it is ready.'],
+      ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page\u2019s link and you can download it again anytime. If you ever lose it, email me. Printed copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
       ['Is there another edition?', 'Yes. Edition 001 is a cocktail and fashion coloring book. You can get both together on the Both Editions page.']
@@ -654,7 +665,7 @@ var DIGITALS = [
       {
         key: 'digital', peek: ["Instant PDF download", "Print it or color on a tablet", "Every look worn by three women"], label: 'Digital', name: 'Coloring Book: Wherever She\u2019s Going, Digital PDF', badge: 'PDF', price: '$12.99', priceNote: 'one-time',
         coverImage: 'images/digitals/coloring-edition-002-cover.jpg', coverName: 'Edition 002 cover',
-        status: 'coming-soon', soonNote: 'Coming soon',
+        status: 'live',
         headline: 'Pick a look, grab your markers, <em>and color it your way</em>',
         lead: 'A fashion coloring book where every outfit is worn by three women, so you can see how one look changes from woman to woman, then color it in your own palette. Instant download, ready to print or color on a tablet.',
         includes: [
@@ -663,7 +674,7 @@ var DIGITALS = [
           'Shoes, bags, jewelry and accessories to color on their own pages',
           'A PDF you can print or color on a tablet'
         ],
-        cta: { label: 'Coming Soon', href: 'https://buy.stripe.com/9B64gA2Nv6GC6DO9SV7kc0d' },
+        cta: { label: 'Buy Now', href: 'https://buy.stripe.com/9B64gA2Nv6GC6DO9SV7kc0d' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
