@@ -908,7 +908,8 @@ function digitalCard(p){
   if (allSoon) {
     buy = '<span class="btn btn-primary is-disabled" aria-disabled="true">Coming Soon</span>' + (digitalLiveLinks(p) ? '<p class="vd-now">Want something now? ' + digitalLiveLinks(p) + '</p>' : '');
   } else if (opts) {
-    if (p.flowFrom) prices = '<p class="vd-prices"><span class="price">' + p.flowFrom + '</span></p>';
+    var from = p.flowFrom || vdmFromPrice(p);
+    if (from && from !== 'Coming soon') prices = '<p class="vd-prices"><span class="price">' + from + '</span></p>';
     buy = '<button type="button" class="btn btn-primary vd-buy" data-vd-choose="' + digitalAttr(p.slug) + '" aria-haspopup="dialog">' + (p.buyLabel || 'Buy Now') + '</button>';
   } else {
     var soon = digitalSoon(p);
@@ -946,7 +947,7 @@ function vdmBuild(){
 }
 function plainText(t){ return String(t || '').replace(/<[^>]*>/g, ''); }
 function vdmFindDigital(slug){ return DIGITALS.filter(function(x){ return x.slug === slug; })[0]; }
-function vdmFromPrice(p){ var n = []; (p.options || []).forEach(function(o, i){ var v = digitalView(p, i); if (!digitalSoon(v)) { var m = String(v.price || '').match(/[\d.]+/); if (m) n.push(parseFloat(m[0])); } }); return n.length ? 'From $' + Math.min.apply(null, n).toFixed(2) : 'Coming soon'; }
+function vdmFromPrice(p){ var n = []; (p.options || []).forEach(function(o, i){ var v = digitalView(p, i); if (!digitalSoon(v)) { var m = String(v.price || '').match(/[\d.]+/); if (m) n.push(parseFloat(m[0])); } }); return n.length ? 'From $' + Math.min.apply(null, n).toFixed(2).replace(/\.00$/, '') : 'Coming soon'; }
 /* step one of the coloring flow: pick a book */
 function vdmGroups(c, from){
   if (!vdm) vdm = vdmBuild();
