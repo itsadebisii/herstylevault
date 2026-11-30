@@ -759,7 +759,7 @@ var DIGITALS = [
       ]
     },
     chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. The digital pair is ready now. Hardcovers are coming soon.',
-    seoName: 'The Coloring Books: Locker Room', seoTitle: 'Coloring Books: Locker Room, Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
+    seoName: 'The Coloring Books: Locker Room', seoTitle: 'Coloring Books: Locker Room, Editions 001 + 002 | HerStyleVault', seoDesc: 'The Locker Room: HerStyleVault coloring books. Get Fashion & Cocktails (Edition 001) and Wherever She\u2019s Going (Edition 002) together as instant PDFs you can print or color on a tablet.',
     name: 'The Coloring Books: Locker Room',
     eyebrow: 'Locker Room \u00b7 Wind Down',
     category: 'windown', status: 'live', coverTone: 'stone',
