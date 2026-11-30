@@ -147,9 +147,10 @@ var OFFERS = [
     ],
     includes: ['A full declutter and reorganize of your closet', 'Done in person, in one sitting', 'Booked directly: no consultation or package needed'],
     steps: [
-      ['Choose your day', 'Half day or full day.'],
-      ['Fill out the form and pay', 'Tell me about your closet and pick three dates at least 1 week out. Full payment is due before the visit.'],
-      ['We detox your closet', 'I come to you and we work through it together.']
+      ['Choose your tier', 'Half Day is $225 for up to 3 hours. Full Day is $450 for up to 6 hours.'],
+      ['Tell me about your closet and pay', 'Complete the booking form and pay in full, including any applicable travel fee.'],
+      ['Pick your appointment', 'After checkout, you\u2019ll see the calendar for the tier you booked. Choose a date at least 7 days out. Full Day visits are available on select Saturdays from 10 a.m. to 4 p.m. Eastern. If you need a specific date, email me before paying.'],
+      ['We\u2019ll detox your closet together', 'I\u2019ll confirm the address with you before your visit.']
     ],
     faqs: [
       ['Where is it available?', 'In person, free of travel fees within 1 hour of Greater Boston or Southern NH. A $25 travel fee applies for 1 to 2.5 hours. Farther than that, email me first.'],
