@@ -19,6 +19,7 @@ var OFFERS = [
       ['Do I need a lot of clothes?', 'Not at all. Whether you have a full closet or just a few pieces, I work with what you have and identify exactly what is missing.'],
       ['Can you include pieces I already own?', 'Yes. Before your first outfit session, send photos of 10 to 15 pieces you love or want worked into your outfits. I build with them wherever they fit and tell you what is missing. A full closet audit is part of The Full Reveal, and The Wardrobe Detox is available as a separate in-person service.'],
       ['How long does it take?', 'Your first session sits at least 1 week after you book, sessions are at least 1 week apart, and everything wraps within 60 days of your deposit.'],
+      ['How does payment work?', 'You pay a 50% deposit by card when you sign your Client Service Agreement and book, and it holds your spot. The other 50% is due before your final session, and I email you a payment link ahead of time. Your style guide is delivered after you have paid in full.'],
       ['Can I add a shopping trip?', 'Yes, in person only. One Guided Shopping Trip is available as an add-on for $100 (up to 2 hours). Shop retail, thrift or a mix, tied to your shopping list and budget. Travel fees apply. Three shopping trips are included in The Full Reveal.'],
       ['Do I buy the pieces myself?', 'Yes. You get a shopping list with links and you purchase the pieces yourself.']
     ],
@@ -41,6 +42,7 @@ var OFFERS = [
       ['Can you include pieces I already own?', 'Yes. Before your first outfit session, send photos of 10 to 15 pieces you love or want worked into your outfits. I build with them wherever they fit and tell you what is missing. A full closet audit is part of The Full Reveal, and The Wardrobe Detox is available as a separate in-person service.'],
       ['Can I add a shopping trip?', 'Yes, in person only. One Guided Shopping Trip is available as an add-on for $100 (up to 2 hours). Shop retail, thrift or a mix, tied to your shopping list and budget. Travel fees apply. Three shopping trips are included in The Full Reveal.'],
       ['Do I buy the pieces myself?', 'Yes. You get a shopping list with links and you purchase the pieces yourself.'],
+      ['How does payment work?', 'You pay a 50% deposit by card when you sign your Client Service Agreement and book, and it holds your spot. The other 50% is due before your final session, and I email you a payment link ahead of time. Your style guide is delivered after you have paid in full.'],
       ['What are the Quick Card and the Workbook?', 'The Quick Card is a printable, two-sided card for decluttering your closet: three zones, a Keep, Sell, Donate check and a selling plan. The Workbook is four printable pages for what comes next: list what you kept, build outfits from your favorites, and decide how to close each gap. Both are included with this package, and I send them when you book so you can finish before Session 1.']
     ],
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
@@ -61,7 +63,8 @@ var OFFERS = [
       ['Who pays for the clothes?', 'You do. You pay each retailer directly at checkout. I never charge or hold payment on your behalf.'],
       ['Why are photos and video required?', 'Before and after photos and short video document your progress and help build your style guide. Using them for marketing is always optional and separate.'],
       ['Is it in person?', 'Yes, every session is in person: the closet audit, the shopping trips and The Reveal. Travel is free within 1 hour of Greater Boston or Southern NH, and $25 per in-person session for 1 to 2.5 hours.'],
-      ['How long does it take?', 'Your first session sits at least 1 week after you book, sessions are at least 1 week apart, and everything wraps within 90 days of your deposit.']
+      ['How long does it take?', 'Your first session sits at least 1 week after you book, sessions are at least 1 week apart, and everything wraps within 90 days of your deposit.'],
+      ['How does payment work?', 'You pay a 50% deposit by card when you sign your Client Service Agreement and book, and it holds your spot. The other 50% is due before your final session, and I email you a payment link ahead of time. Your style guide is delivered after you have paid in full.']
     ],
     cta: { label: 'Get Started', href: 'book.html' }, ctaNote: 'Every first-time client begins with a free consultation. No commitment.'
   },
