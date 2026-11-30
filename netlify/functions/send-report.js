@@ -60,6 +60,7 @@ exports.handler = async (event) => {
     if (n > 3) return json(429, { ok: false, error: 'too_many' });
     sentCount.set(sessionId, n);
 
+    const pkg = body.pkg === true;
     const tier = TIERS.get(TIERS.fromCents(who.cents)), credit = Math.round(who.cents / 100) || tier.price;
     const link = 'https://herstylevault.com/analysis-results.html?session_id=' + encodeURIComponent(sessionId);
     const r = await fetch('https://api.resend.com/emails', {
@@ -70,7 +71,7 @@ exports.handler = async (event) => {
         to: [who.email],
         reply_to: 'hello@herstylevault.com',
         subject: 'Your ' + tier.name + ' is here',
-        text: 'Hi ' + (who.first || 'there') + ',\n\nThank you for taking the quiz. Your ' + tier.name + ' is attached as a PDF.\n\n- Save it to your phone or computer so you always have it.\n- Reopen your report online anytime, on any device, with this link and the email you paid with: ' + link + '\n- Take it shopping. The links in your report open live searches at stores in your price range.\n- Thinking about booking a styling session? Keep this PDF and bring it to your consultation, so we can start from it.\n\nYour $' + credit + ' credit toward a 1:1 package is explained on the last page of your report.\n\nWant help turning your report into real outfits? Book a free consultation: https://herstylevault.com/book.html\n\nStep into Her Style Suite: https://herstylevault.com/her-style-suite.html\n\nQuestions? Just reply to this email.\n\nWith love,\nHerStyleVault',
+        text: 'Hi ' + (who.first || 'there') + ',\n\nThank you for taking the quiz. Your ' + tier.name + ' is attached as a PDF.\n\n- Save it to your phone or computer so you always have it.\n- Reopen your report online anytime, on any device, with this link and the email you paid with: ' + link + '\n- Take it shopping. The links in your report open live searches at stores in your price range.' + (pkg ? '\n\nThis report is included with your styling package. We will go through it together in your sessions.\n\nStep into' : '\n- Thinking about booking a styling session? Keep this PDF and bring it to your consultation, so we can start from it.\n\nYour $' + credit + ' credit toward a 1:1 package is explained on the last page of your report.\n\nWant help turning your report into real outfits? Book a free consultation: https://herstylevault.com/book.html\n\nStep into') + ' Her Style Suite: https://herstylevault.com/her-style-suite.html\n\nQuestions? Just reply to this email.\n\nWith love,\nHerStyleVault',
         html: '<div style="font-family:Arial,Helvetica,sans-serif;color:#181716;max-width:520px;margin:0 auto;padding:24px;line-height:1.6">' +
           '<p style="font-family:Georgia,serif;font-size:26px;margin:0 0 16px">HerStyleVault</p>' +
           '<p>Hi ' + (who.first || 'there') + ',</p>' +

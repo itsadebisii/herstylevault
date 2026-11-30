@@ -162,7 +162,12 @@ input.nameinput{width:100%;border:1px solid var(--line);background:var(--bg);pad
 const TIER = (function(){ const t = new URLSearchParams(location.search).get('tier'); return HSV_TIERS.valid(t) ? t : 'signature'; })();
 const TINFO = HSV_TIERS.get(TIER);
 const STRIPE_LINK = TINFO.link;
+/* Package mode: a private link for sessions, ?tier=starter&pkg=1&code=XXXX. The code is a 100% off Stripe code kept in Notion, never on this site. */
+const _qs = new URLSearchParams(location.search);
+const PKG = _qs.get('pkg') === '1';
+const PKG_CODE = (_qs.get('code') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
 const PAYMONEY = '$' + TINFO.price;
+const PAYLABEL = PKG ? 'Create my report' : 'Continue to Payment \u2014 ' + PAYMONEY;
 const CAN_PAY = HSV_TIERS.live(TIER);
 const STORAGE_KEY = 'hsv_analysis_data';
 // Lead capture: paste a Google Apps Script web-app URL here. Left blank, the quiz skips it and checkout is unaffected.
@@ -171,7 +176,7 @@ const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzu7aq
 const A = {}; // answers
 let name = '';
 let email = '';
-let planToBook = ''; // 'yes' | 'no' | '' (not chosen yet)
+let planToBook = PKG ? 'no' : ''; // 'yes' | 'no' | '' (not chosen yet)
 let marketing = ''; // 'yes' only if she ticks the optional box; never pre-ticked
 let freeText = '';
 let photoBase64 = null;
@@ -536,7 +541,7 @@ function render() {
   if (f.type === 'name-cover') {
     html = `
       <div class="cover">
-        <p class="cover-eyebrow">${TINFO.name}</p>
+        <p class="cover-eyebrow">${PKG ? 'Included with your package' : TINFO.name}</p>
         <h1 class="cover-title">${TIER === 'starter' ? 'Let\'s find <em>your</em> colors' : 'Let\'s find <em>your</em> colors and shape'}</h1>
         <p class="cover-sub">${TIER === 'starter' ? totalQuestions + ' quick questions about your natural coloring and the outfits you want, then an optional photo. ' : TIER === 'blueprint' ? totalQuestions + ' quick questions about your natural coloring, body and style, then an optional photo. ' : totalQuestions + ' quick questions about your natural coloring, body and style, a few optional extras about your life, then an optional photo. '}Your personalized report is generated right after you check out.</p>
         <input type="text" class="nameinput" id="name-field" placeholder="First name" value="${name}" autocomplete="given-name">
@@ -609,18 +614,20 @@ function render() {
         ${photoBase64 ? `<img src="data:${photoMediaType};base64,${photoBase64}" alt="Your uploaded photo">` : ''}
         <input type="file" accept="image/*" id="photo-field">
       </label>
-      ${navHtml(true, 'Continue to Payment — ' + PAYMONEY)}
+      ${navHtml(true, PAYLABEL)}
       ${IS_PREVIEW ? '<button type="button" class="preview-skip" id="preview-skip">Preview test only: skip payment and see my report</button>' : ''}`;
   }
 
   app.innerHTML = html;
+  /* package mode: no marketing box, no "might you book" question, nothing goes to the lead sheet */
+  if (PKG) document.querySelectorAll('.mkt-opt, .plan-q, .returning-toggle, .plan-note').forEach(function (n) { n.remove(); });
   attachHandlers(f);
 }
 
 function navHtml(showNext, nextLabel) {
   const isLast = step === FLOW.length - 1;
   const fq = FLOW[step] && FLOW[step].q, unanswered = fq && fq.optional && !(fq.type === 'sizes' ? (A.sizeTop || A.sizeBottom || A.sizeShoe) : fq.type === 'inspo' ? String(A.inspo || '').trim() : (Array.isArray(A[fq.key]) ? A[fq.key].length : A[fq.key]));
-  const label = nextLabel || (isLast ? 'Continue to Payment — ' + PAYMONEY : (unanswered ? 'Skip' : 'Next'));
+  const label = nextLabel || (isLast ? PAYLABEL : (unanswered ? 'Skip' : 'Next'));
   return `<div class="nav">
     <button class="back-link" id="back-btn" ${step === 0 ? 'disabled' : ''}>← Back</button>
     <button class="next-btn" id="next-btn" ${showNext && !canAdvanceForCurrent() ? 'disabled' : ''}>${label}</button>
@@ -1130,7 +1137,7 @@ function leadPayload(stage, p) {
 function sendLead(stage) {
   // Fire-and-forget: never awaited, never throws, and skipped entirely when no webhook URL is set.
   try {
-    if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+    if (!GOOGLE_SHEET_WEBHOOK_URL || PKG) return;
     let p = { vibe: '', name: '' };
     try { if (A.ageBracket && A.pq1 && A.pq2 && A.pq3) p = computePersona(A); } catch (e) {}
     fetch(GOOGLE_SHEET_WEBHOOK_URL, {
@@ -1142,7 +1149,7 @@ function sendLead(stage) {
 
 const IS_PREVIEW = /--herstylevault\.netlify\.app$/.test(location.hostname) || location.hostname === 'localhost';
 function saveForReport() {
-  const data = { tier: TIER, name, email, planToBook, answers: finalAnswers(), freeText, photoBase64, photoMediaType, createdAt: Date.now() };
+  const data = { tier: TIER, pkg: PKG, name, email, planToBook, answers: finalAnswers(), freeText, photoBase64, photoMediaType, createdAt: Date.now() };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (e) {
@@ -1154,10 +1161,14 @@ function saveForReport() {
 }
 function submitAndPay() {
   if (!CAN_PAY) { alert('Checkout for the ' + TINFO.name + ' opens very soon. Please check back in a little while.'); return; }
+  if (PKG && !PKG_CODE) { alert('This package link is missing its code. Open the link saved in your package hub.'); return; }
   saveForReport();
   sendLead('payment');
   // Stripe fills in the email they already typed here (they can still change it). The report is emailed to the address on the Stripe checkout.
-  window.location.href = STRIPE_LINK + (email ? (STRIPE_LINK.indexOf('?') > -1 ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(email) : '');
+  const extra = [];
+  if (email) extra.push('prefilled_email=' + encodeURIComponent(email));
+  if (PKG && PKG_CODE) extra.push('prefilled_promo_code=' + encodeURIComponent(PKG_CODE));
+  window.location.href = STRIPE_LINK + (extra.length ? (STRIPE_LINK.indexOf('?') > -1 ? '&' : '?') + extra.join('&') : '');
 }
 
 /* Arriving without a report chosen (an old link or a bookmark): ask which one first. */
