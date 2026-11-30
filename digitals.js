@@ -506,14 +506,14 @@ var DIGITALS = [
   ,{
     slug: 'coloring-book',
     chooseTitle: 'Which copy would you like?', chooseSub: 'The digital PDF is ready now. Paper and hardcover are coming soon.',
-    seoName: 'The HerStyleVault Fashion & Cocktail Coloring Book', seoTitle: 'Fashion & Cocktail Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
-    name: 'The HerStyleVault Coloring Book',
-    eyebrow: 'Wind Down · Edition 001',
+    seoName: 'The Coloring Book: Fashion & Cocktails (Edition 001)', seoTitle: 'Fashion & Cocktails Coloring Book | HerStyleVault', seoDesc: 'A fashion and cocktail coloring book for slow evenings: seven classic drinks, style illustrations and cocktail lore. The digital PDF is available now; paper and hardcover copies are coming soon.',
+    name: 'The Coloring Book: Fashion & Cocktails',
+    eyebrow: 'Locker Room · Edition 001',
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20the%20coloring%20book%20is%20ready.' },
     coverImage: 'images/digitals/coloring-book-cover.jpg',
-    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the collection cover on shop cards; more editions get added to it */
+    cardCover: 'images/digitals/coloring-book-cover.jpg',
     previews: [
       {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample coloring page: The Olive Martini scene'},
       {src:'images/digitals/cb-heels.jpg', alt:'Sample coloring page: a pair of statement heels'},
@@ -542,12 +542,12 @@ var DIGITALS = [
       ['When is it available?', 'The digital PDF is available now and downloads right after you pay. Paper and hardcover copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
-      ['Is there another edition?', 'Yes. Edition 002, Wherever She\u2019s Going, is a fashion coloring book where every look is worn by three women. Both editions are part of the Locker Room collection.']
+      ['Is there another edition?', 'Yes. Edition 002, Wherever She\u2019s Going, is a fashion coloring book where every look is worn by three women. Both editions are part of the Locker Room collection, and you can get them together.']
     ],
     buyLabel: 'Choose Your Copy',
     options: [
       {
-        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Digital PDF', badge: 'PDF', price: '$14.99', priceNote: 'one-time',
+        key: 'digital', peek: ["7 cocktail chapters", "Heels, bags and jewelry to color", "An origin story for every drink"], label: 'Digital', name: 'Coloring Book: Fashion & Cocktails, Digital PDF', badge: 'PDF', price: '$14.99', priceNote: 'one-time',
         /* The $14.99 Payment Link redirects after payment to
            https://herstylevault.com/coloring-book-download.html?session_id={CHECKOUT_SESSION_ID}
            (the file is delivered by netlify/functions/get-coloring-book.js, which needs COLORING_KEY set in Netlify). */
@@ -556,7 +556,7 @@ var DIGITALS = [
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
-        key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
+        key: 'paper', peek: ["Softcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Paper Copy', name: 'Coloring Book: Fashion & Cocktails, Paper Copy', badge: 'Softcover', price: '$29.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-paperback.jpg', coverName: 'Paper copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and hold it in your hands</em>',
@@ -583,7 +583,7 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
+        key: 'hard', peek: ["Hardcover, printed to order", "7 cocktail chapters to color", "Shipped to your door"], label: 'Hard Copy', name: 'Coloring Book: Fashion & Cocktails, Hard Copy', badge: 'Hardcover', price: '$44.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-hardback.jpg', coverName: 'Hard copy mockup',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Pour a drink, grab your markers, <em>and keep it forever</em>',
@@ -610,7 +610,7 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
+        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Fashion & Cocktails, Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-bundle.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
@@ -675,7 +675,7 @@ var DIGITALS = [
       ['How do I get it?', 'Right after you pay, you land on a page with a download button. Keep that page\u2019s link and you can download it again anytime. If you ever lose it, email me. Printed copies are coming soon.'],
       ['Do I have to print it?', 'No. It is a PDF, so you can print it at home or color it on a tablet.'],
       ['Is it for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.'],
-      ['Is there another edition?', 'Yes. Edition 001 is a cocktail and fashion coloring book. You can get both together on the Both Editions page.']
+      ['Is there another edition?', 'Yes. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. You can get both together on the Locker Room page.']
     ],
     buyLabel: 'Choose Your Copy',
     options: [
@@ -746,19 +746,24 @@ var DIGITALS = [
   ,{
     slug: 'coloring-book-both-editions',
     chooseTitle: 'Get both editions', chooseSub: 'Both books in one order. The digital pair is ready now. Hardcovers are coming soon.',
-    seoName: 'The Coloring Book Collection: Both Editions', seoTitle: 'Coloring Book Collection: Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
-    name: 'The Coloring Book Collection: Both Editions',
-    eyebrow: 'Locker Room \u00b7 Editions 001 + 002',
+    seoName: 'The Coloring Books: Locker Room (Both Editions)', seoTitle: 'Coloring Books: Locker Room, Editions 001 + 002 | HerStyleVault', seoDesc: 'Get both HerStyleVault coloring books together: the cocktail and fashion edition and Wherever She\u2019s Going.',
+    name: 'The Coloring Books: Locker Room',
+    eyebrow: 'Locker Room \u00b7 Wind Down',
     category: 'windown', status: 'live', coverTone: 'stone',
     soonNote: 'Coming soon',
     soonCta: { label: 'Be the First to Know', href: 'contact.html?topic=Digital%20products&note=Please%20let%20me%20know%20when%20both%20coloring%20book%20editions%20are%20ready.' },
     coverImage: 'images/digitals/coloring-both-cover.jpg',
-    cardCover: 'images/digitals/coloring-both-cover.jpg',
-    previews: [],
-    short: 'Both coloring books in one order: the cocktail edition and Wherever She\u2019s Going.',
-    headline: 'Both books, <em>one order</em>',
-    lead: 'Get Edition 001 and Edition 002 together, as instant PDFs or as hardcovers shipped to you.',
-    includes: ['Edition 001: seven cocktail chapters with fashion illustrations','Edition 002: fashion looks, each one worn by three women','Digital PDFs you can print or color on a tablet'],
+    cardCover: 'images/digitals/coloring-series-cover.jpg', /* the Locker Room collection cover, with room for new editions */
+    previews: [
+      {src:'images/digitals/cb-olive-martini.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: The Olive Martini scene'},
+      {src:'images/digitals/cb2-burgundy-bossy.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in the same zip-front top and pleated Bermuda shorts'},
+      {src:'images/digitals/cb-heels.jpg', alt:'Sample page from Fashion & Cocktails, Edition 001: a pair of statement heels'},
+      {src:'images/digitals/cb2-merlot-dinner.jpg', alt:'Sample page from Wherever She\u2019s Going, Edition 002: three women in fur-collar coats over ruched dresses'}
+    ],
+    short: 'The Locker Room collection: Fashion & Cocktails (Edition 001) and Wherever She\u2019s Going (Edition 002). Wind down with color.',
+    headline: 'Wind down with color, <em>two editions</em>',
+    lead: 'The Locker Room is the HerStyleVault coloring book collection. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. Edition 002, Wherever She\u2019s Going, puts every look on three women. Get both in one order, as instant PDFs or as hardcovers shipped to you.',
+    includes: ['Edition 001, Fashion & Cocktails: seven cocktail chapters with fashion illustrations','Edition 002, Wherever She\u2019s Going: fashion looks, each one worn by three women','Digital PDFs you can print or color on a tablet'],
     steps: [
       ['Pick digital or hardcover', 'Both books come in the same order.'],
       ['Check out once', 'No account and no subscription.'],
@@ -771,21 +776,21 @@ var DIGITALS = [
     buyLabel: 'Choose Your Copy',
     options: [
       {
-        key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'Coloring Book Collection: Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
+        key: 'digital', peek: ["Both books as instant PDFs", "Cocktails and fashion looks", "Print them or color on a tablet"], label: 'Both Digital', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Digital PDFs', badge: 'PDF', price: '$27.98', priceNote: 'one-time',
         coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Editions 001 and 002',
         status: 'live',
         headline: 'Both books, <em>one order</em>',
         lead: 'Get Edition 001, the cocktail and fashion coloring book, and Edition 002, Wherever She\u2019s Going, together. Both arrive as instant PDF downloads.',
         includes: [
-          'Edition 001: seven cocktail chapters with fashion illustrations',
-          'Edition 002: fashion looks, each one worn by three women',
+          'Edition 001, Fashion & Cocktails: seven cocktail chapters with fashion illustrations',
+          'Edition 002, Wherever She\u2019s Going: fashion looks, each one worn by three women',
           'Both as PDFs you can print or color on a tablet'
         ],
         cta: { label: 'Buy Now', href: 'https://buy.stripe.com/00weVe73Le94bY86GJ7kc0e' },
         meta: 'Instant delivery \u00b7 One-time payment'
       },
       {
-        key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'Coloring Book Collection: Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
+        key: 'hard', peek: ["Two hardcover books", "Printed to order", "Shipped to your door"], label: 'Both Hardcovers', name: 'The Coloring Books: Locker Room, Editions 001 + 002, Hard Copies', badge: 'Hardcover', price: '$87.98', priceNote: 'shipped to you',
         coverImage: 'images/digitals/coloring-both-cover.jpg', coverName: 'Both hardcovers',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Both books, <em>hardcover</em>',
@@ -911,7 +916,7 @@ function digitalBorrow(slug, optKey, key, label){
 }
 var DIGITAL_CHOOSERS = {
   'coloring-collection': {
-    slug: 'coloring-collection', name: 'The Coloring Book Collection', eyebrow: 'Locker Room \u00b7 Coloring Books', category: 'windown',
+    slug: 'coloring-collection', name: 'The Coloring Books: Locker Room', eyebrow: 'Locker Room \u00b7 Coloring Books', category: 'windown',
     chooseEyebrow: 'Digital Coloring Books', chooseTitle: 'Which coloring book?', chooseSub: 'Pick an edition, or get both. Flip through a few pages first.',
     options: [
       digitalBorrow('coloring-book', 'digital', 'e001', 'Edition 001'),

@@ -1895,3 +1895,14 @@ a.dg-more .vd-mini:hover,.dg-more a.vd-mini:hover,.dg-more a.vd-mini:focus-visib
 .h-prog[hidden]{display:none;}
 .h-prog span{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(139,18,38,.7);transition:left .12s linear;}
 @media (prefers-reduced-motion:reduce){.h-prog span{transition:none;}}
+
+/* Home coloring deck: the collection cover in the middle, both editions beside it, and a page from each peeking out above */
+.rep-five .rep-p1{left:2%; bottom:30%; width:26%; transform:rotate(-12deg); z-index:0;}
+.rep-five .rep-p5{right:2%; bottom:30%; width:26%; transform:rotate(11deg); z-index:0;}
+.rep-five .rep-p2{left:-1%; bottom:4%; width:37%; transform:rotate(-8deg); z-index:1;}
+.rep-five .rep-p4{right:-1%; bottom:4%; width:37%; transform:rotate(8deg); z-index:1;}
+.rep-five .rep-cover{width:42%; bottom:2%; z-index:2;}
+.rep-visual:hover.rep-five .rep-p1,.rep-visual:focus-visible.rep-five .rep-p1{transform:rotate(-15deg) translateY(-4px);}
+.rep-visual:hover.rep-five .rep-p5,.rep-visual:focus-visible.rep-five .rep-p5{transform:rotate(14deg) translateY(-4px);}
+.rep-visual:hover.rep-five .rep-p2,.rep-visual:focus-visible.rep-five .rep-p2{transform:rotate(-11deg) translateX(-6px);}
+.rep-visual:hover.rep-five .rep-p4,.rep-visual:focus-visible.rep-five .rep-p4{transform:rotate(11deg) translateX(6px);}

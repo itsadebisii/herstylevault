@@ -1,4 +1,4 @@
-// Delivers The HerStyleVault Coloring Book (PDF) after a paid Stripe Checkout.
+// Delivers the HerStyleVault coloring books (PDF) after a paid Stripe Checkout.
 // The file is bigger than one function response can carry (6 MB), so it is sent in parts and the download page joins them.
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&check=1        -> { ok: true, parts: N }
 // GET /.netlify/functions/get-coloring-book?session_id=cs_...&part=0..N-1    -> that slice of the PDF
@@ -21,23 +21,23 @@ function cleanKey(v, name) {
 }
 
 const BOOKS = {
-  '001': { file: 'coloring-book.enc', name: 'The HerStyleVault Coloring Book (Edition 001)', download: 'The-HerStyleVault-Coloring-Book-Edition-001.pdf' },
-  '002': { file: 'coloring-book-002.enc', name: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', download: 'The-HerStyleVault-Coloring-Book-Edition-002.pdf' }
+  '001': { file: 'coloring-book.enc', name: 'The Coloring Book: Fashion & Cocktails (Edition 001)', download: 'The-Coloring-Book-Fashion-and-Cocktails-Edition-001.pdf' },
+  '002': { file: 'coloring-book-002.enc', name: 'The Coloring Book: Wherever She\u2019s Going (Edition 002)', download: 'The-Coloring-Book-Wherever-Shes-Going-Edition-002.pdf' }
 };
 const PRODUCTS = {
   // Edition 001
-  1499: { key: 'digital', name: 'The HerStyleVault Coloring Book, Digital PDF', books: ['001'], ships: false },
-  3499: { key: 'bundle', name: 'The HerStyleVault Coloring Book, Digital PDF + Paper Copy', books: ['001'], ships: true },
-  2999: { key: 'paper', name: 'The HerStyleVault Coloring Book, Paper Copy', books: [], ships: true },
-  4499: { key: 'hard', name: 'The HerStyleVault Coloring Book, Hard Copy', books: [], ships: true },
+  1499: { key: 'digital', name: 'The Coloring Book: Fashion & Cocktails, Digital PDF', books: ['001'], ships: false },
+  3499: { key: 'bundle', name: 'The Coloring Book: Fashion & Cocktails, Digital PDF + Paper Copy', books: ['001'], ships: true },
+  2999: { key: 'paper', name: 'The Coloring Book: Fashion & Cocktails, Paper Copy', books: [], ships: true },
+  4499: { key: 'hard', name: 'The Coloring Book: Fashion & Cocktails, Hard Copy', books: [], ships: true },
   // Edition 002: Wherever She's Going
   1299: { key: 'digital', name: 'The Coloring Book: Wherever She\u2019s Going, Digital PDF', books: ['002'], ships: false },
   3299: { key: 'bundle', name: 'The Coloring Book: Wherever She\u2019s Going, Digital PDF + Paper Copy', books: ['002'], ships: true },
   2799: { key: 'paper', name: 'The Coloring Book: Wherever She\u2019s Going, Paper Copy', books: [], ships: true },
   4299: { key: 'hard', name: 'The Coloring Book: Wherever She\u2019s Going, Hard Copy', books: [], ships: true },
   // Both editions
-  2798: { key: 'both-digital', name: 'The Coloring Book Collection: Editions 001 and 002, Digital PDFs', books: ['001', '002'], ships: false },
-  8798: { key: 'both-hard', name: 'The Coloring Book Collection: Editions 001 and 002, Hard Copies', books: [], ships: true }
+  2798: { key: 'both-digital', name: 'The Coloring Books: Locker Room, Editions 001 and 002, Digital PDFs', books: ['001', '002'], ships: false },
+  8798: { key: 'both-hard', name: 'The Coloring Books: Locker Room, Editions 001 and 002, Hard Copies', books: [], ships: true }
 };
 const PART_BYTES = 3 * 1024 * 1024; // 3 MB of PDF = about 4 MB once encoded, safely under the 6 MB limit
 
