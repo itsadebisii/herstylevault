@@ -519,8 +519,8 @@ var DIGITALS = [
       {src:'images/digitals/cb-olive-martini-c.jpg', alt:'Sample coloring page: The Olive Martini scene'},
       {src:'images/digitals/cb-heels-c.jpg', alt:'Sample coloring page: a pair of statement heels'},
       {src:'images/digitals/cb-handbag-c.jpg', alt:'Sample coloring page: a handbag with an olive martini'},
-      {src:'images/digitals/cb-margarita-c.jpg', alt:'Sample coloring page: The Margarita scene'},
       {src:'images/digitals/cb-maitai-c.jpg', alt:'Sample coloring page: The Mai Tai scene'},
+      {src:'images/digitals/cb-margarita-c.jpg', alt:'Sample coloring page: The Margarita scene'},
       {src:'images/digitals/cb-b1-c.jpg', alt:'Blurred coloring page from the book', locked:true},
       {src:'images/digitals/cb-b2-c.jpg', alt:'Blurred coloring page from the book', locked:true}
     ],
