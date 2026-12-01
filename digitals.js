@@ -748,6 +748,7 @@ var DIGITALS = [
   ,{
     slug: 'coloring-book-both-editions',
     flow: true, flowFrom: 'From $12.99', /* the Locker Room: pick a book, then pick a copy */
+    editionTabs: ['coloring-book', 'coloring-book-edition-002'], /* tabs on the page to preview each book on its own */
     seriesBlock: {
       numbered: false, two: true,
       eyebrow: 'Two books',

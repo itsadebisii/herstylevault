@@ -1969,3 +1969,11 @@ html.cmpm-open{overflow:hidden;}
 .dg-media .peek-lock-box .btn{padding:.8rem 1.3rem;font-size:14px;}
 .vdm-lock{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:80%;padding:1rem 1rem 1.05rem;font:500 14px/1.35 var(--font-body);color:var(--ink);background:rgba(250,249,246,.95);border:1.5px solid #8B1226;border-radius:18px;box-shadow:0 16px 28px -16px rgba(60,35,25,.6);z-index:3;}
 .vdm-lock b{display:block;margin-bottom:.15rem;font:600 22px/1.1 var(--font-display);color:#8B1226;}
+
+/* Locker Room page: tabs to preview each coloring book on its own */
+.ed-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 1.4rem;}
+.ed-tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1.5px solid #D9D2C8;border-radius:14px;background:#fff;color:#181716;font:600 14px var(--font-body);cursor:pointer;text-align:center;line-height:1.25;}
+.ed-tab i{font-style:normal;font-weight:500;font-size:12px;color:#7A1321;}
+.ed-tab.on{border-color:#7A1321;background:#7A1321;color:#FAF9F6;}.ed-tab.on i{color:#F6EAE7;}
+.ed-tab:focus-visible{outline:2px solid #7A1321;outline-offset:2px;}
+@media (max-width:560px){.ed-tab{font-size:12.5px;padding:9px 4px;}.ed-tab i{font-size:11px;}}
