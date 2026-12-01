@@ -611,11 +611,11 @@ var DIGITALS = [
         meta: 'Printed and shipped to you'
       },
       {
-        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $10"], label: 'Digital + Paper', name: 'Coloring Book: Fashion & Cocktails, Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
+        key: 'bundle', peek: ["Instant PDF to start today", "Softcover shipped to you", "Saves you $9.99"], label: 'Digital + Paper', name: 'Coloring Book: Fashion & Cocktails, Digital + Paper Copy', badge: 'Best value', price: '$34.99', priceNote: 'free US shipping',
         coverImage: 'images/digitals/coloring-book-bundle-v2.jpg', coverName: 'Digital PDF and softcover',
         status: 'coming-soon', soonNote: 'Coming soon',
         headline: 'Start coloring today, <em>and get the book in the mail</em>',
-        lead: 'Get the digital PDF to start coloring right away, plus the softcover paper copy shipped to your door. You save $10 compared with buying both.',
+        lead: 'Get the digital PDF to start coloring right away, plus the softcover paper copy shipped to your door. You save $9.99 compared with buying both.',
         includes: [
           'The digital PDF, ready to use as soon as you check out',
           'The softcover paper copy, printed and shipped to you',
@@ -630,7 +630,7 @@ var DIGITALS = [
         faqs: [
           ['When can I order the bundle?', 'Soon. Email me and I will let you know the moment it is ready.'],
           ['Do I get the PDF right away?', 'Yes. The digital PDF is ready as soon as you check out. The paper copy ships separately.'],
-          ['How much do I save?', 'The bundle is $34.99. Buying the digital PDF ($14.99) and the paper copy ($29.99) separately is $44.98, so you save about $10.'],
+          ['How much do I save?', 'The bundle is $34.99. Buying the digital PDF ($14.99) and the paper copy ($29.99) separately is $44.98, so you save $9.99.'],
           ['Is it only for personal use?', 'Yes. It is for personal use only, not for resale, reproduction or distribution.']
         ],
         cta: { label: 'Coming Soon', href: 'STRIPE_LINK_HERE' },
@@ -840,6 +840,8 @@ var DIGITAL_CATEGORIES = {
   windown: { label: 'Wind Down',     eyebrow: 'Wind Down' }
 };
 /* each product has its own page (digital-<slug>.html) so it can be found and shared; run scripts/build_product_pages.js after editing this file */
+/* "Sample page from Fashion & Cocktails, Edition 001: ..." becomes "Edition 001 · Fashion & Cocktails", the label on a preview page */
+function digitalBookTag(alt){ var m = /^Sample page from (.+?), (Edition \d+)/.exec(String(alt || '')); return m ? m[2] + ' \u00b7 ' + m[1] : ''; }
 function digitalUrl(p){ return 'digital-' + p.slug + '.html'; }
 function digitalCat(p){ return DIGITAL_CATEGORIES[p.category] || { label: 'Digital', eyebrow: 'Digital' }; }
 function digitalSoon(p){ return p.status === 'coming-soon' || !!(p.cta && /STRIPE_LINK_HERE/.test(p.cta.href || '')); }
@@ -991,7 +993,7 @@ function vdmOpen(p, from, optKey, back){
     Array.prototype.forEach.call(q('#vdmTabs').children, function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
     slides = [{ html: digitalCover(v) }].concat((v.previews || []).map(function(x){ return { img: x.src, alt: x.alt || '', locked: !!x.locked }; }));
     q('#vdmStage').innerHTML = slides.map(function(sl, k){
-      return '<div class="vdm-slide' + (sl.img && !/detox-app-|detox-how-to-buy/.test(sl.img) ? ' wm' : '') + '"' + (k ? ' hidden' : '') + '>' + (sl.html || ('<img src="' + digitalAttr(sl.img) + '" alt="' + digitalAttr(sl.alt) + '" loading="lazy">')) + (sl.locked ? '<span class="vdm-lock"><b>Preview only</b>The full page unlocks after you buy</span>' : '') + '</div>';
+      return '<div class="vdm-slide' + (sl.img && !/detox-app-|detox-how-to-buy/.test(sl.img) ? ' wm' : '') + '"' + (k ? ' hidden' : '') + '>' + (sl.html || ('<img src="' + digitalAttr(sl.img) + '" alt="' + digitalAttr(sl.alt) + '" loading="lazy">')) + ((sl.img && p.slug === 'coloring-book-both-editions' && digitalBookTag(sl.alt)) ? '<span class="dg-booktag">' + digitalAttr(digitalBookTag(sl.alt)) + '</span>' : '') + (sl.locked ? '<span class="vdm-lock"><b>Preview only</b>The full page unlocks after you buy</span>' : '') + '</div>';
     }).join('');
     var bullets = (v.peek || v.includes || []).slice(0, 4).map(function(t){ return '<li>' + digitalAttr(t) + '</li>'; }).join('');
     var buy;

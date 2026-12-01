@@ -1977,3 +1977,6 @@ html.cmpm-open{overflow:hidden;}
 .ed-tab.on{border-color:#7A1321;background:#7A1321;color:#FAF9F6;}.ed-tab.on i{color:#F6EAE7;}
 .ed-tab:focus-visible{outline:2px solid #7A1321;outline-offset:2px;}
 @media (max-width:560px){.ed-tab{font-size:12.5px;padding:9px 4px;}.ed-tab i{font-size:11px;}}
+
+/* label on each Locker Room sample page: which coloring book it is from */
+.dg-booktag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(122,19,33,.94);color:#FAF9F6;font:600 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;max-width:calc(100% - 20px);}
