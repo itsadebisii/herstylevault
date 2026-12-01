@@ -550,7 +550,7 @@
     var x = pool[idx % pool.length];
     var hex = color && color.h, cn = color && color.n ? color.n : color, cw = hex ? basicColor(hex) : String(cn || '').toLowerCase();
     var q = (x.mode === 'bag' ? cw + ' leather handbag' : x.mode === 'denim' ? cw + ' denim jacket' : kind === 'jeans' ? 'dark wash straight leg jeans' : shopQuery(name, cn, hex)).trim() + ' women';
-    var url = x.url + encodeURIComponent(q).replace(/%20/g, '+');
+    var url = storeSearch(x.url, q);
     return '<a class="hx-sl" href="' + E(url) + '" target="_blank" rel="noopener" data-href="' + E(url) + '">' + E(x.name) + '</a>';
   }
   function ruleStrings(r) {
@@ -563,6 +563,14 @@
   }
   var GOAL_TXT = { event: 'a wedding or special event', job: 'a new job or interview', change: 'a big life change', trip: 'a trip or vacation' };
   var GOAL_SEARCH = { event: 'wedding guest outfits', job: 'interview outfits', change: 'new chapter outfits', trip: 'vacation outfits' };
+  /* Every store link is a Google search limited to that store's own site. Retailer search pages are often empty on a phone or for a very specific search, but Google always shows the store's matching pieces. */
+  function storeSearch(base, q) {
+    var enc = function (s) { return encodeURIComponent(s).replace(/%20/g, '+'); };
+    if (/^https:\/\/www\.google\.com\/search\?q=/.test(base)) return base + enc(q);
+    var h = ''; try { h = new URL(base).hostname.replace(/^www\./, ''); } catch (e) {}
+    return h ? 'https://www.google.com/search?q=' + enc(q + ' site:' + h) : base + enc(q);
+  }
+  window.hsvStoreSearch = storeSearch;
   function pinUrl(q) { return 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent('trending ' + q + (/\bwomen\b/i.test(q) ? '' : ' for women')); }
   var VIBEW = { feminine: 'feminine', luxury: 'elevated', sleek: 'sleek', tailored: 'tailored', casual: 'casual chic', bold: 'statement', classic: 'classic', sporty: 'athleisure', alt: 'dark romantic' };
   function vibeWord(r) { return (r.persona && VIBEW[r.persona.vibe]) || ''; }
@@ -634,7 +642,7 @@
       var link = shopLink(r, p.n.replace(/ for (work|dates)$/, '').replace(/^Dark /, ''), p.c, p.kind || '', i);
       return '<div class="hx-cp">' + (p.start ? '<em>Start here</em>' : '') + G(p.k, p.c.h) + '<h6>' + E(p.n) + '</h6><small>' + E(p.c.n) + '</small>' + (link ? '<div class="hx-sls">' + link + '</div>' : '') + '</div>';
     }).join('');
-    var sec = (L.shopHabits || []).some(function (x) { return x === 'secondhand' || x === 'resale'; }) && r.stores && r.stores.secondhand ? '<div class="hx-box" style="margin-top:10px"><h6>You shop secondhand, so look here too</h6><p>' + r.stores.secondhand.map(function (x, i) { var q = (i === 2 ? basicColor(pcs[i * 4].c.h) + ' leather handbag' : shopQuery(pcs[i * 4].n.replace(/ for (work|dates)$/, ''), pcs[i * 4].c.n, pcs[i * 4].c.h)) + ' women'; var u = x.url + encodeURIComponent(q).replace(/%20/g, '+'); return '<a class="hx-sl" href="' + E(u) + '" target="_blank" rel="noopener" data-href="' + E(u) + '">' + E(x.name) + '</a>'; }).join(' ') + '</p></div>' : '';
+    var sec = (L.shopHabits || []).some(function (x) { return x === 'secondhand' || x === 'resale'; }) && r.stores && r.stores.secondhand ? '<div class="hx-box" style="margin-top:10px"><h6>You shop secondhand, so look here too</h6><p>' + r.stores.secondhand.map(function (x, i) { var q = (i === 2 ? basicColor(pcs[i * 4].c.h) + ' leather handbag' : shopQuery(pcs[i * 4].n.replace(/ for (work|dates)$/, ''), pcs[i * 4].c.n, pcs[i * 4].c.h)) + ' women'; var u = storeSearch(x.url, q); return '<a class="hx-sl" href="' + E(u) + '" target="_blank" rel="noopener" data-href="' + E(u) + '">' + E(x.name) + '</a>'; }).join(' ') + '</p></div>' : '';
     var sub = '12 pieces to buy first, in your colors and for your ' + E(shapeName(r)) + ' shape' + (L.dressCode === 'formal' ? ', with a formal work wardrobe in mind' : '') + '. Budget per piece: ' + E((r.shopTier && r.shopTier.label) || 'Mid-range ($75–$200)') + '.';
     return { key: 'capsule', label: 'Starter Capsule', html: '<div class="hx-page">' + head('Your starter <em>capsule</em>', sub) + '<div class="hx-cap4">' + tiles + '</div>' + sec + bestDarks(r) + '<div class="hx-tip" style="margin-top:12px">Every piece should work with at least three others. Buy the Start here pieces first, then fill in the rest over a few months.</div></div>' };
   }
