@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=e1c352a1">
+<link rel="stylesheet" href="theme.css?v=08ddb633">
 <link rel="preload" as="image" href="images/digitals/coloring-both-cover-v3.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Coloring Books: Locker Room","description":"The Locker Room is the HerStyleVault coloring book collection. Edition 001, Fashion & Cocktails, pairs classic drinks with fashion illustrations. Edition 002, Wherever She’s Going, puts every look on three women. Get both in one order, as instant PDFs or as hardcovers shipped to you.","image":["https://herstylevault.com/images/digitals/coloring-series-cover-v3.jpg"],"brand":{"@type":"Brand","name":"HerStyleVault"},"url":"https://herstylevault.com/digital-coloring-book-both-editions.html","category":"windown","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"27.98","highPrice":"87.98","offerCount":2,"offers":[{"@type":"Offer","name":"The Coloring Books: Locker Room, Editions 001 + 002, Digital PDFs","price":"27.98","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book-both-editions.html","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}},{"@type":"Offer","name":"The Coloring Books: Locker Room, Editions 001 + 002, Hard Copies","price":"87.98","priceCurrency":"USD","url":"https://herstylevault.com/digital-coloring-book-both-editions.html","availability":"https://schema.org/PreOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"HerStyleVault"}}]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://herstylevault.com/"},{"@type":"ListItem","position":2,"name":"Vault Digitals","item":"https://herstylevault.com/vault-digitals.html"},{"@type":"ListItem","position":3,"name":"The Coloring Books: Locker Room","item":"https://herstylevault.com/digital-coloring-book-both-editions.html"}]}</script>
@@ -28,10 +28,10 @@
 <script src="site.js?v=c250fb24"></script>
 <script src="tiers.js"></script>
 <script>window.HSV_SLUG = "coloring-book-both-editions";</script>
-<script src="digitals.js?v=353a55f7"></script>
+<script src="digitals.js?v=9e6562ec"></script>
 <script>
 (function(){
-  var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false, toPics = false;
+  var main = document.getElementById('digitalMain'), optIdx = null, keepScroll = false, toPics = false, edIdx = 0;
   function list(a){ return a && a.length ? a : null; }
   var plain = function(t){ return String(t || '').replace(/<[^>]*>/g, ''); };
   function render(){
@@ -49,6 +49,12 @@
     var opts = list(p.options), oi = opts ? (p.pick && optIdx < 0 ? -1 : Math.min(optIdx, opts.length - 1)) : 0, o = (opts && oi > -1) ? opts[oi] : {};
     var none = !!(p.pick && oi < 0);
     var view = digitalView(p, oi);
+    /* the Locker Room page: tabs to look at each book on its own (its cover, sample pages and words), then buy */
+    var eds = p.editionTabs ? p.editionTabs.map(function(sl){ return vdmFindDigital(sl); }).filter(Boolean) : null; if (eds && !eds.length) eds = null;
+    var ed = (eds && edIdx > 0 && edIdx <= eds.length) ? eds[edIdx - 1] : null;
+    var iv = ed ? digitalView(ed, 0) : view;
+    var edLabels = {}; ((typeof DIGITAL_CHOOSERS !== 'undefined' && DIGITAL_CHOOSERS[p.slug] || {}).groups || []).forEach(function(g){ edLabels[g.slug] = g; });
+    var edBar = eds ? '<div class="ed-tabs" role="group" aria-label="Preview each book">' + ['both'].concat(eds).map(function(x, k){ var g = k ? edLabels[x.slug] : edLabels[p.slug]; return '<button type="button" class="ed-tab' + (k === edIdx ? ' on' : '') + '" data-ed="' + k + '" aria-pressed="' + (k === edIdx) + '"><b>' + (g ? g.label : plain(x.name)) + '</b><i>' + (g ? g.title : '') + '</i></button>'; }).join('') + '</div>' : '';
     var cat = digitalCat(p), soon = !none && digitalSoon(view), cta = view.cta || { label: 'Get ' + p.name, href: 'vault-digitals.html' };
     if (!window.HSV_SLUG) { /* the built product pages already carry their own title and description */
     document.title = p.name + ' | HerStyleVault';
@@ -58,7 +64,9 @@
     }
     var others = listedDigitals().filter(function(d){ return d !== p; });
     var assure = (view.meta || 'Instant delivery · One-time payment').split(' · ');
-    var buy = p.flow
+    var buy = ed
+      ? '<button type="button" class="btn btn-primary" data-vd-choose="' + ed.slug + '" aria-haspopup="dialog">Choose Your Copy</button> <button type="button" class="btn btn-secondary" data-vd-choose="' + p.slug + '" aria-haspopup="dialog">See all books</button><p class="meta">Pick your copy. Printed copies are coming soon.</p>'
+      : p.flow
       ? '<button type="button" class="btn btn-primary" data-vd-choose="' + p.slug + '" aria-haspopup="dialog">' + (p.buyLabel || 'Choose Your Book') + '</button><p class="meta">Pick a book, then choose your copy.</p>'
       : none
       ? '<p class="dg-pickhint">Choose a report above to see what\u2019s inside, the sample pages and the price.</p>'
@@ -67,7 +75,7 @@
       : '<a class="btn btn-primary" href="' + cta.href + '">' + cta.label + '</a><ul class="dg-assure">' + assure.map(function(m){ return '<li>' + m + '</li>'; }).join('') + '</ul>';
 
     /* flipper slides: cover first, then any sneak-peek pages */
-    var slides = [{ html: digitalCover(view, true) }].concat((view.previews || []).map(function(v){ return { img: v.src, alt: v.alt || '', locked: !!v.locked }; }));
+    var slides = [{ html: digitalCover(iv, true) }].concat((iv.previews || []).map(function(v){ return { img: v.src, alt: v.alt || '', locked: !!v.locked }; }));
     var multi = slides.length > 1;
     var media = '<div class="dg-media"><div class="dg-stage" id="dgStage">' + slides.map(function(s,i){
         return '<div class="dg-slide-wrap' + (s.img && !/detox-app-|detox-how-to-buy/.test(s.img) ? ' wm' : '') + '" data-i="' + i + '"' + (i ? ' hidden' : '') + ' style="height:100%;">' + (s.html || ('<img class="dg-slide" src="' + s.img + '" alt="' + digitalAttr(s.alt) + '"' + (i ? ' loading="lazy"' : '') + '>')) + '</div>';
@@ -77,23 +85,23 @@
 
     function item(title, body, open){ return '<div class="acc-item' + (open ? ' open' : '') + '"><div class="acc-q" data-acc-toggle>' + title + '<span class="acc-icon">+</span></div><div class="acc-a">' + body + '</div></div>'; }
     var acc = [];
-    if (list(view.includes)) acc.push(item('What\u2019s Inside', '<ul class="dg-list">' + view.includes.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul>'));
-    if (list(view.steps)) acc.push(item('How It Works', '<ol class="dg-ol">' + view.steps.map(function(s){ return '<li><b>' + s[0] + '.</b> ' + s[1] + '</li>'; }).join('') + '</ol>'));
+    if (list(iv.includes)) acc.push(item('What\u2019s Inside', '<ul class="dg-list">' + iv.includes.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul>'));
+    if (list(iv.steps)) acc.push(item('How It Works', '<ol class="dg-ol">' + iv.steps.map(function(s){ return '<li><b>' + s[0] + '.</b> ' + s[1] + '</li>'; }).join('') + '</ol>'));
     if (list(view.trust)) acc.push(item('Why It\u2019s Different', view.trust.map(function(t){ return '<p><b>' + t[0] + '.</b> ' + t[1] + '</p>'; }).join('')));
     if (p.series) acc.push(item('How the Series Fits Together', '<img src="' + p.series.img + '" alt="' + p.series.alt + '" loading="lazy" style="width:100%;max-width:440px;border-radius:12px;border:1px solid rgba(0,0,0,.08);display:block;margin:.2rem 0 .9rem"><p style="margin:0"><a href="' + p.series.pdf + '" download>Download the 1-page overview (PDF)</a></p>'));
-    if (list(view.faqs)) acc.push(item('FAQs', view.faqs.map(function(f){ return '<div class="dg-qa"><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
+    if (list(iv.faqs)) acc.push(item('FAQs', iv.faqs.map(function(f){ return '<div class="dg-qa"><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
 
     /* the small label above the title and the keyword line under it can be the same words: show it once */
-    var kwName = view.seoName || p.seoName || plain(p.name), eyeText = p.eyebrow || cat.eyebrow;
+    var kwName = ed ? (ed.seoName || plain(ed.name)) : (view.seoName || p.seoName || plain(p.name)), eyeText = (ed && ed.eyebrow) || p.eyebrow || cat.eyebrow;
     var sameWords = function(a, b){ var n = function(x){ return plain(String(x)).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim(); }; return n(a) === n(b); };
     var eyebrowHtml = sameWords(eyeText, kwName) ? '' : '<p class="eyebrow">' + eyeText + '</p>';
     var h = '<section class="band wrap" style="padding-bottom:clamp(2rem,4vw,3rem);"><p class="crumb"><a href="vault-digitals.html">Vault Digitals</a> / ' + plain(p.name) + '</p>' +
       (opts && opts.length > 1 && !p.flow ? '<div class="dg-tabs" role="group" aria-label="Switch version">' + opts.map(function(x,k){ return '<button type="button" class="dg-tab' + (k === oi ? ' on' : '') + '" data-oi="' + k + '" aria-pressed="' + (k === oi) + '">' + x.label + (x.price ? '<i>' + x.price + '</i>' : '') + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="dg-hero">' + media +
-      '<div class="dg-info">' + eyebrowHtml + '<h1 class="page-title"><span class="h1-kw">' + kwName + '</span>' + (view.headline || p.name) + '</h1>' +
-      (view.lead ? '<p class="sub" style="margin-bottom:1rem;">' + view.lead + '</p>' : '') +
+      edBar + '<div class="dg-hero">' + media +
+      '<div class="dg-info">' + eyebrowHtml + '<h1 class="page-title"><span class="h1-kw">' + kwName + '</span>' + (iv.headline || p.name) + '</h1>' +
+      (iv.lead ? '<p class="sub" style="margin-bottom:1rem;">' + iv.lead + '</p>' : '') +
       (opts && !p.flow ? '<div class="dg-opts" role="group" aria-label="Choose your version">' + opts.map(function(x,k){ return '<button type="button" class="dg-opt' + (k === oi ? ' on' : '') + '" data-oi="' + k + '" aria-pressed="' + (k === oi) + '"><b>' + x.label + '</b>' + (x.badge ? '<span>' + x.badge + '</span>' : '') + (x.price ? '<i>' + x.price + '</i>' : '') + (x.blurb ? '<small>' + x.blurb + '</small>' : '') + '</button>'; }).join('') + '</div>' : '') +
-      (none ? '' : p.flow ? '<div class="dg-price"><span class="price">' + p.flowFrom + '</span></div>' : view.price ? '<div class="dg-price"><span class="price">' + view.price + '</span>' + (view.priceNote ? '<span class="meta" style="margin:0;">' + view.priceNote + '</span>' : '') + '</div>' : '<p class="dg-soon">' + (view.soonNote || 'Coming soon.') + '</p>') + buy + (none ? '' : '<p class="dg-license" style="font-size:12px;color:var(--ink-soft);margin:.8rem 0 0;">For personal use only. Please don\u2019t share or resell. See the <a href="policies.html#digital-products">digital product terms</a>.' + (view.finePrint ? ' ' + view.finePrint : '') + '</p>') +
+      (none ? '' : p.flow ? '<div class="dg-price"><span class="price">' + (ed ? vdmFromPrice(ed) : p.flowFrom) + '</span></div>' : view.price ? '<div class="dg-price"><span class="price">' + view.price + '</span>' + (view.priceNote ? '<span class="meta" style="margin:0;">' + view.priceNote + '</span>' : '') + '</div>' : '<p class="dg-soon">' + (view.soonNote || 'Coming soon.') + '</p>') + buy + (none ? '' : '<p class="dg-license" style="font-size:12px;color:var(--ink-soft);margin:.8rem 0 0;">For personal use only. Please don\u2019t share or resell. See the <a href="policies.html#digital-products">digital product terms</a>.' + (view.finePrint ? ' ' + view.finePrint : '') + '</p>') +
       (acc.length ? '<div class="dg-acc">' + acc.join('') + '</div>' : '') + '</div></div></section>';
     if (p.seriesBlock) { /* the series laid out in order, with what each piece is, its price, and the Full Reveal note */
       var sb = p.seriesBlock, byKey = {}; (p.options || []).forEach(function(x){ byKey[x.key] = x; });
@@ -114,8 +122,8 @@
     main.innerHTML = h;
 
     if (multi) (function(){
-      var i = 0, wraps = main.querySelectorAll('.dg-slide-wrap'), lock = document.getElementById('dgLock'), cnt = document.getElementById('dgCount'), stage = document.getElementById('dgStage');
-      function show(n){ i = Math.max(0, Math.min(slides.length - 1, n)); Array.prototype.forEach.call(wraps, function(w,k){ w.hidden = k !== i; }); lock.hidden = !slides[i].locked; cnt.textContent = (i + 1) + ' / ' + slides.length; document.getElementById('dgPrev').disabled = i === 0; document.getElementById('dgNext').disabled = i === slides.length - 1; }
+      var i = 0, wraps = main.querySelectorAll('.dg-slide-wrap'), lock = document.getElementById('dgLock'), cnt = document.getElementById('dgCount'), stage = document.getElementById('dgStage'), cap = main.querySelector('.dg-cap'), cap0 = cap ? cap.textContent : '';
+      function show(n){ i = Math.max(0, Math.min(slides.length - 1, n)); Array.prototype.forEach.call(wraps, function(w,k){ w.hidden = k !== i; }); lock.hidden = !slides[i].locked; cnt.textContent = (i + 1) + ' / ' + slides.length; if (cap && p.editionTabs) cap.textContent = slides[i].alt || cap0; /* on the Locker Room page, say which book each sample page is from */ document.getElementById('dgPrev').disabled = i === 0; document.getElementById('dgNext').disabled = i === slides.length - 1; }
       document.getElementById('dgPrev').addEventListener('click', function(){ show(i - 1); });
       document.getElementById('dgNext').addEventListener('click', function(){ show(i + 1); });
       var x0 = null;
@@ -131,6 +139,7 @@
         var w = Math.max(18, cw / sw * 100), x = row.scrollLeft / (sw - cw) * (100 - w); th.style.width = w + '%'; th.style.left = x + '%'; }
       row.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); setTimeout(upd, 400);
     });
+    Array.prototype.forEach.call(main.querySelectorAll('.ed-tab'), function(b){ b.addEventListener('click', function(){ edIdx = +b.getAttribute('data-ed'); keepScroll = true; render(); }); });
     if (window.initAccordions) initAccordions('.acc-item');
     Array.prototype.forEach.call(main.querySelectorAll('.dg-opt, .dg-tab'), function(b){ b.addEventListener('click', function(){ optIdx = +b.getAttribute('data-oi'); keepScroll = true; toPics = b.classList.contains('dg-tab'); if (p.pick && p.options[optIdx] && history.replaceState) { try { history.replaceState(null, '', location.pathname + '?opt=' + p.options[optIdx].key); } catch (e) {} } render(); }); });
     if (window.digitalMore) digitalMore(main);
