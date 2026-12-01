@@ -11,7 +11,7 @@
 <script src="tiers.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="report-extra.js?v=ea0ac819"></script>
+<script src="report-extra.js?v=3d7a6dfd"></script>
 <style>
 :root{--bg:#FAF9F6;--surface:#EFECE6;--ink:#181716;--ink-soft:#6B6862;--line:#DCD8D0;--accent:#7A1321;--accent-deep:#4E0B14;--accent-ink:#FAF9F6;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Plus Jakarta Sans',-apple-system,'Segoe UI',sans-serif;}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -342,6 +342,8 @@ function shopChips(r){
     const kws=String(r.shopKeywords||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,6),sig=r.signature.slice(0,5);
     links=kws.map((k,i)=>{const q=sig[i%sig.length].n+' '+k;return{q,store:'Nordstrom',url:'https://www.nordstrom.com/sr?keyword='+encodeURIComponent(q)};});
   }
+  /* reports saved before this change still hold direct store searches: send those through the same store-limited Google search */
+  links=links.map(l=>{let u=l.url;try{if(window.hsvStoreSearch&&!/^https:\/\/www\.google\.com\/search/.test(u)){u=window.hsvStoreSearch(new URL(u).origin+'/',String(l.q||'')+' women');}}catch(e){}return Object.assign({},l,{url:u});});
   return '<div class="pdf-chips">'+links.map(l=>'<a class="pdf-chip" data-href="'+esc(l.url)+'" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.q)+' <span class="pdf-chip-store">at '+esc(l.store)+'</span></a>').join('')+'</div>';
 }
 /* ---- Tight layout: sections are measured and packed onto as few pages as fit, so no page is left half empty ---- */
@@ -505,6 +507,27 @@ async function renderReport(r){
   fetch('/.netlify/functions/send-report?health=1').then(r=>r.json()).then(j=>{if(!(j&&j.ok))useDownload();}).catch(()=>useDownload());
   function useDownload(){if(eb2){eb2.textContent='Get my PDF';eb2.onclick=()=>downloadPdf(eb2);}eb.textContent='Get my PDF';eb.onclick=()=>downloadPdf(eb);const rh=document.getElementById('report-hint');if(rh)rh.innerHTML='Your report is ready, and it is yours to keep. '+(REPORT_SAVED?'For your own copy, tap ':'We do not store it, so tap ')+'<b>Get my PDF</b> in the top right corner now to save a copy.'+((REPORT&&REPORT.__pkg)?'':' Thinking of booking a session? Keep this PDF so you can share it at your consultation.');}
 }
+/* html2canvas ignores object-fit, so a tall clothing picture in a short box got stretched (it showed most on phones).
+   Before the pages are photographed, give every "contain" picture its true shape and keep its slot the same size with padding. */
+async function fitContainImages(root){
+  const imgs=[...root.querySelectorAll('img')];
+  await Promise.all(imgs.map(im=>(im.complete&&im.naturalWidth)?0:new Promise(res=>{im.onload=im.onerror=res;setTimeout(res,3000);})));
+  imgs.forEach(im=>{
+    try{
+      const cs=getComputedStyle(im);if(cs.objectFit!=='contain')return;
+      const nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh)return;
+      const r=im.getBoundingClientRect(),f=k=>parseFloat(cs[k])||0;
+      const bw=r.width-f('borderLeftWidth')-f('borderRightWidth')-f('paddingLeft')-f('paddingRight');
+      const bh=r.height-f('borderTopWidth')-f('borderBottomWidth')-f('paddingTop')-f('paddingBottom');
+      if(bw<=0||bh<=0)return;
+      const s=Math.min(bw/nw,bh/nh),w=nw*s,h=nh*s;
+      if(Math.abs(w-bw)<0.5&&Math.abs(h-bh)<0.5)return;
+      im.style.boxSizing='content-box';im.style.maxWidth='none';im.style.maxHeight='none';
+      im.style.width=w+'px';im.style.height=h+'px';
+      im.style.padding=((bh-h)/2)+'px '+((bw-w)/2)+'px';
+    }catch(e){}
+  });
+}
 /* opt.scale and opt.q make a smaller copy (used for the emailed PDF, which has to stay under the server's upload limit) */
 async function buildPdf(opt){
   opt=opt||{};
@@ -513,6 +536,7 @@ async function buildPdf(opt){
     root.innerHTML=buildPages(REPORT).join('');
     await new Promise(r=>setTimeout(r,80));
     await loadFonts();
+    await fitContainImages(root);
     const els=root.querySelectorAll('.pdf-page');const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({unit:'px',format:[816,1056],compress:true});
     pdf.setProperties({title:tierName(REPORT),subject:'Your personalized color and body style report',author:'HerStyleVault',creator:'HerStyleVault'});

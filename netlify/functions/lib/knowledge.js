@@ -47,7 +47,7 @@ function colorSignals(a){
     jewelry:{gold:['warm','gold jewelry looks best on you'],silver:['cool','silver jewelry looks best on you'],both:['neutral','both gold and silver look good on you'],rosegold:['neutral','rose gold jewelry looks best on you']},
     wash:{cool:['warm','cool tones wash you out'],pale:['warm','very pale, icy colors wash you out'],warm:['cool','warm tones wash you out']},
     comp:{warm:['warm','your compliments come in warm colors'],cool:['cool','your compliments come in cool colors'],neutral:['neutral','your compliments come in soft neutrals']},
-    sun:{tan:['warm','you tan easily rather than burn'],burn:['cool','you burn rather than tan'],both:['neutral','you tan and then burn']},
+    sun:{tan:['warm','you tan easily rather than burn'],burn:['cool','you burn rather than tan'],both:['neutral','you tan and then burn'],burnTan:['neutral','you burn at first and then tan']},
     veins:{green:['warm','your veins read green'],blue:['cool','your veins read blue or purple'],both:['neutral','your veins are a mix of blue and green']}
   };
   const out=[];
@@ -811,6 +811,13 @@ const SHOP_TIERS = {
 };
 function shopTier(a){ return SHOP_TIERS[a && a.budget] || SHOP_TIERS.mid; }
 function isMatureAge(a){ return !!a && (a.ageBracket === '35-44' || a.ageBracket === '45+'); }
+/* Every store link is a Google search limited to that store's own site. Retailer search pages are often empty on a phone or for a very specific search, but Google always shows the store's matching pieces. */
+function storeSearchUrl(base, q){
+  const enc = s => encodeURIComponent(s).replace(/%20/g, '+');
+  if (/^https:\/\/www\.google\.com\/search\?q=/.test(base)) return base + enc(q);
+  let host = ''; try { host = new URL(base).hostname.replace(/^www\./, ''); } catch (e) {}
+  return host ? 'https://www.google.com/search?q=' + enc(q + ' site:' + host) : base + enc(q);
+}
 function buildShopLinks(a, signature, keywords, neutrals, shapeKey){
   const age = STORE_DIR[a && a.ageBracket] ? a.ageBracket : '25-34';
   const stores = storeKeysFor(a).map(k => S[k]);
@@ -837,7 +844,7 @@ function buildShopLinks(a, signature, keywords, neutrals, shapeKey){
     const q0 = (colors[i] + ' ' + k).trim();
     const st = stores[(offset + i) % stores.length];
     const q = st[2] ? st[2](q0, colors[i]) : q0;
-    return { q, store: st[0], url: st[1] + encodeURIComponent(q + ' women').replace(/%20/g, '+') };
+    return { q, store: st[0], url: storeSearchUrl(st[1], q + ' women') };
   });
 }
 
