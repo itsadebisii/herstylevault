@@ -11,43 +11,167 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css?v=534a33f9">
 <style>
-/* Stylist Wars page. The game lives in stylist-wars-app.html and sits in this frame. */
-.sw-page{padding-block:clamp(1.2rem,3vw,2.2rem) clamp(2.4rem,6vw,4rem);}
-.sw-frame{position:relative;margin:0 auto;max-width:1140px;border-radius:26px;overflow:hidden;background:#F7F2E9;border:1px solid rgba(139,18,38,.25);box-shadow:0 22px 40px -28px rgba(78,11,20,.6),0 0 0 6px #fff,0 0 0 7px rgba(201,162,74,.55)}
-.sw-frame iframe{display:block;width:100%;border:0;height:clamp(560px,calc(100dvh - 130px),860px)}
-.sw-frame.soon iframe{height:1200px}
-.sw-note{max-width:1140px;margin:1.4rem auto 0;text-align:center;font-size:13px;color:var(--ink-soft)}
-@media (max-width:640px){.sw-frame{border-radius:20px}}
+/* Stylist Wars. Same look as Her Style Suite: pink polka-dot wall, scalloped plates, plaque labels. */
+.sw-hero{max-width:980px}
+.sw-duel{position:relative;display:flex;justify-content:center;align-items:center;gap:0;margin:.4rem auto 0}
+.sw-pl{position:relative;width:min(43vw,300px);aspect-ratio:900/1125;filter:drop-shadow(0 16px 14px rgba(90,30,30,.28));flex:none}
+.sw-plate{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sw-art{position:absolute;left:9%;top:7.5%;width:82%;height:85%;object-fit:cover;border-radius:22px 22px 18px 18px;background:#fff}
+.sw-duel .sw-pl:first-child{transform:rotate(-4deg);margin-right:-4vw}
+.sw-duel .sw-pl:last-child{transform:rotate(4deg);margin-left:-4vw}
+.sw-vs{position:absolute;left:50%;top:50%;z-index:3;width:clamp(64px,17vw,96px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-8deg);border-radius:50%;background:#fff;border:3px solid #8B1226;box-shadow:0 8px 14px -6px rgba(0,0,0,.4),0 0 0 5px rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font:italic 500 clamp(1.5rem,6vw,2.3rem)/1 var(--font-display);color:#8B1226}
+.sw-lede{max-width:520px;margin:1.4rem auto 1.2rem;font-size:15.5px;line-height:1.6;color:#4a2b27}
+.sw-cta{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto}
+.sw-wrap{max-width:1040px;margin:0 auto}
+.sw-sec{margin:clamp(2.6rem,7vw,4.4rem) auto 0;text-align:center}
+.sw-h{margin:0 0 .5rem;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(2rem,8vw,3rem);line-height:1.05;color:#2A1814;text-transform:none}
+.sw-hs{margin:0 auto 1.6rem;max-width:520px;font-size:14.5px;line-height:1.55;color:#5E3B38}
+.sw-steps{display:grid;grid-template-columns:1fr;gap:14px;text-align:left}
+.sw-card{background:rgba(255,255,255,.72);border:1px solid rgba(139,18,38,.28);border-radius:18px;padding:1.2rem 1.2rem 1.3rem}
+.sw-card .lbk-plaque{font-size:11px;padding:.3rem .8rem .3rem 1rem}
+.sw-card h3{margin:.8rem 0 .3rem;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:1.7rem;line-height:1.05;color:#2A1814}
+.sw-card p{margin:0;font-size:14px;line-height:1.55;color:#4a2b27;max-width:none}
+.sw-theme{display:flex;flex-direction:column;align-items:center;gap:1.6rem;text-align:center;background:rgba(255,255,255,.72);border:1px solid rgba(139,18,38,.28);border-radius:22px;padding:clamp(1.4rem,4vw,2.4rem)}
+.sw-fan{position:relative;display:flex;justify-content:center;padding:.4rem 0 .6rem;min-height:calc(min(29vw,150px)*1.25 + 30px);overflow:hidden}
+.sw-fan .sw-pl{width:min(29vw,150px);margin:0 -.7rem}
+.sw-fan .sw-pl:nth-child(1){transform:rotate(-8deg) translateY(10px)}
+.sw-fan .sw-pl:nth-child(2){transform:translateY(-6px);z-index:2}
+.sw-fan .sw-pl:nth-child(3){transform:rotate(8deg) translateY(10px)}
+.sw-tn{margin:.6rem 0 .5rem;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;color:#8B1226}
+.sw-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:1rem}
+.sw-chip{padding:.45rem .9rem;border-radius:999px;border:1px solid #8B1226;background:rgba(255,255,255,.78);color:#8B1226;font:500 12px var(--font-body);letter-spacing:.06em}
+.sw-tag{display:inline-block;padding:.3rem .8rem;border-radius:999px;background:#fff;border:1px solid rgba(139,18,38,.35);color:#8B1226;font:500 10.5px var(--font-body);letter-spacing:.22em;text-transform:uppercase}
+.sw-road{display:flex;flex-direction:column;align-items:center;gap:0}
+.sw-rnd{width:100%;position:relative;padding-bottom:1.6rem}
+.sw-rnd:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:.2rem;width:1.5px;height:1.2rem;background:#8B1226;opacity:.55}
+.sw-rl{margin:0 auto .8rem;text-align:center;max-width:none;font:500 11px var(--font-body);letter-spacing:.3em;text-transform:uppercase;color:#8B1226}
+.sw-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.9rem .5rem}
+.sw-pl.sm{width:min(21vw,112px);filter:drop-shadow(0 8px 7px rgba(90,30,30,.24))}
+.sw-pl.sm .sw-art{border-radius:10px 10px 8px 8px}
+.sw-row.r8 .sw-pl:nth-child(odd){margin-right:.6rem}
+.sw-row.r4,.sw-row.r2{gap:.9rem .9rem}
+.sw-row.r2 .sw-pl.sm,.sw-row.r4 .sw-pl.sm{width:min(30vw,150px)}
+.sw-crown{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.sw-crown .sw-pl{width:min(62vw,250px)}
+.sw-crown .sw-stick{position:absolute;right:-8%;top:-4%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #8B1226;box-shadow:0 8px 12px -6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;transform:rotate(8deg);z-index:2}
+.sw-crown .sw-stick img{width:68%;height:auto;display:block}
+.sw-feat{display:inline-block;padding:.5rem 1.1rem;border-radius:999px;background:#8B1226;color:#FCF3EE;font:500 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+.sw-samp{margin:1.4rem auto 0;font-size:12px;color:#7A5A56;text-align:center;max-width:none}
+.sw-acc{max-width:720px;margin:0 auto;text-align:left;background:rgba(255,255,255,.72);border:1px solid rgba(139,18,38,.28);border-radius:18px;padding:.3rem 1.2rem}
+.sw-acc .acc-item:last-child{border-bottom:0}
+.sw-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.sw-next div{background:rgba(255,255,255,.72);border:1px solid rgba(139,18,38,.28);border-radius:16px;padding:1rem .9rem;font:italic 500 1.35rem/1.1 var(--font-display);color:#2A1814}
+.sw-next small{display:block;margin-top:.4rem;font:400 12px var(--font-body);font-style:normal;color:#5E3B38}
+.sw-try iframe{display:block;width:100%;height:clamp(560px,calc(100dvh - 130px),820px);border:0;border-radius:18px;background:#F7F2E9}
+.sw-try .sw-card{padding:.7rem}
+@media (min-width:760px){
+  .sw-cta{flex-direction:row;max-width:none;justify-content:center}
+  .sw-steps{grid-template-columns:repeat(4,1fr)}
+  .sw-theme{flex-direction:row;text-align:left;justify-content:space-between;gap:2.4rem}
+  .sw-theme>div:first-child{flex:1 1 0}
+  .sw-theme .sw-chips{justify-content:flex-start}
+  .sw-fan{flex:none;min-width:520px}
+  .sw-fan .sw-pl{width:210px;margin:0 -1.4rem}
+  .sw-fan{overflow:visible}
+  .sw-duel .sw-pl:first-child{margin-right:-2rem}.sw-duel .sw-pl:last-child{margin-left:-2rem}
+  .sw-pl.sm{width:96px}
+  .sw-row.r2 .sw-pl.sm,.sw-row.r4 .sw-pl.sm{width:130px}
+  .sw-crown .sw-pl{width:260px}
+  .sw-next{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
-<body>
+<body class="lbk-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="hcPlate" viewBox="0 0 900 1125"><g fill="#FFFFFF" stroke="#8B1226" stroke-width="6"><circle cx="70" cy="46" r="34"/><circle cx="70" cy="1079" r="34"/><circle cx="122" cy="46" r="34"/><circle cx="122" cy="1079" r="34"/><circle cx="174" cy="46" r="34"/><circle cx="174" cy="1079" r="34"/><circle cx="226" cy="46" r="34"/><circle cx="226" cy="1079" r="34"/><circle cx="278" cy="46" r="34"/><circle cx="278" cy="1079" r="34"/><circle cx="330" cy="46" r="34"/><circle cx="330" cy="1079" r="34"/><circle cx="382" cy="46" r="34"/><circle cx="382" cy="1079" r="34"/><circle cx="434" cy="46" r="34"/><circle cx="434" cy="1079" r="34"/><circle cx="486" cy="46" r="34"/><circle cx="486" cy="1079" r="34"/><circle cx="538" cy="46" r="34"/><circle cx="538" cy="1079" r="34"/><circle cx="590" cy="46" r="34"/><circle cx="590" cy="1079" r="34"/><circle cx="642" cy="46" r="34"/><circle cx="642" cy="1079" r="34"/><circle cx="694" cy="46" r="34"/><circle cx="694" cy="1079" r="34"/><circle cx="746" cy="46" r="34"/><circle cx="746" cy="1079" r="34"/><circle cx="798" cy="46" r="34"/><circle cx="798" cy="1079" r="34"/><circle cx="46" cy="122" r="34"/><circle cx="854" cy="122" r="34"/><circle cx="46" cy="174" r="34"/><circle cx="854" cy="174" r="34"/><circle cx="46" cy="226" r="34"/><circle cx="854" cy="226" r="34"/><circle cx="46" cy="278" r="34"/><circle cx="854" cy="278" r="34"/><circle cx="46" cy="330" r="34"/><circle cx="854" cy="330" r="34"/><circle cx="46" cy="382" r="34"/><circle cx="854" cy="382" r="34"/><circle cx="46" cy="434" r="34"/><circle cx="854" cy="434" r="34"/><circle cx="46" cy="486" r="34"/><circle cx="854" cy="486" r="34"/><circle cx="46" cy="538" r="34"/><circle cx="854" cy="538" r="34"/><circle cx="46" cy="590" r="34"/><circle cx="854" cy="590" r="34"/><circle cx="46" cy="642" r="34"/><circle cx="854" cy="642" r="34"/><circle cx="46" cy="694" r="34"/><circle cx="854" cy="694" r="34"/><circle cx="46" cy="746" r="34"/><circle cx="854" cy="746" r="34"/><circle cx="46" cy="798" r="34"/><circle cx="854" cy="798" r="34"/><circle cx="46" cy="850" r="34"/><circle cx="854" cy="850" r="34"/><circle cx="46" cy="902" r="34"/><circle cx="854" cy="902" r="34"/><circle cx="46" cy="954" r="34"/><circle cx="854" cy="954" r="34"/><circle cx="50" cy="50" r="36"/><circle cx="850" cy="50" r="36"/><circle cx="50" cy="1075" r="36"/><circle cx="850" cy="1075" r="36"/></g><rect x="50" y="50" width="800" height="1025" rx="40" fill="#FFFFFF"/><rect x="74" y="74" width="752" height="977" rx="30" fill="none" stroke="#8B1226" stroke-width="3" opacity=".55"/></symbol></svg>
 <header class="site"><nav><div class="nav-mount"></div></nav></header>
 
 <main>
-<section class="sw-page wrap" data-mode="soon">
-<h1 class="sr-only">Stylist Wars, the monthly styling tournament by HerStyleVault</h1>
-<div class="sw-frame" id="swFrame"><iframe id="swApp" title="Stylist Wars" loading="eager"></iframe></div>
-<p class="sw-note" id="swNote" hidden>Preview of the live page. Entries, votes and the bracket shown here are samples.</p>
+<div class="lbk-wall sw-wall" data-mode="soon">
+<section class="lbk-hero sw-hero" aria-labelledby="swTitle">
+<p class="lbk-eyebrow"><span class="lbk-plaque">Season 01</span><span class="lbk-eyebrow-t">Dress to win.</span></p>
+<h1 class="lbk-title" id="swTitle"><span class="h1-kw">Stylist Wars: the monthly styling tournament by HerStyleVault</span><span aria-hidden="true"><span class="her">Stylist</span> Wars</span></h1>
+<div class="sw-duel"><div class="sw-pl "><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-1.jpg" alt="Sample flat lay, Entry 1" width="660" height="825" loading="lazy"></div><div class="sw-vs" aria-hidden="true">vs</div><div class="sw-pl "><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-2.jpg" alt="Sample flat lay, Entry 2" width="660" height="825" loading="lazy"></div></div>
+<p class="lbk-hand"><span>Coming soon, right after the drop</span></p>
+<p class="sw-lede">Every month, one theme. Build a flat lay from real pieces, pick a cute background, and let the people decide who styled it best.</p>
+<div class="sw-cta"><a class="lbk-btn" href="https://www.instagram.com/herstylevault.official/" target="_blank" rel="noopener">Follow for the announcement</a><a class="lbk-btn ghost" href="her-style-suite.html">Peek inside Her Style Suite</a></div>
+</section>
+
+<div class="sw-wrap">
+<section class="sw-sec" aria-labelledby="swHow">
+<h2 class="sw-h" id="swHow">how it works</h2>
+<p class="sw-hs">Four steps from closet dreams to the winner&rsquo;s plate.</p>
+<div class="sw-steps">
+<div class="sw-card"><span class="lbk-plaque">01</span><h3>Build</h3><p>Pick pieces from the Vault, dress up the background, and move things front or back until it feels right.</p></div>
+<div class="sw-card"><span class="lbk-plaque">02</span><h3>Shuffle</h3><p>Entries are drawn at random to see who faces who.</p></div>
+<div class="sw-card"><span class="lbk-plaque">03</span><h3>Vote</h3><p>Everyone gets 3 votes a round. Vote here or on social. You can vote for yourself.</p></div>
+<div class="sw-card"><span class="lbk-plaque">04</span><h3>Crown</h3><p>The winner is featured in the Her Style Suite.</p></div>
+</div>
+</section>
+
+<section class="sw-sec" aria-labelledby="swTheme">
+<h2 class="sw-h" id="swTheme">this month&rsquo;s theme</h2>
+<p class="sw-hs">One theme a month. Everyone styles the same pieces, so it&rsquo;s all about the eye.</p>
+<div class="sw-theme">
+<div><span class="sw-tag">Theme 01 &middot; sneak peek</span><p class="sw-tn">Date Night Dazzle</p><p style="margin:0;font-size:15px;line-height:1.55;color:#4a2b27;max-width:none">Dress the look that makes someone say, wait, who are you wearing?</p>
+<div class="sw-chips"><span class="sw-chip">3 to 12 pieces</span><span class="sw-chip">7 backgrounds</span><span class="sw-chip">Free to enter</span></div></div>
+<div class="sw-fan"><div class="sw-pl "><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-3.jpg" alt="Sample flat lay 3" width="660" height="825" loading="lazy"></div><div class="sw-pl "><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-5.jpg" alt="Sample flat lay 5" width="660" height="825" loading="lazy"></div><div class="sw-pl "><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-4.jpg" alt="Sample flat lay 4" width="660" height="825" loading="lazy"></div></div>
+</div>
+</section>
+
+<section class="sw-sec" aria-labelledby="swRoad">
+<h2 class="sw-h" id="swRoad">the road to the crown</h2>
+<p class="sw-hs">Eight stylists. Head to head. Your votes decide who moves on.</p>
+<div class="sw-road">
+<div class="sw-rnd"><p class="sw-rl">Round of 8</p><div class="sw-row r8"><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-1.jpg" alt="Sample flat lay 1" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-2.jpg" alt="Sample flat lay 2" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-3.jpg" alt="Sample flat lay 3" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-4.jpg" alt="Sample flat lay 4" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-5.jpg" alt="Sample flat lay 5" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-6.jpg" alt="Sample flat lay 6" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-7.jpg" alt="Sample flat lay 7" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-8.jpg" alt="Sample flat lay 8" width="660" height="825" loading="lazy"></div></div></div>
+<div class="sw-rnd"><p class="sw-rl">Semifinal</p><div class="sw-row r4"><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-1.jpg" alt="Sample flat lay 1" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-4.jpg" alt="Sample flat lay 4" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-5.jpg" alt="Sample flat lay 5" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-7.jpg" alt="Sample flat lay 7" width="660" height="825" loading="lazy"></div></div></div>
+<div class="sw-rnd"><p class="sw-rl">Final</p><div class="sw-row r2"><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-1.jpg" alt="Sample flat lay 1" width="660" height="825" loading="lazy"></div><div class="sw-pl sm"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-5.jpg" alt="Sample flat lay 5" width="660" height="825" loading="lazy"></div></div></div>
+<div class="sw-rnd"><p class="sw-rl">The crown</p><div class="sw-crown"><div class="sw-pl"><svg class="sw-plate" viewBox="0 0 900 1125" aria-hidden="true"><use href="#hcPlate"/></svg><img class="sw-art" src="images/wars/entry-5.jpg" alt="Sample winning flat lay" width="660" height="825" loading="lazy"><span class="sw-stick"><img src="images/brand/icon-header.png" alt="" width="74" height="42"></span></div><span class="sw-feat">Featured in the Her Style Suite</span></div></div>
+</div>
+<p class="sw-samp">Sample entries shown. The real bracket fills with your flat lays.</p>
+</section>
+
+<section class="sw-sec" aria-labelledby="swRules">
+<h2 class="sw-h" id="swRules">the rules</h2>
+<p class="sw-hs">Simple, fair, and fun.</p>
+<div class="sw-acc acc-grid">
+<div class="acc-item"><div class="acc-q" data-acc-toggle>What can I build with?<span class="acc-icon">+</span></div><div class="acc-a">One entry per person, built only with the pieces I provide. Use 3 to 12 pieces and any of the backgrounds.</div></div>
+<div class="acc-item"><div class="acc-q" data-acc-toggle>How does voting work?<span class="acc-icon">+</span></div><div class="acc-a">Everyone gets 3 votes a round, and you can vote for yourself. Votes on the website and on Instagram Stories are added together. Each round has a clear deadline, and the next round is announced right after.</div></div>
+<div class="acc-item"><div class="acc-q" data-acc-toggle>Can I copy a lookbook look?<span class="acc-icon">+</span></div><div class="acc-a">Use my lookbook looks as inspiration all you like, but copying one exactly is disqualified.</div></div>
+<div class="acc-item"><div class="acc-q" data-acc-toggle>What do I get if I win?<span class="acc-icon">+</span></div><div class="acc-a">Your flat lay is featured in the Her Style Suite.</div></div>
+<div class="acc-item"><div class="acc-q" data-acc-toggle>What if there&rsquo;s a tie?<span class="acc-icon">+</span></div><div class="acc-a">Be kind. Votes are for fun, and I make the final call on ties.</div></div>
+</div>
+</section>
+
+<section class="sw-sec" aria-labelledby="swNext">
+<h2 class="sw-h" id="swNext">coming up</h2>
+<p class="sw-hs">A new theme every month.</p>
+<div class="sw-next"><div>Brunch &amp; Bubbles<small>Easy, cute, a little fizzy</small></div><div>Cozy Cocoa Club<small>Soft layers for cold days</small></div><div>Main Character Monday<small>Work looks with a plot</small></div><div>Winter Wonderland Wardrobe<small>Frosty, sparkly, festive</small></div></div>
+</section>
+</div>
+</div>
+
+<section class="lbk-end" aria-labelledby="swEnd">
+<h2 class="lbk-end-mark" id="swEnd">your move, stylist</h2>
+<p class="lbk-end-sub">Doors open right after the drop. Follow along so you don&rsquo;t miss it.</p>
+<div class="lbk-end-btns"><a class="lbk-btn" href="https://www.instagram.com/herstylevault.official/" target="_blank" rel="noopener">Follow @herstylevault.official</a><a class="lbk-btn ghost" href="her-style-suite.html">Browse the Her Style Suite</a></div>
+<p class="lbk-note">Free to enter. Pieces come from my lookbook.</p>
 </section>
 </main>
 
 <footer class="site"><div class="footer-mount"></div></footer>
 <script>
-/* Page mode: data-mode on the section below is what visitors see. To open the live tournament, change data-mode to "live".
-   For a private look at the live version without changing anything, add ?mode=live to the page address. */
+/* data-mode on .sw-wall is what visitors see. When the competition opens, change it to "live" and build the entry tools in.
+   For a private look at the working demo, add ?mode=live to the page address. */
 (function(){
-  var sec=document.querySelector('.sw-page'),mode=sec.getAttribute('data-mode')||'soon';
+  var wall=document.querySelector('.sw-wall'),mode=wall.getAttribute('data-mode')||'soon';
   try{var q=new URLSearchParams(location.search).get('mode');if(q==='live'||q==='soon')mode=q;}catch(e){}
-  var f=document.getElementById('swApp'),fr=document.getElementById('swFrame');
-  f.src='stylist-wars-app.html?mode='+mode;
-  if(mode==='live'){document.getElementById('swNote').hidden=false;}
-  else{fr.classList.add('soon');
-    var fit=function(){try{var d=f.contentDocument,a=d&&d.getElementById('app');if(a){f.style.height=Math.ceil(a.getBoundingClientRect().bottom+d.defaultView.scrollY+40)+'px';}}catch(e){}};
-    f.addEventListener('load',function(){fit();setTimeout(fit,400);setTimeout(fit,1500);});
-    window.addEventListener('resize',fit);}
+  if(mode!=='live')return;
+  var s=document.createElement('section');s.className='sw-sec sw-try';
+  s.innerHTML='<h2 class="sw-h">try the builder</h2><p class="sw-hs">Preview of the live experience. Entries, votes and the bracket in here are samples.</p><div class="sw-card"><iframe title="Stylist Wars builder preview" src="stylist-wars-app.html?mode=live"></iframe></div>';
+  var howSec=document.querySelector('.sw-wrap .sw-sec');howSec.parentNode.insertBefore(s,howSec);
 })();
 </script>
 <script src="site.js?v=c250fb24"></script>
