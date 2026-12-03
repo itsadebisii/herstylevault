@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylist Wars: The Monthly Styling Tournament | HerStyleVault</title>
+<meta name="description" content="Stylist Wars is HerStyleVault's monthly styling tournament. Build a flat lay from real pieces, pick a cute background, and let the people vote. Coming soon.">
+<meta name="robots" content="noindex">
+<meta name="author" content="HerStyleVault">
+<link rel="canonical" href="https://herstylevault.com/stylist-wars.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png"> <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=534a33f9">
+<style>
+/* Stylist Wars page. The game lives in stylist-wars-app.html and sits in this frame. */
+.sw-page{padding-block:clamp(1.2rem,3vw,2.2rem) clamp(2.4rem,6vw,4rem);}
+.sw-frame{position:relative;margin:0 auto;max-width:1140px;border-radius:26px;overflow:hidden;background:#F7F2E9;border:1px solid rgba(139,18,38,.25);box-shadow:0 22px 40px -28px rgba(78,11,20,.6),0 0 0 6px #fff,0 0 0 7px rgba(201,162,74,.55)}
+.sw-frame iframe{display:block;width:100%;border:0;height:clamp(560px,calc(100dvh - 130px),860px)}
+.sw-frame.soon iframe{height:1200px}
+.sw-note{max-width:1140px;margin:1.4rem auto 0;text-align:center;font-size:13px;color:var(--ink-soft)}
+@media (max-width:640px){.sw-frame{border-radius:20px}}
+</style>
+</head>
+<body>
+<header class="site"><nav><div class="nav-mount"></div></nav></header>
+
+<main>
+<section class="sw-page wrap" data-mode="soon">
+<h1 class="sr-only">Stylist Wars, the monthly styling tournament by HerStyleVault</h1>
+<div class="sw-frame" id="swFrame"><iframe id="swApp" title="Stylist Wars" loading="eager"></iframe></div>
+<p class="sw-note" id="swNote" hidden>Preview of the live page. Entries, votes and the bracket shown here are samples.</p>
+</section>
+</main>
+
+<footer class="site"><div class="footer-mount"></div></footer>
+<script>
+/* Page mode: data-mode on the section below is what visitors see. To open the live tournament, change data-mode to "live".
+   For a private look at the live version without changing anything, add ?mode=live to the page address. */
+(function(){
+  var sec=document.querySelector('.sw-page'),mode=sec.getAttribute('data-mode')||'soon';
+  try{var q=new URLSearchParams(location.search).get('mode');if(q==='live'||q==='soon')mode=q;}catch(e){}
+  var f=document.getElementById('swApp'),fr=document.getElementById('swFrame');
+  f.src='stylist-wars-app.html?mode='+mode;
+  if(mode==='live'){document.getElementById('swNote').hidden=false;}
+  else{fr.classList.add('soon');
+    var fit=function(){try{var d=f.contentDocument,a=d&&d.getElementById('app');if(a){f.style.height=Math.ceil(a.getBoundingClientRect().bottom+d.defaultView.scrollY+40)+'px';}}catch(e){}};
+    f.addEventListener('load',function(){fit();setTimeout(fit,400);setTimeout(fit,1500);});
+    window.addEventListener('resize',fit);}
+})();
+</script>
+<script src="site.js?v=c250fb24"></script>
+<script src="arrows.js?v=f147d8af"></script>
+</body>
+</html>
