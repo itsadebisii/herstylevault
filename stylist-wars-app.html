@@ -257,6 +257,26 @@ body.studio-on .wrap{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.spk,.gtxt,.theme::after,.btn::after,.bhero::after,.side.win .board,.champ .board{animation:none!important}.spk{opacity:.8}}
 
+
+.cp{font-size:14px;line-height:1.5;color:var(--soft);margin:0}
+.prog{margin:2px 0 12px}.prog .pl{font:800 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.prog .pd{display:flex;gap:5px}.prog .pd i{flex:1;height:5px;border-radius:3px;background:#e7d5d3}.prog .pd i.done{background:var(--red)}.prog .pd i.now{background:var(--goldg)}
+.bigh{font:italic 700 30px/1 var(--display);margin:2px 0 8px;color:var(--wine)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dgrid{display:grid;gap:10px;margin-top:10px}
+.dm{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#fff;border:1px solid rgba(201,162,74,.6);border-radius:16px;padding:8px;animation:dropin .55s both;animation-delay:calc(var(--i)*.22s)}
+@keyframes dropin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.dm .de{display:grid;gap:3px;justify-items:center;text-align:center;font:700 10.5px var(--body);color:var(--soft)}
+.dm .de .board{width:100%;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(122,19,33,.18)}
+.dm .de.me{color:var(--red)}.dm .de.me .board{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold)}
+.youtag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;font:800 8.5px var(--body);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.resl{display:grid;gap:8px;margin:2px 0 12px}
+.resl div{background:#fff;border:1px solid rgba(201,162,74,.6);border-radius:12px;padding:8px 10px;font:600 12.5px/1.35 var(--body);color:var(--soft)}
+.resl b{color:var(--ink)}.resl span{display:block;margin-top:2px;font:800 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.tbdbox{aspect-ratio:4/5;border:2px dashed rgba(122,19,33,.3)!important;background:rgba(255,255,255,.55)!important;box-shadow:none!important}
+.mt .e.tbd{opacity:.7}
+.champ.cs{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.dm{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 5.5 11.2 12 12-6.5.8-11.2 5.5-12 12-.8-6.5-5.5-11.2-12-12C6.5 11.2 11.2 6.5 12 0z" fill="currentColor"/></symbol><symbol id="cr" viewBox="0 0 24 24"><path d="M2 7l4.5 4L12 3l5.5 8L22 7l-2 11H4z" fill="currentColor"/><path d="M4 20h16v2H4z" fill="currentColor"/></symbol><symbol id="ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="wrap" id="app"></div>
@@ -304,7 +324,7 @@ const SAMPLES=[
 const NOTES=['I pictured dinner that turns into a dance floor, so the coat comes off at 10pm.','Cozy but sharp. The trench is doing the heavy lifting and the flats keep it easy.','Bomber, tailored shorts and a hobo bag. Dinner and a movie, but make it chic.','Bold on top, easy on the bottom. The corset top is the whole point.','Soft and polished. A little peplum, a midi skirt and heels with a bite.','Leopard leather, a statement top and gold dust. Nobody will miss me.','One dress. One coat. A clutch for the dramatic exit.','Pleats, a knit vest and flats. The cutest brunch on the block.'];
 const ENT=SAMPLES.map((s,i)=>({n:s.n,h:'@sample_'+(i+1),note:NOTES[i],bg:s.bg,items:s.it.map((a,i)=>({k:ITEMS[a[0]].id,x:a[1],y:a[2],w:a[3],r:a[4],f:1}))}));
 /* ---------- state ---------- */
-const S={bcol:0,mine:null,tab:'home',bg:0,items:[],sel:null,cat:'all',uid:0,round:0,left:3,voted:{}};
+const S={bcol:0,mine:null,tab:'home',bg:0,items:[],sel:null,cat:'all',uid:0,drawn:false,started:false,stage:0,mi:0,field:null,rounds:[],votes:[{},{},{}],closed:[false,false,false],champ:null};
 try{const d=JSON.parse(localStorage.getItem('sw-draft')||'null');if(d&&Array.isArray(d.items)){S.items=d.items.filter(i=>byId[i.k]);S.bg=d.bg||0;S.uid=S.items.reduce((m,i)=>Math.max(m,i.id||0),0);}}catch(e){}
 try{const m=JSON.parse(localStorage.getItem('sw-entry')||'null');if(m&&Array.isArray(m.items))S.mine=m;}catch(e){}
 function save(){try{localStorage.setItem('sw-draft',JSON.stringify({items:S.items,bg:S.bg}));}catch(e){}}
@@ -321,7 +341,7 @@ function piecesHTML(){
  return `<select class="catsel" id="catsel" aria-label="Category">${cats.map(c=>`<option value="${c[0]}" ${S.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select><div class="cats">${cats.map(c=>`<button type="button" data-cat="${c[0]}" aria-pressed="${S.cat===c[0]}">${c[1]}</button>`).join('')}</div>${body}`;}
 function cardHTML(e,sample){const names=[...new Set(e.items.map(i=>byId[i.k].name).filter(n=>byId[e.items[0].k]))];
  const used=[...new Set(e.items.map(i=>byId[i.k]).filter(p=>p.type!=='sticker').map(p=>p.name))];
- return `<div class="flip" id="flip" role="button" tabindex="0" aria-label="Flat lay. Tap to flip and read about this look."><div class="fi"><div class="ff front">${flat(e.items,e.bg)}</div><div class="ff back"><div class="k">${esc(THEME.name)}</div><h3>${esc(e.n)}</h3>${e.h?`<div class="hdl">${esc(e.h)}</div>`:''}<div class="k" style="margin-top:12px">About this look</div><p>${e.note?esc(e.note):'No note from this stylist yet.'}</p>${used.length?`<div class="k" style="margin-top:12px">Pieces used</div><ul class="used">${used.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}${sample?'<div style="margin-top:12px"><span class="sample">Sample note</span></div>':''}</div></div></div>`;}
+ return `<div class="flip" id="flip" role="button" tabindex="0" aria-label="Flat lay. Tap to flip and read about this look."><div class="fi"><div class="ff front">${flat(e.items,e.bg)}</div><div class="ff back"><div class="k">${esc(THEME.name)}</div><h3>${esc(e.n)}</h3>${e.h?`<div class="hdl">${esc(e.h)}</div>`:''}<div class="k" style="margin-top:12px">About this look</div><p>${e.note?esc(e.note):'No note from this stylist yet.'}</p>${used.length?`<div class="k" style="margin-top:12px">Pieces used</div><ul class="used">${used.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}${sample&&!e.mine?'<div style="margin-top:12px"><span class="sample">Sample note</span></div>':''}</div></div></div>`;}
 function openLB(e,opts){opts=opts||{};const lb=$('lb');
  lb.innerHTML=`<div class="lbin"><button class="lbx" type="button" id="lbx" aria-label="Close">&times;</button><div class="lbcard">${cardHTML(e,opts.sample)}</div><p class="lbh">Tap the card or the button to flip it</p><div class="lbbtn"><button class="btn" type="button" id="lbf">Flip card</button>${opts.vote?`<button class="btn" type="button" id="lbv" ${opts.disabled?'disabled style="opacity:.55"':''}>Vote for this look</button>`:''}<button class="btn alt" type="button" id="lbc">Close</button></div></div>`;
  lb.classList.add('on');document.body.style.overflow='hidden';
@@ -329,7 +349,24 @@ function openLB(e,opts){opts=opts||{};const lb=$('lb');
  const close=()=>{lb.classList.remove('on');lb.innerHTML='';document.body.style.overflow=S.tab==='build'?'hidden':'';};
  $('lbf').onclick=()=>fl.classList.toggle('on');$('lbx').onclick=close;$('lbc').onclick=close;lb.onclick=ev=>{if(ev.target===lb)close();};
  if(opts.vote&&$('lbv'))$('lbv').onclick=()=>{close();castVote(opts.vote);};}
-function castVote(side){if(S.voted[S.round])return;if(S.left<=0){toast('You are out of votes this round');return;}S.voted[S.round]=side;S.left--;render();}
+/* ---------- mock tournament engine (demo only) ---------- */
+const STAGES=['Round of 8','Semifinal','Final'],TOT=3,STEPS=['Build','Enter','Shuffle','Round of 8','Semifinal','Final','Crown'];
+const REG={};
+function sEntry(i){return {...ENT[i],id:'s'+i,tag:'Entry '+(i+1)};}
+function pairs(l){const m=[];for(let i=0;i<l.length;i+=2)m.push({a:l[i],b:l[i+1],w:null,pa:0,pb:0});return m;}
+function hash(t){let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function startDraw(withMine){
+ const pool=[...Array(withMine?7:8).keys()].map(sEntry);
+ const f=withMine?[{...S.mine,id:'me',mine:true,tag:S.mine.n||'You'}].concat(pool):pool;
+ for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]];}
+ S.field=f;S.stage=0;S.votes=[{},{},{}];S.closed=[false,false,false];S.rounds=[pairs(f)];S.drawn=true;S.started=false;S.mi=0;S.champ=null;render();scrollTo(0,0);}
+function votesUsed(){return Object.keys(S.votes[S.stage]||{}).length;}
+function castVote(side){const st=S.stage,i=S.mi;if(S.closed[st])return;if(S.votes[st][i]){toast('You already voted in this matchup');return;}if(votesUsed()>=TOT){toast('You are out of votes this round');return;}S.votes[st][i]=side;render();}
+function closeVoting(){const st=S.stage;S.rounds[st].forEach((m,i)=>{let pa=50+((hash(m.a.id+m.b.id+st)%13)-6);if(m.a.mine)pa+=20;if(m.b.mine)pa-=20;const v=S.votes[st][i];if(v==='a')pa+=9;if(v==='b')pa-=9;pa=Math.max(24,Math.min(76,pa));m.pa=pa;m.pb=100-pa;m.w=pa>=50?m.a:m.b;});S.closed[st]=true;S.mi=0;render();}
+function nextRound(){const st=S.stage,win=S.rounds[st].map(m=>m.w);if(st<2){S.rounds.push(pairs(win));S.stage=st+1;S.mi=0;}else{S.champ=win[0];S.stage=3;}render();scrollTo(0,0);}
+function resetMock(){S.drawn=false;S.started=false;S.stage=0;S.field=null;S.rounds=[];S.votes=[{},{},{}];S.closed=[false,false,false];S.champ=null;S.mi=0;render();scrollTo(0,0);}
+function stepNo(){if(!S.drawn)return S.mine?2:0;if(!S.started)return 2;return S.stage>=3?6:3+S.stage;}
+function prog(){const n=stepNo();return `<div class="prog"><div class="pl">Mock run &middot; Step ${n+1} of 7 &middot; ${STEPS[n]}</div><div class="pd">${STEPS.map((x,i)=>`<i class="${i<n?'done':i===n?'now':''}"></i>`).join('')}</div></div>`;}
 const LOCK='<div class="status"><b>Votes lock Saturday 9 PM ET</b><span>Next round announced Sunday 9 PM ET. Website and Instagram Story votes are added together.</span></div>';
 /* ---------- views ---------- */
 const V={
@@ -337,7 +374,7 @@ home(){return `<div class="top"><img alt="" src="${ICON}"><b>HerStyleVault prese
  <div class="hero">${SP('l')}${SP('s')}${SP()}<h1><span>Monthly tournament</span><em class="gtxt" style="font:inherit">Stylist Wars</em></h1></div>
  ${ORN}
  <p class="lede" style="margin-top:0">Build a flat lay from real pieces, pick a cute background, and let the people decide who styled it best. One theme a month. One winner. Everyone gets a vote.</p>
- <button class="btn" type="button" data-go="build" style="margin:-4px 0 18px">Build this month's look</button>
+ <button class="btn" type="button" data-go="build" style="margin:-4px 0 6px">Start the mock run</button><p class="cp" style="margin:0 0 18px;font-size:12.5px">Play the whole tournament in a couple of minutes: build, enter, shuffle, vote every round, and see the crown. Sample stylists fill the bracket and nothing is sent anywhere.</p>
  <div class="card theme"><div class="k">This month's theme <span class="sample" style="margin-left:6px">Example</span></div><h2>${THEME.name}</h2><p>${THEME.blurb}</p>
   <div class="chips"><span>3 to 12 pieces</span><span>7 backgrounds</span><span>Votes lock Sat 9 PM ET</span></div></div>
  <div class="card"><div class="k">How it works</div><ol class="steps">
@@ -352,29 +389,49 @@ build(){return `<div class="studio${S.adj?' adj':''}" id="studio">
  <div class="main"><div class="stagebox">${flat(S.items,S.bg,'board',true)}</div>
  <div class="ctl"><div class="tb" id="ctl"></div><div class="sliders" id="sliders"><div class="sl"><span>Size</span><input id="rs" type="range" min="6" max="90" aria-label="Size"></div><div class="sl"><span>Turn</span><input id="rr" type="range" min="-180" max="180" aria-label="Turn"></div></div></div></div>
  <div class="pieces" id="pieces">${piecesHTML()}</div></div>`;},
-vote(){const m=ENT.slice(0,8);const a=S.round*2,b=a+1;const A=ENT[a],B=ENT[b];const v=S.voted[S.round];
- const split=[[58,42],[47,53],[64,36],[51,49]][S.round];
- return `<div class="top"><img alt="" src="${ICON}"><b>Round of 8 &middot; Matchup ${S.round+1} of 4</b></div>
- ${LOCK}
- ${S.mine?`<div class="card mine"><div class="k">Your entry <span class="sample" style="margin-left:6px">Demo</span></div><div style="display:flex;gap:12px;align-items:center"><button class="open" type="button" data-open="mine" style="width:84px;flex:none" aria-label="Open your entry">${flat(S.mine.items,S.mine.bg)}</button><div style="font-size:13.5px;line-height:1.45;color:var(--soft)"><b style="color:var(--ink)">${esc(S.mine.n||'My entry')}</b><br>Tap your flat lay to see how voters will see it, then flip it to read your note.</div></div></div>`:''}
- <div class="left"><span>Votes left this round</span><span class="dots">${[0,1,2].map(i=>`<i class="${i<S.left?'':'off'}"></i>`).join('')}</span></div>
- <div class="match"><div class="side ${v==='a'?'win':''}"><div class="nm">${A.n.replace('Sample Entry ','Entry ')}<small>${A.h}</small></div><button class="open" type="button" data-open="a" aria-label="Open ${A.n}">${flat(A.items,A.bg)}</button><button class="viewbtn" type="button" data-open="a"><svg><use href="#ex"/></svg><u>Tap to view</u></button><button class="btn" type="button" data-v="a" ${v?'disabled style="opacity:.55"':''}>Vote</button><div class="pct">${v?split[0]+'%':''}</div></div>
- <div class="vsm">VS</div>
- <div class="side ${v==='b'?'win':''}"><div class="nm">${B.n.replace('Sample Entry ','Entry ')}<small>${B.h}</small></div><button class="open" type="button" data-open="b" aria-label="Open ${B.n}">${flat(B.items,B.bg)}</button><button class="viewbtn" type="button" data-open="b"><svg><use href="#ex"/></svg><u>Tap to view</u></button><button class="btn" type="button" data-v="b" ${v?'disabled style="opacity:.55"':''}>Vote</button><div class="pct">${v?split[1]+'%':''}</div></div></div>
- ${v?'<div style="text-align:center;margin:8px auto"><span class="sample">Sample results</span><div style="margin-top:10px"><button class="btn alt" type="button" id="shr">Share this matchup</button></div></div>':''}
- <div class="pager"><button class="btn alt sm" type="button" data-pg="-1">&larr; Back</button><span>Tap Vote to pick your favorite</span><button class="btn alt sm" type="button" data-pg="1">Next &rarr;</button></div>
- <div class="card" style="margin-top:18px"><div class="k">Vote on Instagram too</div><p style="margin:0;font-size:14px;line-height:1.5;color:var(--soft)">Each matchup is also posted as a Story poll, so friends can vote without coming to the site. I add both vote counts together.</p></div>`;},
-bracket(){const q=[[0,1,0],[2,3,3],[4,5,4],[6,7,6]];const sf=[[0,3,0],[4,6,4]];
- const e=(i,w)=>`<div class="e ${w?'w':'l'}" data-oe="${i}" role="button" tabindex="0" aria-label="Open ${ENT[i].n}">${flat(ENT[i].items,ENT[i].bg)}<span>${ENT[i].n.replace('Sample Entry ','Entry ')}</span><span class="adv"><svg><use href="#cr"/></svg>Advances</span></div>`;
- const m=(a,b,w,lab)=>`<div class="mt"><div class="mlab">${lab}</div>${e(a,w===a)}<div class="vsm">VS</div>${e(b,w===b)}</div>`;
+vote(){
+ const st=S.stage;
+ const top=`<div class="top"><img alt="" src="${ICON}"><b>${S.drawn&&S.started&&st<3?STAGES[st]+' &middot; Matchup '+(S.mi+1)+' of '+S.rounds[st].length:'Stylist Wars'}</b></div>`;
+ const pr=prog();
+ const nm=e=>esc((e.tag||e.n||'').replace('Sample ',''));
+ if(!S.drawn){
+  if(!S.mine)return top+pr+`<div class="card"><div class="k">Start here</div><h3 class="bigh">Build and enter your flat lay first</h3><p class="cp">Your flat lay joins the shuffle with seven sample stylists. Or skip ahead and just watch a tournament without entering.</p><div class="row2"><button class="btn" type="button" data-go="build">Build my flat lay</button><button class="btn alt" type="button" data-run="samples">Skip, use samples only</button></div></div>`;
+  return top+pr+`<div class="card"><div class="k">Step 3 &middot; The shuffle</div><h3 class="bigh">You're in. Time to draw the bracket.</h3><p class="cp">Seven sample stylists entered too. Entries are drawn at random to see who faces who.</p><div style="width:120px;margin:12px auto">${flat(S.mine.items,S.mine.bg)}</div><button class="btn" type="button" data-run="mine" style="width:100%">Draw the bracket</button></div>`;}
+ if(!S.started){
+  const ms=S.rounds[0];const my=ms.find(m=>m.a.mine||m.b.mine);const opp=my?(my.a.mine?my.b:my.a):null;
+  const de=e=>`<div class="de ${e.mine?'me':''}">${flat(e.items,e.bg)}<span>${nm(e)}${e.mine?' <span class="youtag">You</span>':''}</span></div>`;
+  return top+pr+`<div class="card"><div class="k">The draw</div><h3 class="bigh">${opp?'You face '+nm(opp)+'.':'Here is the bracket.'}</h3><div class="dgrid">${ms.map((m,i)=>`<div class="dm" style="--i:${i}">${de(m.a)}<div class="vsm">VS</div>${de(m.b)}</div>`).join('')}</div><button class="btn" type="button" id="gov" style="width:100%;margin-top:14px">Open Round of 8 voting</button></div>`;}
+ if(st>=3){const c=S.champ;return top+pr+`<div class="card champ cs">${SP('l')}${SP('s')}${SP()}<svg class="crownic" aria-hidden="true"><use href="#cr"/></svg><div class="k">${c.mine?'You won the mock tournament':'Champion'}</div><button class="open" type="button" data-oe="${c.id}" style="width:170px;margin:8px auto 12px;display:block" aria-label="Open champion">${flat(c.items,c.bg)}</button><h3 class="gold-t">${nm(c)}</h3><p>Featured in the Her Style Suite.</p></div>
+  <p class="cp" style="margin:12px 2px">${c.mine?'On the real page your flat lay would be featured in the Her Style Suite. In this demo your entry gets a small boost so you can see every round.':'On the real page the winner is featured in the Her Style Suite.'}</p>
+  <div class="row2"><button class="btn" type="button" data-go="bracket">See the bracket</button><button class="btn alt" type="button" id="rst">Run it again</button></div>`;}
+ const ms=S.rounds[st],m=ms[S.mi],closed=S.closed[st],v=S.votes[st][S.mi],left=TOT-votesUsed();
+ const side=(e,k)=>`<div class="side ${closed&&m.w===e?'win':v===k?'win':''}"><div class="nm">${nm(e)}<small>${e.mine?'<span class="youtag">You</span>':esc(e.h||'')}</small></div><button class="open" type="button" data-open="${k}" aria-label="Open ${esc(nm(e))}">${flat(e.items,e.bg)}</button><button class="viewbtn" type="button" data-open="${k}"><svg><use href="#ex"/></svg><u>Tap to view</u></button><button class="btn" type="button" data-v="${k}" ${v||closed?'disabled style="opacity:.55"':''}>${v===k?'Voted':'Vote'}</button><div class="pct">${closed?(k==='a'?m.pa:m.pb)+'%':''}</div></div>`;
+ const res=closed?`<div class="resl">${ms.map(x=>`<div><b>${nm(x.a)} ${x.pa}%</b> vs <b>${nm(x.b)} ${x.pb}%</b><span>${nm(x.w)} advances${x.w.mine?' (you!)':''}</span></div>`).join('')}</div><button class="btn" type="button" id="nxt" style="width:100%">${st<2?'On to the '+STAGES[st+1]:'Crown the champion'}</button>`
+  :`<div class="row2" style="justify-content:center"><button class="btn alt" type="button" id="cls">Close voting (demo)</button></div><p class="cp" style="text-align:center;margin:6px 0 0;font-size:12px">On the real page voting closes on a timer. Tap to jump ahead and see results.</p>`;
+ return top+pr+LOCK+`
+ ${S.mine&&st===0&&S.mi===0&&!closed?`<div class="card mine"><div class="k">Your entry</div><div style="display:flex;gap:12px;align-items:center"><button class="open" type="button" data-open="mine" style="width:84px;flex:none" aria-label="Open your entry">${flat(S.mine.items,S.mine.bg)}</button><div style="font-size:13.5px;line-height:1.45;color:var(--soft)"><b style="color:var(--ink)">${esc(S.mine.n||'My entry')}</b><br>Tap it to see how voters see it. You can vote for yourself.</div></div></div>`:''}
+ <div class="left"><span>Votes left this round</span><span class="dots">${[0,1,2].map(i=>`<i class="${i<left?'':'off'}"></i>`).join('')}</span></div>
+ <div class="match">${side(m.a,'a')}<div class="vsm">VS</div>${side(m.b,'b')}</div>
+ <div class="pager"><button class="btn alt sm" type="button" data-pg="-1">&larr; Back</button><span>${closed?'Results are in':v?'Voted. Check the others':'Tap Vote to pick your favorite'}</span><button class="btn alt sm" type="button" data-pg="1">Next &rarr;</button></div>
+ <div style="margin-top:14px">${res}</div>
+ <div class="card" style="margin-top:18px"><div class="k">Vote on Instagram too</div><p class="cp" style="margin:0">Each matchup is also posted as a Story poll, so friends can vote without coming to the site. I add both vote counts together.</p></div>`;},
+bracket(){
+ let R;
+ if(S.drawn){R=[0,1,2].map(r=>{if(S.rounds[r])return S.rounds[r];const prev=S.rounds[r-1];if(prev&&prev.every(x=>x.w))return pairs(prev.map(x=>x.w));return Array.from({length:r===1?2:1},()=>({a:null,b:null,w:null}));});}
+ else{const se=i=>sEntry(i);R=[[[0,1,0],[2,3,3],[4,5,4],[6,7,6]],[[0,3,0],[4,6,4]],[[0,4,4]]].map(r=>r.map(x=>({a:se(x[0]),b:se(x[1]),w:se(x[2])})));}
+ const nm=e=>esc((e.tag||'').replace('Entry ','Entry '));
+ const e=(x,w)=>{if(!x)return `<div class="e l tbd"><div class="board tbdbox"></div><span>TBD</span></div>`;REG[x.id]=x;return `<div class="e ${w?'w':'l'}" data-oid="${x.id}" role="button" tabindex="0" aria-label="Open ${nm(x)}">${flat(x.items,x.bg)}<span>${nm(x)}${x.mine?' (you)':''}</span><span class="adv"><svg><use href="#cr"/></svg>Advances</span></div>`;};
+ const mt=(m,lab)=>`<div class="mt"><div class="mlab">${lab}</div>${e(m.a,m.w&&m.w===m.a)}<div class="vsm">VS</div>${e(m.b,m.w&&m.w===m.b)}</div>`;
+ const champ=S.drawn?S.champ:sEntry(4);
+ if(champ)REG[champ.id]=champ;
  return `<div class="bhero">${SP('l')}${SP('s')}${SP()}<svg class="crownic" aria-hidden="true"><use href="#cr"/></svg><div class="k">${THEME.name}</div><h2 class="gold-t">The Bracket</h2><p>8 stylists. 3 rounds. 1 crown.</p></div>
+ ${S.drawn?prog():''}
  ${LOCK}
- <p class="lede" style="margin-top:4px"><span class="sample">Sample bracket</span> Names are made up. Results show how winners move forward.</p>
- <div class="rf" role="tablist">${['Round of 8','Semifinal','Final'].map((n,i)=>`<button type="button" class="chipb" data-bc="${i}" aria-pressed="${S.bcol===i}">${n}</button>`).join('')}</div>
- <div class="br"><div class="col ${S.bcol===0?'':'hm'}"><h4>Round of 8</h4><div class="cm">${q.map((x,i)=>m(x[0],x[1],x[2],'Matchup '+(i+1))).join('')}</div></div>
- <div class="col ${S.bcol===1?'':'hm'}"><h4>Semifinal</h4><div class="cm">${sf.map((x,i)=>m(x[0],x[1],x[2],'Semifinal '+(i+1))).join('')}</div></div>
- <div class="col ${S.bcol===2?'':'hm'}"><h4>Final</h4><div class="cm">${m(0,4,4,'The Final')}</div></div></div>
- <div class="card champ">${SP('l')}${SP('s')}${SP()}<svg class="crownic" aria-hidden="true"><use href="#cr"/></svg><div class="k">Sample champion</div><button class="open" type="button" data-oe="4" aria-label="Open champion">${flat(ENT[4].items,ENT[4].bg)}</button><h3 class="gold-t">${ENT[4].n}</h3><p>Featured in the Her Style Suite.</p></div>`;},
+ <p class="lede" style="margin-top:4px">${S.drawn?'<span class="sample">Your mock run</span> This fills in as you vote through each round.':'<span class="sample">Sample bracket</span> Run the mock to fill in your own. Names are made up.'}</p>
+ <div class="rf" role="tablist">${STAGES.map((n,i)=>`<button type="button" class="chipb" data-bc="${i}" aria-pressed="${S.bcol===i}">${n}</button>`).join('')}</div>
+ <div class="br">${R.map((r,i)=>`<div class="col ${S.bcol===i?'':'hm'}"><h4>${STAGES[i]}</h4>${r.map((m,j)=>mt(m,i===2?'The Final':(STAGES[i]==='Semifinal'?'Semifinal ':'Matchup ')+(j+1))).join('')}</div>`).join('')}</div>
+ <div class="card champ">${SP('l')}${SP('s')}${SP()}<svg class="crownic" aria-hidden="true"><use href="#cr"/></svg><div class="k">${S.drawn?(champ?'Champion':'Champion decided in the final'):'Sample champion'}</div>${champ?`<button class="open" type="button" data-oid="${champ.id}" style="width:120px;margin:8px auto;display:block" aria-label="Open champion">${flat(champ.items,champ.bg)}</button><h3 class="gold-t">${nm(champ)}${champ.mine?' (you)':''}</h3>`:`<div class="board tbdbox" style="width:120px;margin:10px auto"></div><h3 class="gold-t">TBD</h3>`}<p>Featured in the Her Style Suite.</p></div>
+ ${S.drawn?'<div class="row2" style="justify-content:center"><button class="btn alt" type="button" id="rst">Run it again</button></div>':''}`;},
 soon(){return `<div class="top"><img alt="" src="${ICON}"><b>HerStyleVault presents</b></div>
  <div class="hero">${SP('l')}${SP('s')}${SP()}<h1><span>Monthly tournament</span><em class="gtxt" style="font:inherit">Stylist Wars</em></h1></div>
  <div style="margin:14px 0 4px"><span class="soonpill"><svg><use href="#sp"/></svg>Coming soon<svg><use href="#sp"/></svg></span></div>
@@ -398,12 +455,17 @@ function wire(){
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.go;render();scrollTo(0,0);});
  if(S.tab==='build')wireBuild();
  if(S.tab==='bracket')document.querySelectorAll('[data-bc]').forEach(b=>b.onclick=()=>{S.bcol=+b.dataset.bc;render();});
- if(S.tab==='bracket')document.querySelectorAll('[data-oe]').forEach(b=>{const f=()=>openLB(ENT[+b.dataset.oe],{sample:true});b.onclick=f;b.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}};});
+ if(S.tab==='bracket'||S.tab==='vote')document.querySelectorAll('[data-oid],[data-oe]').forEach(b=>{const f=()=>{const e=REG[b.dataset.oid]||(S.champ&&S.champ.id===b.dataset.oe?S.champ:null)||(S.field&&S.field.find(x=>x.id===b.dataset.oe))||null;if(e)openLB(e,{sample:!e.mine});};b.onclick=f;b.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}};});
+ if(S.tab==='bracket'&&$('rst'))$('rst').onclick=resetMock;
  if(S.tab==='vote'){
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>castVote(b.dataset.v));
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const k=b.dataset.open;if(k==='mine'){openLB(S.mine);return;}const e=k==='a'?ENT[S.round*2]:ENT[S.round*2+1];openLB(e,{vote:k,disabled:!!S.voted[S.round],sample:true});});
-  if($('shr'))$('shr').onclick=()=>toast('Demo: on the real page this copies a link to this matchup');
-  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{S.round=(S.round+ +b.dataset.pg+4)%4;render();});}
+  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>startDraw(b.dataset.run==='mine'));
+  if($('gov'))$('gov').onclick=()=>{S.started=true;render();scrollTo(0,0);};
+  if($('cls'))$('cls').onclick=closeVoting;
+  if($('nxt'))$('nxt').onclick=nextRound;
+  if($('rst'))$('rst').onclick=resetMock;
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const k=b.dataset.open;if(k==='mine'){openLB(S.mine);return;}const m=S.rounds[S.stage][S.mi];const e=k==='a'?m.a:m.b;openLB(e,{vote:k,disabled:!!(S.votes[S.stage][S.mi]||S.closed[S.stage]),sample:!e.mine});});
+  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const n=S.rounds[S.stage].length;S.mi=(S.mi+ +b.dataset.pg+n)%n;render();});}
 }
 function updEl(it){const el=document.querySelector(`.it[data-id="${it.id}"]`);if(!el)return;el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.width=it.w+'%';el.style.transform=`translate(-50%,-50%) rotate(${it.r}deg)`;el.querySelector('img').style.transform=`scaleX(${it.f})`;}
 function selUI(){document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',+e.dataset.id===S.sel));
@@ -437,7 +499,7 @@ function wireBuild(){
  $('ent').onclick=()=>{if(S.items.length<3){toast('Add at least 3 pieces first (3 to 12 allowed)');return;}
   $('mcard').innerHTML=`<h3>Ready to enter?</h3><p style="margin:0;font-size:14px;line-height:1.5;color:var(--soft)">Your flat lay goes into the shuffle for ${THEME.name}. Add the name or handle you want shown.</p><input id="hn" type="text" placeholder="@yourhandle" aria-label="Your name or handle"><textarea id="nt" rows="3" maxlength="240" placeholder="Tell voters about your look (optional). It shows on the back of your card." aria-label="About your look"></textarea><div style="display:flex;gap:8px"><button class="btn alt" type="button" id="mx" style="flex:1">Keep editing</button><button class="btn" type="button" id="mgo" style="flex:1">Enter</button></div><p style="margin:12px 0 0;font-size:12px;color:var(--soft)"><span class="sample">Demo</span> Nothing is sent yet.</p>`;
   $('modal').classList.add('on');$('mx').onclick=()=>$('modal').classList.remove('on');
-  $('mgo').onclick=()=>{S.mine={n:($('hn').value||'My entry').trim(),h:($('hn').value||'').trim(),note:($('nt').value||'').trim(),bg:S.bg,items:JSON.parse(JSON.stringify(S.items))};try{localStorage.setItem('sw-entry',JSON.stringify(S.mine));}catch(e){}$('mcard').innerHTML=`<h3>You're in!</h3><p style="margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--soft)">On the real page your entry joins the shuffle, and you'll see who you're facing. Screenshot your flat lay to share it and rally your votes.</p><div style="display:flex;gap:8px"><button class="btn alt" type="button" id="mok" style="flex:1">Back to board</button><button class="btn" type="button" id="mpv" style="flex:1">See my card</button></div>`;$('mok').onclick=()=>$('modal').classList.remove('on');$('mpv').onclick=()=>{$('modal').classList.remove('on');openLB(S.mine);};};};
+  $('mgo').onclick=()=>{S.mine={n:($('hn').value||'My entry').trim(),h:($('hn').value||'').trim(),note:($('nt').value||'').trim(),bg:S.bg,items:JSON.parse(JSON.stringify(S.items))};try{localStorage.setItem('sw-entry',JSON.stringify(S.mine));}catch(e){}$('mcard').innerHTML=`<h3>You're in!</h3><p style="margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--soft)">In this mock run your entry joins seven sample stylists in the shuffle. Next you will see who you're facing.</p><div style="display:flex;gap:8px"><button class="btn alt" type="button" id="mok" style="flex:1">Back to board</button><button class="btn alt" type="button" id="mpv" style="flex:1">See my card</button></div><button class="btn" type="button" id="mgo2" style="width:100%;margin-top:8px">On to the shuffle</button>`;$('mok').onclick=()=>$('modal').classList.remove('on');$('mpv').onclick=()=>{$('modal').classList.remove('on');openLB(S.mine);};$('mgo2').onclick=()=>{$('modal').classList.remove('on');S.drawn=false;S.tab='vote';render();scrollTo(0,0);};};};
  $('rs').oninput=()=>{const it=S.items.find(i=>i.id===S.sel);if(!it)return;it.w=+$('rs').value;updEl(it);save();};
  $('rr').oninput=()=>{const it=S.items.find(i=>i.id===S.sel);if(!it)return;it.r=+$('rr').value;updEl(it);save();};
  let drag=null;const W=()=>board.getBoundingClientRect();
