@@ -435,6 +435,29 @@ body{background:var(--cream)}
  .ctl .tb{grid-template-columns:repeat(2,1fr)!important}.ctl .tb .btn.c2{grid-column:span 1!important}
  .hintline{font-size:11px;line-height:1.35}
 }
+
+/* ===== v13: pink HerStyleSuite world, no dark gradients ===== */
+:root{--wall:#F3D8D0}
+body{background-color:var(--wall);background-image:radial-gradient(circle at 16px 16px,rgba(255,255,255,.62) 0 9px,transparent 10px),radial-gradient(circle at 44px 44px,rgba(255,255,255,.62) 0 9px,transparent 10px);background-size:56px 56px}
+.arena,.card.theme,.bhero,.scard,.champ,.sw-champ{background:#FFFDFB!important;color:var(--ink)!important;border:1.5px solid #8B1226!important;box-shadow:0 14px 20px -16px rgba(90,30,30,.5)!important}
+.arena::before{display:none}
+.arena .ttl{color:var(--ink)}.arena .ttl b,.ttl b{background:none;-webkit-text-fill-color:#8B1226;color:#8B1226}
+.arena .eyb,.eyb{color:#8B1226}.lede2,.mocknote,.card.theme p,.scard>span,.bhero p{color:#5E3B38!important}
+.plq{color:#8B1226;border-color:#C99A2E;background:#fff}
+.btn.gold,.scard .btn{background:#8B1226;border-color:#8B1226;color:#FCF3EE}
+.card.theme h2,.scard b,.bhero h2,.champ h3,.sw-champ h4{background:none!important;-webkit-text-fill-color:#8B1226!important;color:#8B1226!important}
+.card.theme .k,.bhero .k,.champ .k,.sw-champ .k{color:#8B1226!important}
+.card.theme .chips span{background:#fff;border:1px solid #8B1226;color:#8B1226}
+.champ p,.sw-champ p{color:#5E3B38!important}
+.crownic,.sw-crw,.bhero .crownic{color:#C99A2E!important}
+.champ,.sw-champ{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px #C99A2E!important}
+.vsm,.vsm.big{background:#fff!important;border:2.5px solid #8B1226;color:#8B1226!important;font-family:var(--display);font-style:italic;font-size:18px;box-shadow:0 6px 12px -6px rgba(0,0,0,.4),0 0 0 4px rgba(255,255,255,.7)!important}
+.vsm.big{font-size:22px}
+.tk.win{box-shadow:0 0 0 2px #C99A2E,0 0 16px rgba(201,162,74,.5)}
+.tk{border:1.5px solid #8B1226}
+.pieces{background:#fff;border-color:#8B1226}
+.left.stick{background:transparent}
+.tabs{background:rgba(255,255,255,.96)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 5.5 11.2 12 12-6.5.8-11.2 5.5-12 12-.8-6.5-5.5-11.2-12-12C6.5 11.2 11.2 6.5 12 0z" fill="currentColor"/></symbol><symbol id="cr" viewBox="0 0 24 24"><path d="M2 7l4.5 4L12 3l5.5 8L22 7l-2 11H4z" fill="currentColor"/><path d="M4 20h16v2H4z" fill="currentColor"/></symbol><symbol id="ckm" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="wrap" id="app"></div>
@@ -546,8 +569,8 @@ const LOCK='<div class="status"><b>Entries Mon to Sat 9 PM ET</b><span>Qualifyin
 /* ---------- views ---------- */
 const V={
 home(){const e1=ENT[0],e2=ENT[1];
- const tk=(e,t)=>`<div class="tk sm"><span class="tk-top">${t}</span>${flat(e.items,e.bg)}<span class="tk-name">${esc(e.h)}</span></div>`;
- return `<div class="arena">${SP('l')}${SP('s')}${SP()}<span class="plq">Season 01 &middot; Mock run</span><p class="eyb">The styling tournament</p><h1 class="ttl">Stylist <b>Wars</b></h1>
+ const tk=(e,t)=>`<div class="tk sm"><span class="tk-top">${t}</span>${flat(e.items,e.bg)}<span class="tk-name">Example look</span></div>`;
+ return `<div class="arena">${SP('l')}${SP('s')}${SP()}<span class="plq">Vault Cup 01 &middot; Mock run</span><p class="eyb">The styling tournament</p><h1 class="ttl">Stylist <b>Wars</b></h1>
  <div class="duel">${tk(e1,'Entry 01')}<div class="vsm big">VS</div>${tk(e2,'Entry 02')}</div>
  <p class="lede2">Build a flat lay from real pieces, pick a cute background, and let the people decide who styled it best.</p>
  <button class="btn gold" type="button" data-go="vote">Start the mock run</button>
