@@ -28,6 +28,7 @@ ${HSV_SESSIONS_OPEN ? '<a href="book.html">Free Consultation</a>' : ''}<a href="
 </div></li>
 <li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
+<li><a href="vault-cup.html">Vault Cup <span class="nav-new">New</span></a></li>
 <li><a href="locations.html">Locations</a></li>
 <li><a href="about.html">Meet your <em class="nav-script">Stylist</em></a></li>
 <li><a href="contact.html">Contact</a></li>
@@ -57,6 +58,7 @@ const FOOTER_HTML = `<div class="wrap">
 <li><a href="services.html">À La Carte Services</a></li>
 <li><a href="vault-digitals.html">Vault Digitals</a></li>
 <li><a href="her-style-suite.html"><span class="nav-her">Her</span> Style Suite</a></li>
+<li><a href="vault-cup.html">HerStyleVault Cup</a></li>
 </ul>
 </div>
 <div class="footer-col">

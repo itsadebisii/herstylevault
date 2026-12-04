@@ -36,11 +36,11 @@ h3.card-title{font-family:var(--font-display); font-weight:500; font-size:26px; 
 /* ---------- Header ---------- */
 header.site{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:rgba(250,249,246,0.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
 .site-ticker.ticker{border-top:none; padding-block:0.55rem; border-bottom:1px solid var(--line);}
-.nav-inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:1.1rem 0; gap:1rem;}
+.nav-inner{max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:1.1rem 0; gap:1rem;}
 .wordmark{display:inline-flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-weight:600; font-size:1.5rem; line-height:1; color:var(--ink); text-decoration:none; letter-spacing:-0.02em; white-space:nowrap;}
 .wordmark .wm-icon{height:33px; width:auto; display:block;}
 .wordmark .wm-her{color:#660617;}
-.nav-links{display:flex; gap:1.7rem; list-style:none; margin:0; padding:0; align-items:center;}
+.nav-links{display:flex; gap:1.2rem; list-style:none; margin:0; padding:0; align-items:center;}
 .nav-links>li{position:relative;}
 .nav-links a{white-space:nowrap; font-family:var(--font-body); font-weight:500; font-size:13px; letter-spacing:0.06em; text-decoration:none; color:var(--ink); cursor:pointer; background:none; border:none; padding:0;}
 .nav-links a:hover, .nav-links a:focus{color:var(--accent);}
@@ -49,7 +49,7 @@ header.site{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; backg
 .has-dropdown.open .dropdown{display:flex;}
 .dropdown a{display:block; padding:0.6rem 0.8rem; font-size:13px; border-radius:2px;}
 .dropdown a:hover{background:var(--surface);}
-@media (max-width:1200px){
+@media (max-width:1260px){
   .nav-links{display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100vh - 150px); overflow-y:auto; flex-direction:column; align-items:stretch; gap:0; background:var(--bg); border-bottom:1px solid var(--line); padding:0.5rem 16px 1rem;}
   .nav-links.open{display:flex;}
   .nav-links>li{padding:0.5rem 0;}
@@ -826,7 +826,8 @@ h1.page-title .h1-kw{display:block;font-family:var(--font-body);font-weight:500;
 :root{--hair:rgba(24,23,22,0.10);}
 html{overflow-x:hidden;}
 body{overflow-x:clip; padding-left:max(24px,env(safe-area-inset-left,0px)); padding-right:max(24px,env(safe-area-inset-right,0px));}
-.wrap,.nav-inner{max-width:1140px;}
+.wrap{max-width:1140px;}
+.nav-inner{max-width:1240px;}
 
 /* transparent tones: the same three tiers, now soft washes with a hairline border */
 .tone-cream{--tb:rgba(24,23,22,0.03); --tl:var(--hair);}
@@ -1980,3 +1981,6 @@ html.cmpm-open{overflow:hidden;}
 
 /* label on each Locker Room sample page: which coloring book it is from */
 .dg-booktag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(122,19,33,.94);color:#FAF9F6;font:600 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;max-width:calc(100% - 20px);}
+
+.nav-new{display:inline-block; margin-left:.35rem; padding:.18rem .42rem; border-radius:999px; background:var(--accent); color:#fff; font:700 9px/1 var(--font-body); letter-spacing:.1em; text-transform:uppercase; vertical-align:2px;}
+.nav-links a:hover .nav-new,.nav-links a:focus .nav-new{color:#fff;}
