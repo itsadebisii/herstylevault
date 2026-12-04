@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="theme.css?v=534a33f9">
 <style>
 /* HerStyleVault Cup: pink HerStyleSuite world, but a competition. Tickets, scoreboard, VS stickers, a bracket pop-up, and the Cup Winner badge. */
-.sw2{margin-left:calc(-1*max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(24px,env(safe-area-inset-right,0px)));padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important;--wall:#F3D8D0;--burg:#8B1226;--deep:#4E0B14;--ink:#2A1814;--soft:#5E3B38;--card:#FFFDFB;--gold:#C99A2E;background-color:var(--wall);background-image:radial-gradient(circle at 16px 16px,rgba(255,255,255,.62) 0 9px,transparent 10px),radial-gradient(circle at 44px 44px,rgba(255,255,255,.62) 0 9px,transparent 10px);background-size:56px 56px;color:var(--ink);padding:0 18px clamp(2.4rem,6vw,4rem)}
+.sw2{margin-left:calc(-1*max(24px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(24px,env(safe-area-inset-right,0px)));padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important;--wall:#F3D8D0;--burg:#8B1226;--deep:#4E0B14;--ink:#2A1814;--soft:#5E3B38;--card:#FFFDFB;--gold:#C99A2E;background-color:var(--wall);background-image:radial-gradient(circle at 16px 16px,rgba(255,255,255,.4) 0 7px,transparent 8px),radial-gradient(circle at 44px 44px,rgba(255,255,255,.4) 0 7px,transparent 8px);background-size:56px 56px;color:var(--ink);padding:0 18px clamp(2.4rem,6vw,4rem)}
 .sw2 *{box-sizing:border-box}
 .sw2 .in{max-width:1040px;margin:0 auto}
 .sw2 .sec{padding-top:clamp(2.6rem,7vw,4.4rem);text-align:center}
@@ -29,6 +29,7 @@
 .sw2 .ttl{margin:.9rem 0 .2rem;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(3.4rem,17vw,6.8rem);line-height:.95;color:var(--ink);letter-spacing:-.01em;text-transform:none}
 .sw2 .ttl em{color:var(--burg);font-style:italic}
 .sw2 .ttl .pre{display:block;font-size:.4em;line-height:1.1;letter-spacing:0;color:var(--ink);margin-bottom:.05em}
+.sw2 .ttl{margin-bottom:.6rem}
 .sw2 .tag{margin:0 auto;max-width:none;font:500 11px var(--font-body);letter-spacing:.32em;text-transform:uppercase;color:var(--burg);text-align:center}
 .sw2 .duel{position:relative;display:flex;justify-content:center;align-items:flex-start;margin:clamp(1.6rem,4vw,2.4rem) auto 0;padding-bottom:.4rem}
 .sw2 .tix{position:relative;width:min(40vw,250px);flex:none;background:var(--card);border:1.5px solid var(--burg);border-radius:20px;padding:34px 10px 10px;box-shadow:0 16px 20px -14px rgba(90,30,30,.5);text-align:center}
@@ -103,7 +104,7 @@
 /* pop-ups */
 .swm{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(42,24,20,.62);backdrop-filter:blur(3px)}
 .swm.on{display:flex}
-.swm .box{position:relative;width:min(1080px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--wall,#F3D8D0);background-image:radial-gradient(circle at 16px 16px,rgba(255,255,255,.62) 0 9px,transparent 10px),radial-gradient(circle at 44px 44px,rgba(255,255,255,.62) 0 9px,transparent 10px);background-size:56px 56px;border-radius:26px;padding:clamp(1.2rem,3vw,2rem);border:2px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.swm .box{position:relative;width:min(1080px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--wall,#F3D8D0);background-image:radial-gradient(circle at 16px 16px,rgba(255,255,255,.4) 0 7px,transparent 8px),radial-gradient(circle at 44px 44px,rgba(255,255,255,.4) 0 7px,transparent 8px);background-size:56px 56px;border-radius:26px;padding:clamp(1.2rem,3vw,2rem);border:2px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .swm .x{position:sticky;top:0;float:right;z-index:5;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #8B1226;color:#8B1226;font:500 26px/1 var(--font-body);cursor:pointer;display:grid;place-items:center;padding:0;margin:0 0 0 8px}
 .swm h3.mt{margin:0 0 .2rem;font:italic 500 clamp(2rem,6vw,2.8rem)/1 var(--font-display);color:#2A1814;text-align:center;text-transform:none}
 .swm p.ms{margin:0 auto 1rem;text-align:center;font-size:13.5px;color:#5E3B38;max-width:none}
@@ -176,10 +177,12 @@
 <span class="plq">Vault Cup 01 &middot; Coming soon</span>
 <h1 class="ttl" id="swTitle"><span class="sr-only">The HerStyleVault Cup: a styling tournament by HerStyleVault</span><span aria-hidden="true"><span class="pre">HerStyleVault</span><em>Cup</em></span></h1>
 <p class="tag">The styling tournament</p>
+<p class="lede">You&rsquo;re the stylist. Build the look, let the people vote, take the Cup.</p>
+<div class="cta"><a class="lbk-btn" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20HerStyleVault%20Cup%20waitlist.">Join the waitlist</a><a class="lbk-btn ghost" href="her-style-suite.html">Peek inside HerStyleSuite</a></div>
+<p class="hs" style="margin:.7rem auto 0;text-align:center;font-size:13px">Free to enter &middot; 32 spots &middot; Entries open after the drop</p>
 <div class="duel"><div class="tix"><span class="num">Entry 01</span><img class="fl" src="images/wars/entry-2.jpg" alt="Example flat lay, entry 1" width="660" height="825" loading="lazy"><span class="cap">Example look</span></div><div class="vs" aria-hidden="true">vs</div><div class="tix"><span class="num">Entry 02</span><img class="fl" src="images/wars/entry-1.jpg" alt="Example flat lay, entry 2" width="660" height="825" loading="lazy"><span class="cap">Example look</span></div></div>
 <div class="score" aria-label="Tournament at a glance"><div><b>32</b><span>Spots</span></div><div><b>16</b><span>Advance</span></div><div><b>1</b><span>Winner</span></div></div>
-<p class="lede">You&rsquo;re the stylist. Every other month a new scenario drops. Build the look from real pieces in the HerStyleSuite, pick a cute background, and let the people decide who styled it best.</p>
-<div class="cta"><a class="lbk-btn" href="contact.html?topic=Booking%20or%20packages&amp;note=Please%20add%20me%20to%20the%20HerStyleVault%20Cup%20waitlist.">Join the waitlist</a><a class="lbk-btn ghost" href="her-style-suite.html">Peek inside HerStyleSuite</a></div>
+
 </section>
 
 <section class="sec" aria-labelledby="swHow">
