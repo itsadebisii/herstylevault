@@ -399,6 +399,23 @@ body{background:var(--cream)}
  .wrap.wide{max-width:900px}
 }
 @media (min-width:700px){.sw-bk{grid-template-columns:repeat(2,1fr)}.sw-win{grid-column:1/-1}}
+
+.pc{position:relative;cursor:pointer}.pc .zm{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid rgba(122,19,33,.3);color:var(--red);display:grid;place-items:center;padding:0;opacity:.9}
+.pc .zm:hover{background:var(--red);color:#fff}
+.pv{gap:12px}.pvcard{width:min(86vw,440px);height:min(56dvh,520px);background:var(--paper);border-radius:22px;display:grid;place-items:center;padding:18px;box-shadow:0 0 0 4px #fff}
+.pvcard img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(60,20,20,.3))}
+.pvname{font:italic 600 24px/1.1 var(--display);color:#fff;text-align:center;max-width:90vw}.pvmeta{font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#f1d4d8}
+.scar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-top:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scar::-webkit-scrollbar{display:none}
+.scard{flex:0 0 82%;scroll-snap-align:center;background:radial-gradient(100% 120% at 20% 0%,#92182b,#4E0B14 55%,#2c0509);color:#FCF3EE;border-radius:22px;padding:16px 14px 16px;display:grid;gap:6px;text-align:center}
+.scard b{font:italic 600 28px/1 var(--display);background:linear-gradient(135deg,#8a6a22,#f3e2a8 38%,#b88a2e 62%,#f6e3b0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;margin-top:6px}
+.scard>span{font:500 13px/1.45 var(--body);color:#f4d9dd}.scard .btn{background:var(--gold);border-color:var(--gold);color:var(--wine);margin-top:6px}
+.sfan{display:flex;justify-content:center;padding:6px 0}.sfan .tk{width:34%;padding:6px;margin:0 -4%;border-radius:12px}.sfan .tk::before{inset:3px;border-radius:9px}.sfan .tk:nth-child(1){transform:rotate(-7deg) translateY(6px)}.sfan .tk:nth-child(2){z-index:2;transform:translateY(-4px)}.sfan .tk:nth-child(3){transform:rotate(7deg) translateY(6px)}
+@media (min-width:640px){.scard{flex-basis:44%}}
+@media (min-width:900px){
+ .studio{grid-template-columns:380px minmax(0,1fr) 260px}
+ .pieces .row{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.pieces .row .pc{height:200px;padding:10px}.pc .zm{width:30px;height:30px;right:6px;top:6px}
+}
+@media (orientation:landscape) and (max-height:620px){.studio{grid-template-columns:150px minmax(0,1fr) 190px!important}.pieces .row{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:62px!important}.pieces .row .pc{height:62px!important}.pc .zm{width:20px;height:20px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sp" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 5.5 11.2 12 12-6.5.8-11.2 5.5-12 12-.8-6.5-5.5-11.2-12-12C6.5 11.2 11.2 6.5 12 0z" fill="currentColor"/></symbol><symbol id="cr" viewBox="0 0 24 24"><path d="M2 7l4.5 4L12 3l5.5 8L22 7l-2 11H4z" fill="currentColor"/><path d="M4 20h16v2H4z" fill="currentColor"/></symbol><symbol id="ckm" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="wrap" id="app"></div>
@@ -431,7 +448,7 @@ const BGS=[
  ['Gold Dust','background-color:#4E0B14;background-image:radial-gradient(circle,#d9b45a 0 1.5px,transparent 2px),radial-gradient(circle,rgba(217,180,90,.6) 0 1px,transparent 1.5px);background-size:47px 47px,29px 29px;background-position:0 0,13px 17px'],
  ['Kiss Print','background-color:#f3d9d8;background-image:url('+LIPS+');background-size:240px']
 ];
-let THEME={name:'Date Night Dazzle',blurb:'Dress the look that makes someone say, wait, who are you wearing?'};
+let THEME={name:'Date Night Dazzle',blurb:"A night out deserves a real outfit. Build the one you'd actually feel good in."};
 const FUT=[['Brunch & Bubbles','Easy, cute, a little fizzy'],['Cozy Cocoa Club','Soft layers for cold days'],['Main Character Monday','Work looks with a plot'],['Winter Wonderland Wardrobe','Frosty, sparkly, festive']];
 /* where a new piece lands, so pieces never pile up */
 const ZONES={dress:[[50,42]],top:[[34,26],[70,24]],outerwear:[[70,34],[32,34]],bottom:[[36,68],[66,66]],shoes:[[30,88],[72,88]],bag:[[80,60],[20,58]],jewelry:[[86,12],[14,12]],accessory:[[88,86],[12,86]],sticker:[[92,50],[8,50]]};
@@ -471,7 +488,7 @@ function piecesHTML(){
  const cats=[['all','All'],['dress','Dresses'],['top','Tops'],['bottom','Bottoms'],['outerwear','Layers'],['shoes','Shoes'],['bag','Bags'],['extras','Extras'],['stickers','Stickers'],['bg','Backdrops']];
  const list=S.cat==='all'?ITEMS:S.cat==='stickers'?STK:S.cat==='extras'?ITEMS.filter(i=>i.type==='jewelry'||i.type==='accessory'):ITEMS.filter(i=>i.type===S.cat);
  const body=S.cat==='bg'?`<div class="row bgs">${BGS.map((b,i)=>`<button type="button" data-bg="${i}" aria-pressed="${i===S.bg}"><i style="${b[1]}"></i>${b[0]}</button>`).join('')}</div>`
-  :`<div class="row">${list.map(i=>`<button class="pc" type="button" data-add="${i.id}" aria-label="Add ${esc(i.name)}" title="${esc(i.name)}"><img alt="" src="${i.src}"></button>`).join('')}</div>`;
+  :`<div class="row">${list.map(i=>`<div class="pc" role="button" tabindex="0" data-add="${i.id}" aria-label="Add ${esc(i.name)}" title="${esc(i.name)}"><img alt="" src="${i.src}"><button class="zm" type="button" data-zoom="${i.id}" aria-label="Look closer at ${esc(i.name)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button></div>`).join('')}</div>`;
  return `<div class="cats">${cats.map(c=>`<button type="button" data-cat="${c[0]}" aria-pressed="${S.cat===c[0]}">${c[1]}</button>`).join('')}</div>${body}`;}
 function cardHTML(e,sample){const names=[...new Set(e.items.map(i=>byId[i.k].name).filter(n=>byId[e.items[0].k]))];
  const used=[...new Set(e.items.map(i=>byId[i.k]).filter(p=>p.type!=='sticker').map(p=>p.name))];
@@ -485,7 +502,7 @@ function openLB(e,opts){opts=opts||{};const lb=$('lb');
  if(opts.vote&&$('lbv'))$('lbv').onclick=()=>{close();opts.qid?toggleQ(opts.qid):castVote(opts.mi,opts.vote);};}
 /* ---------- mock tournament engine (demo only) ---------- */
 const STAGES=['Round of 16','Quarterfinal','Semifinal','Final'],MAXQ=3,STEPS=['Theme','Build','Enter','Qualify','Top 16','Round of 16','Quarterfinal','Semifinal','Final','Crown'];
-const SCEN=[['Date Night Dazzle','Dress the look that makes someone say, wait, who are you wearing?',46],['Brunch & Bubbles','Easy, cute, a little fizzy',31],['Cozy Cocoa Club','Soft layers for cold days',23]];
+const SCEN=[['Date Night Dazzle',"A night out deserves a real outfit. Build the one you'd actually feel good in.",46,[2,4,3]],['Brunch & Bubbles','Easy, put together, and comfortable enough to sit for two hours.',31,[1,7,11]],['Cozy Cocoa Club','Layers that feel good and still look like you tried.',23,[4,8,14]]];
 const REG={};
 function sEntry(i){return {...ENT[i],id:'s'+i,tag:'Entry '+(i+1)};}
 function pairs(l){const m=[];for(let i=0;i<l.length;i+=2)m.push({a:l[i],b:l[i+1],w:null,pa:0,pb:0});return m;}
@@ -535,7 +552,7 @@ build(){return `<div class="studio${S.adj?' adj':''}" id="studio">
 vote(){
  const ph=S.ph,st=S.stage;
  const hd=(t)=>`<div class="vhead"><span class="plq">${t}</span><b>Stylist Wars</b></div>`;
- if(ph==='theme'){return hd('Pick the theme')+prog()+`<div class="card"><div class="k">Step 1 &middot; on Instagram</div><h3 class="bigh">Followers pick the scenario.</h3><p class="cp">Before entries open, I post 3 style scenarios as a Story poll. The one with the most votes becomes the theme. Tap one to see how it goes.</p><div class="scen">${SCEN.map((c,i)=>`<button type="button" class="sc" data-scen="${i}"><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div><p class="cp" style="font-size:12px;margin-top:10px"><span class="sample">Example</span> These three are samples.</p></div>`;}
+ if(ph==='theme'){return hd('Pick the theme')+prog()+`<div class="card"><div class="k">Step 1 &middot; on Instagram</div><h3 class="bigh">Followers pick the scenario.</h3><p class="cp">Before entries open, I post 3 style scenarios as a Story poll. The one with the most votes becomes the theme. Swipe through and vote for one to see how it goes.</p><div class="scar">${SCEN.map((c,i)=>`<div class="scard"><div class="sfan">${c[3].map(k=>`<div class="tk sm">${flat(ENT[k].items,ENT[k].bg)}</div>`).join('')}</div><b>${c[0]}</b><span>${c[1]}</span><button class="btn" type="button" data-scen="${i}">Vote for this one</button></div>`).join('')}</div><p class="cp" style="text-align:center;font-size:12px;margin-top:2px">Swipe to see all three</p><p class="cp" style="font-size:12px;margin-top:10px"><span class="sample">Example</span> These three are samples.</p></div>`;}
  if(ph==='themed'){const t=THEME;return hd('Theme chosen')+prog()+`<div class="card"><div class="k">The poll is in</div>${(()=>{const w=SCEN.filter(c=>c[0]===t.name),o=SCEN.filter(c=>c[0]!==t.name);const sh=[46,31,23];const rows=w.concat(o).map((c,k)=>[c[0],sh[k]]);return SCEN.map(c=>{const pc=rows.find(r=>r[0]===c[0])[1];return `<div class="pollrow ${c[0]===t.name?'on':''}"><span>${c[0]}</span><i style="width:${pc}%"></i><b>${pc}%</b></div>`;}).join('');})()}<h3 class="bigh" style="margin-top:14px">${esc(t.name)} wins.</h3><p class="cp">${esc(t.blurb.replace(/[.?!]?$/,'.'))} Entries open Monday.</p><button class="btn" type="button" style="width:100%;margin-top:12px" id="tbuild">Open entries and build</button></div>`;}
  const nm=e=>esc((e.tag||e.n||'').replace('Sample ',''));
  const head=`<div class="vhead"><span class="plq">${ph==='qual'?'Qualifying vote':ph==='round'?STAGES[st]:'Stylist Wars'}</span><b>${THEME.name}</b></div>`;
@@ -642,7 +659,17 @@ function act(c){if(c==='adj'){S.adj=!S.adj;const st=$('studio');if(st)st.classLi
 function ensureGuides(){const b=$('board');if(!b||b.querySelector('.gl'))return;b.insertAdjacentHTML('beforeend','<div class="gl v" id="glv"></div><div class="gl h" id="glh"></div><div class="degb" id="degb"></div>');}
 function cntUI(){const c=$('cnt');if(!c)return;const n=S.items.length;c.textContent=n+'/12';c.classList.toggle('full',n>=12);c.classList.toggle('low',n<3);}
 function redrawBoard(){const b=$('board');const html=flat(S.items,S.bg,'board',true);const t=document.createElement('div');t.innerHTML=html;b.innerHTML=t.firstChild.innerHTML;b.setAttribute('style',BGS[S.bg][1]);ensureGuides();cntUI();selUI();}
+
+function pieceList(){return S.cat==='all'?ITEMS:S.cat==='stickers'?STK:S.cat==='extras'?ITEMS.filter(i=>i.type==='jewelry'||i.type==='accessory'):S.cat==='bg'?ITEMS:ITEMS.filter(i=>i.type===S.cat);}
+function openPiece(id){const list=pieceList();let k=Math.max(0,list.findIndex(x=>x.id===id));const lb=$('lb');
+ const draw=()=>{const p=list[k];lb.innerHTML=`<div class="lbin pv"><button class="lbx" type="button" id="pvx" aria-label="Close">&times;</button><div class="pvcard"><img alt="${esc(p.name)}" src="${p.src}"></div><div class="pvname">${esc(p.name)}</div><div class="pvmeta">${k+1} of ${list.length}</div><div class="lbbtn"><button class="btn alt" type="button" id="pvp" aria-label="Previous piece">&larr; Back</button><button class="btn" type="button" id="pva">Add to board</button><button class="btn alt" type="button" id="pvn" aria-label="Next piece">Next &rarr;</button></div></div>`;
+  $('pvx').onclick=close;$('pvp').onclick=()=>{k=(k-1+list.length)%list.length;draw();};$('pvn').onclick=()=>{k=(k+1)%list.length;draw();};$('pva').onclick=()=>{const t=document.querySelector(`[data-add="${p.id}"]`);close();if(t)t.click();};};
+ const close=()=>{lb.classList.remove('on');lb.innerHTML='';document.body.style.overflow='hidden';document.removeEventListener('keydown',kd);};
+ const kd=e=>{if(e.key==='ArrowRight'){k=(k+1)%list.length;draw();}else if(e.key==='ArrowLeft'){k=(k-1+list.length)%list.length;draw();}else if(e.key==='Escape')close();};
+ document.addEventListener('keydown',kd);lb.onclick=ev=>{if(ev.target===lb)close();};lb.classList.add('on');document.body.style.overflow='hidden';draw();}
 function wirePieces(){
+ document.querySelectorAll('[data-zoom]').forEach(z=>z.onclick=ev=>{ev.stopPropagation();openPiece(z.dataset.zoom);});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onkeydown=ev=>{if(ev.target===b&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();b.click();}});
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const p=byId[b.dataset.add];if(S.items.length>=12){toast('Maximum 12 pieces per flat lay');return;}const [sx,sy]=slotFor(p.type,S.items.filter(i=>byId[i.k].type===p.type).length);snap();const it={id:++S.uid,k:p.id,x:sx,y:sy,w:p.w,r:0,f:1};S.items.push(it);S.sel=it.id;save();redrawBoard();});
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;$('pieces').innerHTML=piecesHTML();wirePieces();});
  document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{S.bg=+b.dataset.bg;save();document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.bg===S.bg));$('board').setAttribute('style',BGS[S.bg][1]);});

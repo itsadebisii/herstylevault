@@ -75,6 +75,12 @@
 .sw-fan .sw-cd:nth-child(1){transform:rotate(-8deg) translateY(10px)}
 .sw-fan .sw-cd:nth-child(2){transform:translateY(-6px);z-index:2}
 .sw-fan .sw-cd:nth-child(3){transform:rotate(8deg) translateY(10px)}
+.sw-scar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sw-scar::-webkit-scrollbar{display:none}
+.sw-scard{flex:0 0 84%;scroll-snap-align:center;text-align:center;color:#FCF3EE;border-radius:26px;padding:20px 16px 22px;background:radial-gradient(100% 120% at 20% 0%,#92182b,#4E0B14 55%,#2c0509);box-shadow:0 26px 36px -26px rgba(44,5,9,.9)}
+.sw-scard .sw-tag{display:inline-block;padding:.3rem .8rem;border:1px solid var(--champ);border-radius:4px;color:var(--champ);font:600 10px var(--font-body);letter-spacing:.3em;text-transform:uppercase}
+.sw-scard .sw-tn{margin:.4rem 0 .4rem}.sw-scard p.d{margin:0 auto;max-width:34ch;font-size:14.5px;line-height:1.55;color:#f4d9dd}
+.sw-chip-l{display:inline-block;margin:.2rem;padding:.42rem .9rem;border-radius:999px;border:1px solid #8B1226;color:#8B1226;font:500 12px var(--font-body);letter-spacing:.06em}
+@media (min-width:760px){.sw-scar{overflow:visible;justify-content:center}.sw-scard{flex:1 1 0;max-width:340px}}
 .sw-bk{display:grid;grid-template-columns:1fr;gap:2.2rem;text-align:left}
 .sw-col h3{margin:0 0 .9rem;display:flex;align-items:center;gap:.7rem;font:600 11px var(--font-body);letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
 .sw-col h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(139,18,38,.45),transparent)}
@@ -169,14 +175,15 @@
 </section>
 
 <section class="sw-sec" aria-labelledby="swTheme">
-<p class="sw-k">Season 01</p>
-<h2 class="sw-h" id="swTheme">the first theme</h2>
-<p class="sw-hs">Everyone styles the same pieces, so it&rsquo;s all about the eye. Followers choose the theme in an Instagram poll, and it runs every other month.</p>
-<div class="sw-theme">
-<div><span class="sw-tag">Theme 01 &middot; Example</span><p class="sw-tn">Date Night Dazzle</p><p class="d">Dress the look that makes someone say, wait, who are you wearing?</p>
-<div class="sw-chips"><span class="sw-chip">3 to 12 pieces</span><span class="sw-chip">7 backgrounds</span><span class="sw-chip">32 spots</span><span class="sw-chip">Free to enter</span></div></div>
-<div class="sw-fan"><div class="sw-cd "><span class="sw-cd-top">Entry 03</span><img class="sw-cd-img" src="images/wars/entry-3.jpg" alt="Sample flat lay, entry 3" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_3</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 05</span><img class="sw-cd-img" src="images/wars/entry-5.jpg" alt="Sample flat lay, entry 5" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_5</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 04</span><img class="sw-cd-img" src="images/wars/entry-4.jpg" alt="Sample flat lay, entry 4" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_4</span></div></div>
+<p class="sw-k">Season 01 &middot; on the ballot</p>
+<h2 class="sw-h" id="swTheme">pick the theme</h2>
+<p class="sw-hs">Before entries open, followers choose the scenario in an Instagram Story poll. Everyone then styles the same pieces, so it&rsquo;s all about the eye. It runs every other month.</p>
+<div class="sw-scar" role="list" aria-label="Example scenarios">
+<div class="sw-scard" role="listitem"><span class="sw-tag">Example</span><div class="sw-fan"><div class="sw-cd "><span class="sw-cd-top">Entry 03</span><img class="sw-cd-img" src="images/wars/entry-3.jpg" alt="Sample flat lay, entry 3" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_3</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 05</span><img class="sw-cd-img" src="images/wars/entry-5.jpg" alt="Sample flat lay, entry 5" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_5</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 04</span><img class="sw-cd-img" src="images/wars/entry-4.jpg" alt="Sample flat lay, entry 4" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_4</span></div></div><p class="sw-tn">Date Night Dazzle</p><p class="d">A night out deserves a real outfit. Build the one you&rsquo;d actually feel good in.</p></div>
+<div class="sw-scard" role="listitem"><span class="sw-tag">Example</span><div class="sw-fan"><div class="sw-cd "><span class="sw-cd-top">Entry 02</span><img class="sw-cd-img" src="images/wars/entry-2.jpg" alt="Sample flat lay, entry 2" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_2</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 08</span><img class="sw-cd-img" src="images/wars/entry-8.jpg" alt="Sample flat lay, entry 8" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_8</span></div>@@CARD12@@</div><p class="sw-tn">Brunch &amp; Bubbles</p><p class="d">Easy, put together, and comfortable enough to sit for two hours.</p></div>
+<div class="sw-scard" role="listitem"><span class="sw-tag">Example</span><div class="sw-fan"><div class="sw-cd "><span class="sw-cd-top">Entry 05</span><img class="sw-cd-img" src="images/wars/entry-5.jpg" alt="Sample flat lay, entry 5" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_5</span></div><div class="sw-cd "><span class="sw-cd-top">Entry 09</span><img class="sw-cd-img" src="images/wars/entry-9.jpg" alt="Sample flat lay, entry 9" width="660" height="825" loading="lazy"><span class="sw-cd-name">@sample_9</span></div>@@CARD15@@</div><p class="sw-tn">Cozy Cocoa Club</p><p class="d">Layers that feel good and still look like you tried.</p></div>
 </div>
+<div class="sw-chips" style="justify-content:center;margin-top:1.1rem"><span class="sw-chip-l">3 to 12 pieces</span><span class="sw-chip-l">7 backgrounds</span><span class="sw-chip-l">32 spots</span><span class="sw-chip-l">Free to enter</span></div>
 </section>
 
 <section class="sw-sec" aria-labelledby="swRoad">
