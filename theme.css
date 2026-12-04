@@ -42,14 +42,14 @@ header.site{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; backg
 .wordmark .wm-her{color:#660617;}
 .nav-links{display:flex; gap:1.7rem; list-style:none; margin:0; padding:0; align-items:center;}
 .nav-links>li{position:relative;}
-.nav-links a{font-family:var(--font-body); font-weight:500; font-size:13px; letter-spacing:0.06em; text-decoration:none; color:var(--ink); cursor:pointer; background:none; border:none; padding:0;}
+.nav-links a{white-space:nowrap; font-family:var(--font-body); font-weight:500; font-size:13px; letter-spacing:0.06em; text-decoration:none; color:var(--ink); cursor:pointer; background:none; border:none; padding:0;}
 .nav-links a:hover, .nav-links a:focus{color:var(--accent);}
 .has-dropdown>.dd-label::after{content:" ▾"; font-size:12px;}
 .dropdown{display:none; position:absolute; top:100%; left:0; margin-top:0.9rem; background:var(--bg); border:1px solid var(--line); border-radius:4px; min-width:220px; padding:0.5rem; flex-direction:column; z-index:60;}
 .has-dropdown.open .dropdown{display:flex;}
 .dropdown a{display:block; padding:0.6rem 0.8rem; font-size:13px; border-radius:2px;}
 .dropdown a:hover{background:var(--surface);}
-@media (max-width:860px){
+@media (max-width:1200px){
   .nav-links{display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100vh - 150px); overflow-y:auto; flex-direction:column; align-items:stretch; gap:0; background:var(--bg); border-bottom:1px solid var(--line); padding:0.5rem 16px 1rem;}
   .nav-links.open{display:flex;}
   .nav-links>li{padding:0.5rem 0;}
