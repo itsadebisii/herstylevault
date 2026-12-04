@@ -1980,3 +1980,25 @@ html.cmpm-open{overflow:hidden;}
 
 /* label on each Locker Room sample page: which coloring book it is from */
 .dg-booktag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(122,19,33,.94);color:#FAF9F6;font:600 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;max-width:calc(100% - 20px);}
+
+
+/* ===== Glossy burgundy, cream and gold buttons (artwork in images/buttons) ===== */
+.hsv-gloss{position:relative; isolation:isolate; display:inline-grid; place-items:center; box-sizing:border-box; min-inline-size:44px; min-block-size:44px; max-inline-size:100%; border:0; background:transparent; color:#FAF9F6; font:700 .875rem/1.2 var(--font-body); text-align:center; text-decoration:none; cursor:pointer;}
+.hsv-gloss>img{position:absolute; inset:0; z-index:-1; inline-size:100%; block-size:100%; object-fit:contain; pointer-events:none;}
+.hsv-gloss:focus-visible{outline:2px solid #7A1321; outline-offset:4px;}
+.hsv-gloss:active{transform:scale(.98);}
+/* room-key tag on the home page hero */
+a.hc-cta.hsv-gloss--room-key{position:absolute; left:50%; bottom:10%; transform:translateX(-50%); inline-size:min(12rem,62vw); aspect-ratio:473/182; place-items:center start; padding:0 3.2rem 0 1.5rem; text-align:left; border-radius:0; background:transparent; box-shadow:none; font:700 clamp(10.5px,3vw,11.5px)/1.15 var(--font-body); letter-spacing:.015em; text-shadow:0 1px 1px rgba(40,5,12,.65); filter:drop-shadow(0 7px 8px rgba(90,30,30,.4)); transition:filter .2s,transform .2s;}
+a.hc-cta.hsv-gloss--room-key:hover,a.hc-cta.hsv-gloss--room-key:focus-visible{background:transparent; filter:drop-shadow(0 7px 8px rgba(90,30,30,.4)) brightness(1.08);}
+a.hc-cta.hsv-gloss--room-key::before{inset:-6px -4px;}
+a.hc-cta.hsv-gloss--room-key:active{transform:translateX(-50%) scale(.98);}
+/* shuffle disc inside Another look */
+.btn .hsv-shuf{inline-size:24px; block-size:24px; margin:-4px .4rem -4px -.2rem; vertical-align:middle; display:inline-block;}
+@media (max-width:359px){.btn .hsv-shuf{display:none;}}
+/* gold heart on the Save button, dim until saved */
+.lbk-savebtn .hsv-heart{inline-size:26px; block-size:26px; margin:-4px 0 -4px -.2rem; filter:grayscale(.55) opacity(.75); transition:filter .2s;}
+.lbk-savebtn[aria-pressed="true"] .hsv-heart{filter:none;}
+/* burgundy arrows on Previous / Next */
+.lbk-pn a span.hsv-pn{display:flex; align-items:center; gap:.5rem;}
+.lbk-pn a:last-child span.hsv-pn{justify-content:flex-end;}
+.lbk-pn .hsv-pn img{inline-size:30px; block-size:auto; flex:none;}
