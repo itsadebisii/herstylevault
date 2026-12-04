@@ -1,4 +1,5 @@
-/* TEST ONLY (pink preview): HerStyleVault Cup Results button + pop-up on the HerStyleSuite page. Sample names and looks. Not for the live site. */
+/* TEST ONLY (pink preview): HerStyleVault Cup Results button + pop-up on the HerStyleSuite page.
+   Shows the two finalists only (winner + runner-up); everyone else is tagged on Instagram. Sample names and looks. Not for the live site. */
 (function(){
   var P='#D8329A',PD='#8E1B66',WALL='#FFE0F0',INK='#3A1330',SOFT='#7A2C62',GOLD='#FF8CCB';
   var css='.cupbtn-wrap{display:flex;justify-content:center;margin:14px 0 0}'+
