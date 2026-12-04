@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Stylist Wars</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>HerStyleVault Cup</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
@@ -278,7 +278,7 @@ body.studio-on .wrap{max-width:none}
 .champ.cs{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.dm{animation:none}}
 
-/* ===== v7: matches the new Stylist Wars page ===== */
+/* ===== v7: matches the HerStyleVault Cup page ===== */
 :root{--cream:#FAF9F6;--paper:#FBF7F0;--gold:#E6C98B;--goldg:linear-gradient(135deg,#8a6a22,#f3e2a8 38%,#b88a2e 62%,#f6e3b0)}
 body{background:var(--cream)}
 .btn{border-radius:999px;background:var(--red);border:1px solid var(--red);box-shadow:none;padding:11px 18px;font:600 13px var(--body);letter-spacing:.06em;color:#FCF3EE}
@@ -547,7 +547,7 @@ function openLB(e,opts){opts=opts||{};const lb=$('lb');
  if(opts.vote&&$('lbv'))$('lbv').onclick=()=>{close();opts.qid?toggleQ(opts.qid):castVote(opts.mi,opts.vote);};}
 /* ---------- mock tournament engine (demo only) ---------- */
 const STAGES=['Round of 16','Quarterfinal','Semifinal','Final'],MAXQ=3,STEPS=['Theme','Build','Enter','Qualify','Top 16','Round of 16','Quarterfinal','Semifinal','Final','Crown'];
-const SCEN=[['Mimosas & Kiki',"It's a must to look tea when you're having a kiki at brunch with the girls. What's your client wearing?",46,[1,7,11]],['Calm & Fly',"It's a day of errands, but we're still looking fly and cozy. What's your client wearing?",31,[4,8,14]],['Reservation for Two',"Dinner's at 8 and the whole table is about to notice. What's your client wearing?",23,[2,4,3]]];
+const SCEN=[['Mimosas & Kiki',"It's a must to look tea when you're having a kiki at brunch with the girls. What's your client wearing?",46,[1,7,11]],['Calm & Fly',"It's a day of errands, but we're still looking fly and cozy. What's your client wearing?",31,[4,8,14]],['Girls Dinner',"Girls dinner, 8 PM, top notch fit only. What's your client wearing?",23,[2,4,3]]];
 const REG={};
 function sEntry(i){return {...ENT[i],id:'s'+i,tag:'Entry '+(i+1)};}
 function pairs(l){const m=[];for(let i=0;i<l.length;i+=2)m.push({a:l[i],b:l[i+1],w:null,pa:0,pb:0});return m;}
@@ -573,7 +573,7 @@ const LOCK='<div class="status"><b>Entries Mon to Sat 9 PM ET</b><span>Qualifyin
 const V={
 home(){const e1=ENT[0],e2=ENT[1];
  const tk=(e,t)=>`<div class="tk sm"><span class="tk-top">${t}</span>${flat(e.items,e.bg)}<span class="tk-name">Example look</span></div>`;
- return `<div class="arena">${SP('l')}${SP('s')}${SP()}<span class="plq">Vault Cup 01 &middot; Mock run</span><p class="eyb">The styling tournament</p><h1 class="ttl">Stylist <b>Wars</b></h1>
+ return `<div class="arena">${SP('l')}${SP('s')}${SP()}<span class="plq">Vault Cup 01 &middot; Mock run</span><p class="eyb">The styling tournament</p><h1 class="ttl"><span class="pre" style="display:block;font-size:.42em;line-height:1.1">HerStyleVault</span><b>Cup</b></h1>
  <div class="duel">${tk(e1,'Entry 01')}<div class="vsm big">VS</div>${tk(e2,'Entry 02')}</div>
  <p class="lede2">Build a flat lay from real pieces, pick a cute background, and let the people decide who styled it best.</p>
  <button class="btn gold" type="button" data-go="vote">Start the mock run</button>
@@ -596,11 +596,11 @@ build(){return `<div class="studio${S.adj?' adj':''}" id="studio">
  <div class="pieces" id="pieces">${piecesHTML()}</div></div>`;},
 vote(){
  const ph=S.ph,st=S.stage;
- const hd=(t)=>`<div class="vhead"><span class="plq">${t}</span><b>Stylist Wars</b></div>`;
+ const hd=(t)=>`<div class="vhead"><span class="plq">${t}</span><b>The Cup</b></div>`;
  if(ph==='theme'){return hd('Pick the theme')+prog()+`<div class="card"><div class="k">Step 1 &middot; on Instagram</div><h3 class="bigh">Followers pick the scenario.</h3><p class="cp">Before entries open, I post 3 style scenarios as a Story poll. The one with the most votes becomes the theme. Swipe through and vote for one to see how it goes.</p><div class="scar">${SCEN.map((c,i)=>`<div class="scard"><div class="sfan">${c[3].map(k=>`<div class="tk sm">${flat(ENT[k].items,ENT[k].bg)}</div>`).join('')}</div><b>${c[0]}</b><span>${c[1]}</span><button class="btn" type="button" data-scen="${i}">Vote for this one</button></div>`).join('')}</div><p class="cp" style="text-align:center;font-size:12px;margin-top:2px">Swipe to see all three</p><p class="cp" style="font-size:12px;margin-top:10px"><span class="sample">Example</span> These three are samples.</p></div>`;}
  if(ph==='themed'){const t=THEME;return hd('Theme chosen')+prog()+`<div class="card"><div class="k">The poll is in</div>${(()=>{const w=SCEN.filter(c=>c[0]===t.name),o=SCEN.filter(c=>c[0]!==t.name);const sh=[46,31,23];const rows=w.concat(o).map((c,k)=>[c[0],sh[k]]);return SCEN.map(c=>{const pc=rows.find(r=>r[0]===c[0])[1];return `<div class="pollrow ${c[0]===t.name?'on':''}"><span>${c[0]}</span><i style="width:${pc}%"></i><b>${pc}%</b></div>`;}).join('');})()}<h3 class="bigh" style="margin-top:14px">${esc(t.name)} wins.</h3><p class="cp">${esc(t.blurb.replace(/[.?!]?$/,'.'))} Entries open Monday.</p><button class="btn" type="button" style="width:100%;margin-top:12px" id="tbuild">Open entries and build</button></div>`;}
  const nm=e=>esc((e.tag||e.n||'').replace('Sample ',''));
- const head=`<div class="vhead"><span class="plq">${ph==='qual'?'Qualifying vote':ph==='round'?STAGES[st]:'Stylist Wars'}</span><b>${THEME.name}</b></div>`;
+ const head=`<div class="vhead"><span class="plq">${ph==='qual'?'Qualifying vote':ph==='round'?STAGES[st]:'The Cup'}</span><b>${THEME.name}</b></div>`;
  const pr=prog();
  if(ph==='build'){
   if(!S.mine)return head+pr+`<div class="card"><div class="k">Start here</div><h3 class="bigh">Build and enter your flat lay first</h3><p class="cp">Your flat lay joins 31 sample stylists for the qualifying vote. Or skip ahead and just watch a tournament without entering.</p><div class="row2"><button class="btn" type="button" data-go="build">Build my flat lay</button><button class="btn alt" type="button" data-run="samples">Skip, use samples only</button></div></div>`;
@@ -642,7 +642,7 @@ bracket(){
  <div class="sw-col"><h3>The crown</h3><div class="sw-ms"><div class="sw-champ">${SP('l')}${SP('s')}<svg class="sw-crw" aria-hidden="true"><use href="#cr"/></svg><div class="k">${mock?(champ?'Champion':'Decided in the final'):'Sample champion'}</div>${champ?`<button class="open" type="button" data-oid="${champ.id}" style="width:140px;margin:6px auto 4px;display:block" aria-label="Open champion">${flat(champ.items,champ.bg)}</button><h4>${nm(champ)}${champ.mine?' (you)':''}</h4>`:`<div class="board tbdbox" style="width:120px;margin:10px auto"></div><h4>TBD</h4>`}<p>Featured in the HerStyleSuite.</p></div></div></div></div>
  ${mock&&S.ph==='champ'?'<div class="row2" style="justify-content:center"><button class="btn alt" type="button" id="rst">Run it again</button></div>':''}`;},
 soon(){return `<div class="top"><img alt="" src="${ICON}"><b>HerStyleVault presents</b></div>
- <div class="hero">${SP('l')}${SP('s')}${SP()}<h1><span>Monthly tournament</span><em class="gtxt" style="font:inherit">Stylist Wars</em></h1></div>
+ <div class="hero">${SP('l')}${SP('s')}${SP()}<h1><span>Styling tournament</span><em class="gtxt" style="font:inherit">HerStyleVault Cup</em></h1></div>
  <div style="margin:14px 0 4px"><span class="soonpill"><svg><use href="#sp"/></svg>Coming soon<svg><use href="#sp"/></svg></span></div>
  ${ORN}
  <p class="lede" style="margin-top:0">Build a flat lay from real pieces, pick a cute background, and let the people decide who styled it best. Opens right after the drop.</p>
