@@ -131,7 +131,7 @@
       (i.why ? '<h3 class="lbk-h3">Why it works</h3><p class="lbk-why">' + esc(i.why) + '</p>' : '') +
       (i.wear ? '<h3 class="lbk-h3">Wear it to</h3><ul class="lbk-wear">' + i.wear.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="lbk-s11card"><p class="lbk-s11k">Want more outfit combos like this in a second?</p><p class="lbk-s11d">Tell Style-11 your plans and it matches you to a look from this same collection. Save your favorites and grab every link.</p><a class="lbk-btn" href="style11.html" data-style11>Open Style-11</a></div></div></article>' +
-      '<nav class="lbk-pn" aria-label="More looks"><a href="#' + prev.slug + '"><span>← Previous</span>' + esc(prev.title) + '</a><a href="#' + next.slug + '"><span>Next →</span>' + esc(next.title) + '</a></nav>';
+      '<nav class="lbk-pn" aria-label="More looks"><a href="#' + prev.slug + '"><span class="hsv-pn"><img src="images/buttons/arrow-left.webp" alt="" width="36" height="28">Previous</span>' + esc(prev.title) + '</a><a href="#' + next.slug + '"><span class="hsv-pn">Next<img src="images/buttons/arrow-right.webp" alt="" width="36" height="28"></span>' + esc(next.title) + '</a></nav>';
   }
   var baseTitle = document.title, first = true;
   function route(){
@@ -142,7 +142,7 @@
     var top = document.querySelector('.lbk-wall'); if (top && top.scrollIntoView && !first) { try { top.scrollIntoView({block: 'start'}); } catch (e) {} }
     first = false;
   }
-  var HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>';
+  var HEART = '<img class="hsv-heart" src="images/buttons/heart.webp" alt="" width="26" height="26">';
   var SAVEKEY = 'hsv_s11_saved';
   function savedIds(){ try { var s = JSON.parse(localStorage.getItem(SAVEKEY) || '[]'); return Array.isArray(s) ? s : []; } catch (e) { return []; } }
   function isSaved(slug){ return savedIds().indexOf(slug) > -1; }
